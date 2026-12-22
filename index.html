@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050a14">
+  <meta name="description" content="Mathgallery di Simo: un museo interattivo di forme matematiche in 3D.">
+  <title>Mathgallery di Simo</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#/">Mathgallery <span>di Simo</span></a>
+    <a class="crumb" id="crumb" href="#/" hidden>Torna all’ingresso</a>
+  </header>
+
+  <main>
+    <section class="view" id="lobby" aria-label="Ingresso del museo">
+      <h1 class="view-title">Forme che si lasciano guardare</h1>
+      <div class="flow" id="lobby-flow" role="group" aria-label="Sale del museo"></div>
+      <div class="caption" aria-live="polite">
+        <h2 id="lobby-title"></h2>
+        <p id="lobby-blurb"></p>
+        <button type="button" class="button" id="lobby-enter">Entra nella sala</button>
+      </div>
+    </section>
+
+    <section class="view" id="hall" aria-label="Superfici algebriche" hidden>
+      <h1 class="view-title">Superfici algebriche</h1>
+      <div class="pills" id="filters" role="group" aria-label="Filtra per categoria"></div>
+      <div class="flow" id="hall-flow" role="group" aria-label="Galleria delle superfici"></div>
+      <p class="position" id="hall-position" aria-live="polite"></p>
+    </section>
+
+    <noscript><p class="noscript">Il museo ha bisogno di JavaScript e WebGL.</p></noscript>
+  </main>
+
+  <section class="studio" id="studio" aria-label="Studio 3D" hidden>
+    <header class="studio-bar">
+      <button type="button" class="icon-button" id="studio-back" aria-label="Torna alle superfici">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+      </button>
+      <div class="studio-heading">
+        <h1 id="studio-title"></h1>
+        <p class="math" id="studio-formula"></p>
+      </div>
+      <button type="button" class="button button--quiet" id="info-button" aria-expanded="false" aria-controls="sheet">Scheda</button>
+    </header>
+
+    <div class="stage" id="stage" tabindex="0" aria-label="Superficie tridimensionale. Trascina o usa le frecce per ruotare, pizzica o usa più e meno per lo zoom.">
+      <p class="no-webgl" id="no-webgl" hidden>Questo browser non mette a disposizione WebGL, quindi la superficie non può essere disegnata.</p>
+    </div>
+
+    <div class="dock">
+      <div class="calculator">
+        <form id="equation-form" autocomplete="off">
+          <label class="visually-hidden" for="equation">Equazione</label>
+          <textarea id="equation" rows="3" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" placeholder="x^2 + y^2 - z^2 = 1"></textarea>
+          <button type="submit" class="button">Disegna</button>
+        </form>
+        <p class="message" id="equation-message" aria-live="polite"></p>
+        <div class="row" id="calc-presets" role="group" aria-label="Esempi"></div>
+        <div class="row">
+          <button type="button" class="chip" id="find-singular">Cerca punti singolari</button>
+        </div>
+      </div>
+
+      <div class="param" id="param-block" hidden>
+        <label class="slider">
+          <span class="math" id="param-name">c</span>
+          <input type="range" id="param">
+          <output class="math" id="param-value"></output>
+        </label>
+        <div class="row" id="param-presets" role="group" aria-label="Valori notevoli"></div>
+      </div>
+
+      <div class="row" id="toggles" role="group" aria-label="Elementi visibili"></div>
+
+      <div class="actions">
+        <button type="button" class="link-button" id="adjust-button" aria-expanded="false" aria-controls="adjust">Taglio e trasparenza</button>
+        <button type="button" class="link-button" id="reset-view">Ricentra</button>
+        <button type="button" class="link-button" id="open-calculator">Apri nel calcolatore</button>
+      </div>
+
+      <div class="adjust" id="adjust" hidden>
+        <label class="slider">
+          <span>Raggio</span>
+          <input type="range" id="radius" step="0.01">
+          <output id="radius-value"></output>
+        </label>
+        <label class="slider">
+          <span>Trasparenza</span>
+          <input type="range" id="transparency" min="0" max="0.8" step="0.01">
+          <output id="transparency-value"></output>
+        </label>
+        <label class="slider">
+          <span>Sezione</span>
+          <input type="range" id="cut" min="-1" max="1" step="0.01">
+          <output id="cut-value"></output>
+        </label>
+        <div class="row" id="cut-axis" role="group" aria-label="Asse della sezione">
+          <button type="button" class="chip" data-axis="x">lungo x</button>
+          <button type="button" class="chip" data-axis="y">lungo y</button>
+          <button type="button" class="chip" data-axis="z">lungo z</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sheet" id="sheet" aria-labelledby="sheet-title" hidden>
+      <header>
+        <h2 id="sheet-title"></h2>
+        <button type="button" class="icon-button" id="sheet-close" aria-label="Chiudi la scheda">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div id="sheet-body"></div>
+    </aside>
+  </section>
+</body>
+</html>

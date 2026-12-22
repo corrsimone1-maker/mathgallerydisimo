@@ -1,1 +1,48 @@
-# mathgallerydisimo
+# Mathgallery di Simo
+
+Un museo interattivo di forme matematiche. Prima sala: **Superfici algebriche**, disegnate
+pixel per pixel con ray marching implicito in WebGL1. Sito statico, nessuna compilazione.
+
+## Provarlo in locale
+
+```bash
+python3 -m http.server 8000
+# poi apri http://localhost:8000
+```
+
+Serve un server: aprendo `index.html` da file i moduli ES non si caricano.
+
+## Pubblicarlo con GitHub Pages
+
+Settings → Pages → *Deploy from a branch* → `main`, cartella `/ (root)`.
+Il sito sarà su `https://corrsimone1-maker.github.io/mathgallerydisimo/`.
+
+## Struttura
+
+| File | Cosa fa |
+| --- | --- |
+| `index.html`, `styles/main.css` | pagina e stile |
+| `src/app.js` | navigazione, gallerie, miniature |
+| `src/ui/coverflow.js` | galleria orizzontale in prospettiva |
+| `src/museum/` | registro delle sale e copertine |
+| `src/surfaces/parser.js` | equazione → albero → derivate esatte → GLSL, JS, formula |
+| `src/surfaces/dataset.js` | catalogo delle superfici e schede |
+| `src/surfaces/geometry.js` | rette in forma esatta, ricerca numerica dei nodi |
+| `src/surfaces/renderer.js` | ray marcher |
+| `src/surfaces/studio.js` | vista 3D, gesti, controlli, calcolatore |
+| `tests/math.test.mjs` | controlli matematici: `node --test tests/math.test.mjs` |
+
+## Aggiungere una superficie
+
+Una voce in `SURFACES` (`src/surfaces/dataset.js`): basta l'equazione, lo shader e le derivate si
+generano da soli. Se dichiari rette o punti singolari, i test verificano che stiano davvero sulla
+superficie.
+
+## Limiti noti
+
+- Il ray marching cattura i **cambi di segno** di `F`: zeri di molteplicità pari, curve e punti
+  reali isolati non compaiono da soli (nel catalogo sono aggiunti a parte).
+- Vicino a singolarità molto sottili può mancare qualche pixel.
+
+Caratteri: Newsreader, Instrument Sans, STIX Two Text (SIL Open Font License, vedi
+`assets/fonts/LICENSES.txt`). Roadmap in [ROADMAP.md](ROADMAP.md).
