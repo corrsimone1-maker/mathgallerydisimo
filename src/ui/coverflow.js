@@ -24,12 +24,13 @@ export class Coverflow {
     this.suppressClick = false;
     this.wheelSum = 0;
     this.wheelTimer = 0;
+    this.arrows = [-1, 1].map((step) => this.arrow(step));
     this.bind();
     new ResizeObserver(() => this.layout()).observe(root);
   }
 
   setItems(elements, start = 0) {
-    this.root.replaceChildren(...elements);
+    this.root.replaceChildren(...elements, ...this.arrows);
     this.items = elements;
     this.pos = this.target = clamp(start, 0, Math.max(0, elements.length - 1));
     this.index = -1;
@@ -60,7 +61,20 @@ export class Coverflow {
       el.classList.toggle('is-current', i === this.index);
       el.setAttribute('aria-current', i === this.index ? 'true' : 'false');
     });
+    this.arrows[0].disabled = this.index === 0;
+    this.arrows[1].disabled = this.index === this.items.length - 1;
     this.onChange?.(this.index, this.items[this.index]);
+  }
+
+  arrow(step) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `flow-arrow flow-arrow--${step < 0 ? 'prev' : 'next'}`;
+    button.tabIndex = -1;
+    button.setAttribute('aria-label', step < 0 ? 'Precedente' : 'Successiva');
+    button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${step < 0 ? 'M14.5 5.5 8 12l6.5 6.5' : 'M9.5 5.5 16 12l-6.5 6.5'}"/></svg>`;
+    button.addEventListener('click', () => this.next(step));
+    return button;
   }
 
   animate() {

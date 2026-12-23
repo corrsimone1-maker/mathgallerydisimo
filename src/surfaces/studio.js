@@ -451,11 +451,12 @@ export class Studio {
     // negli schermi orizzontali la scena arretra un poco, per lasciare aria attorno al titolo
     const framing = this.stage.clientWidth > this.stage.clientHeight * 1.2 ? 1.14 : 1;
     // pannello laterale aperto su desktop: l'oggetto resta centrato nello spazio libero
-    let shift = 0;
+    // (e, sugli schermi non larghissimi, a destra del pannello dei comandi)
     const sheet = $('sheet');
-    if (!sheet.hidden && window.matchMedia('(min-width: 900px)').matches) {
-      shift = -(sheet.offsetWidth / 2) / this.stage.clientWidth;
-    }
+    const wide = window.matchMedia('(min-width: 900px) and (min-height: 560px)').matches;
+    const left = wide && this.stage.clientWidth < 1400 ? this.root.querySelector('.dock').offsetWidth * 0.7 : 0;
+    const right = !sheet.hidden && window.matchMedia('(min-width: 900px)').matches ? sheet.offsetWidth : 0;
+    const shift = (left - right) / 2 / this.stage.clientWidth;
     return {
       equation: this.compiled,
       R: state.R,
@@ -490,7 +491,10 @@ export class Studio {
     if (!this.open || !this.compiled || this.renderer.lost) return;
     if (!this.segments) this.refreshOverlays();
     const dpr = window.devicePixelRatio || 1;
-    const full = clamp(Math.max(dpr, 1.5), 1, 1.75);
+    // da fermi: fino a 2× su computer (Retina), 1.75× sul telefono, con un tetto ai pixel totali
+    const cap = window.matchMedia('(pointer: fine)').matches ? 2 : 1.75;
+    const budget = Math.sqrt(4.5e6 / Math.max(1, this.stage.clientWidth * this.stage.clientHeight));
+    const full = Math.max(1, Math.min(cap, Math.max(dpr, 1.5), budget));
     const low = this.interactive;
     if (low && this.lastDraw && now - this.lastDraw < 200) {
       // risoluzione adattiva in base al tempo tra fotogrammi
@@ -586,13 +590,32 @@ export class Studio {
       'wheel',
       (e) => {
         e.preventDefault();
-        this.zoomBy(Math.exp(e.deltaY * (e.deltaMode === 1 ? 0.04 : 0.0012)));
+        // ctrlKey: è il pizzico sul trackpad (Chrome, Firefox), con passi molto piccoli
+        const delta = e.ctrlKey ? clamp(e.deltaY, -40, 40) * 0.01 : e.deltaY * (e.deltaMode === 1 ? 0.04 : 0.0012);
+        this.zoomBy(Math.exp(delta));
         this.invalidate(true);
       },
       { passive: false },
     );
 
-    stage.addEventListener('keydown', (e) => {
+    // Safari sul Mac segnala il pizzico del trackpad con eventi propri; sul tocco bastano i pointer
+    let gestureScale = 1;
+    stage.addEventListener('gesturestart', (e) => {
+      e.preventDefault();
+      gestureScale = 1;
+    });
+    stage.addEventListener('gesturechange', (e) => {
+      e.preventDefault();
+      if (this.pointers.size) return;
+      this.zoomBy(gestureScale / e.scale);
+      gestureScale = e.scale;
+      this.invalidate(true);
+    });
+
+    // tastiera: vale in tutto lo studio, tranne mentre si scrive o si usa un cursore
+    document.addEventListener('keydown', (e) => {
+      if (!this.open || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target.closest?.('input, textarea, #sheet')) return;
       const keys = {
         ArrowLeft: () => this.rotate(0.12, 0),
         ArrowRight: () => this.rotate(-0.12, 0),

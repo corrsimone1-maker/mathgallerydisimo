@@ -40,6 +40,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
 
+html { background: var(--abyss); }
 html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 
 body {
@@ -47,7 +48,6 @@ body {
   font-size: 15px;
   line-height: 1.55;
   color: var(--ivory);
-  background: var(--abyss);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
@@ -157,7 +157,7 @@ sup, sub { font-size: 0.68em; line-height: 0; }
     linear-gradient(180deg, rgba(17, 33, 60, 0.95), rgba(7, 14, 29, 0.97));
   box-shadow: 0 34px 60px -30px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(220, 240, 250, 0.07);
   opacity: var(--fade, 1);
-  -webkit-box-reflect: below 10px linear-gradient(transparent 76%, rgba(255, 255, 255, 0.13));
+  -webkit-box-reflect: below 8px linear-gradient(transparent 90%, rgba(255, 255, 255, 0.12));
   transition: box-shadow 0.5s var(--ease);
   -webkit-user-drag: none;
 }
@@ -194,6 +194,9 @@ sup, sub { font-size: 0.68em; line-height: 0; }
 .card--locked .card-name { color: var(--mist); }
 .card-status { border: 1px solid var(--hair); border-radius: 99px; padding: 2px 12px; margin-top: 10px; }
 
+/* all'ingresso sotto le card c'è il testo: niente riflesso */
+#lobby-flow .card { -webkit-box-reflect: unset; }
+
 /* il «+» di vetro petrolio: tredici lamine impilate in profondità */
 .card--plus { border-color: rgba(20, 184, 166, calc(0.55 - var(--off, 0) * 0.25)); }
 .plus { width: 56%; aspect-ratio: 1; perspective: 600px; }
@@ -208,6 +211,29 @@ sup, sub { font-size: 0.68em; line-height: 0; }
 }
 .plus i:last-child { background: linear-gradient(140deg, #6fe0d0 0%, #14b8a6 26%, #0f766e 62%, #0b5960); opacity: 0.96; }
 @keyframes sway { from { transform: rotateX(16deg) rotateY(-30deg); } to { transform: rotateX(-8deg) rotateY(30deg); } }
+
+/* frecce ai lati della galleria: solo dove c'è un puntatore preciso (mouse, trackpad) */
+.flow-arrow { display: none; }
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .flow-arrow {
+    position: absolute;
+    top: calc(50% - 23px);
+    z-index: 1100;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--hair);
+    color: var(--mist);
+    transition: color 0.25s, border-color 0.25s, opacity 0.25s;
+  }
+  .flow-arrow:hover:not(:disabled) { color: var(--ivory); border-color: var(--petrol-500); }
+  .flow-arrow:disabled { opacity: 0; pointer-events: none; }
+  .flow-arrow--prev { left: max(24px, calc(50% - var(--card-w) * 2.1)); }
+  .flow-arrow--next { right: max(24px, calc(50% - var(--card-w) * 2.1)); }
+  .flow-arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+}
 
 /* ───────────── didascalie, filtri, bottoni ───────────── */
 
@@ -376,7 +402,7 @@ input[type='range']::-moz-range-thumb { width: 12px; height: 12px; border-radius
 /* ───────────── schermi larghi ───────────── */
 
 @media (min-width: 900px) and (min-height: 560px) {
-  :root { --card-w: min(24vw, 39vh, 350px); }
+  :root { --card-w: min(24vw, 39vh, 500px); }
   .masthead { padding-inline: 40px; padding-top: 24px; }
   .flow { perspective: 1500px; }
   .studio-bar { position: absolute; inset: 0 0 auto; padding: 22px 30px; pointer-events: none; }
@@ -394,6 +420,22 @@ input[type='range']::-moz-range-thumb { width: 12px; height: 12px; border-radius
   }
   .row { flex-wrap: wrap; }
   .sheet { inset: 82px 22px 22px auto; width: 400px; max-height: none; border-bottom: 1px solid var(--hair); border-radius: 16px; }
+}
+
+/* monitor grandi */
+@media (min-width: 1700px) and (min-height: 1000px) {
+  .view { padding-bottom: 44px; }
+  .view-title { font-size: 3.6rem; }
+  .caption { max-width: 700px; }
+  .caption h2 { font-size: 1.85rem; }
+  .caption p { font-size: 1.05rem; }
+}
+
+/* app installata (Home di iPhone): con la barra di stato trasparente iOS dà una finestra
+   più bassa dello schermo, e sotto resta una fascia vuota (WebKit 301108). 100vh è lo schermo intero. */
+@media (display-mode: standalone) {
+  html, body { height: 100vh; }
+  .view, .studio { height: 100vh; }
 }
 
 /* telefoni in orizzontale */

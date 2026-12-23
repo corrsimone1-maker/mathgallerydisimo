@@ -45,4 +45,4 @@ superficie.
 - Vicino a singolarità molto sottili può mancare qualche pixel.
 
 Caratteri: Newsreader, Instrument Sans, STIX Two Text (SIL Open Font License, vedi
-`assets/fonts/LICENSES.txt`). Roadmap in [ROADMAP.md](ROADMAP.md).
+`assets/fonts/LICENSES.txt`). Le cose da fare sono in [TODO.md](TODO.md).

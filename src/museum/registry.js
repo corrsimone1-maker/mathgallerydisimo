@@ -1,6 +1,6 @@
 /**
  * Il registro del museo: ogni sala è una voce. Per aprire un nuovo padiglione basta
- * passare open a true, dargli una route e un modulo di vista (vedi ROADMAP.md).
+ * passare open a true, dargli una route e un modulo di vista (vedi CLAUDE.md).
  */
 import { drawStandardMap, drawChambers } from './covers.js';
 

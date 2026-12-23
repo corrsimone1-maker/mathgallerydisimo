@@ -40,6 +40,11 @@ function paintThumbnails() {
   }
 }
 
+/* risoluzione delle miniature in base a quanto saranno grandi sullo schermo (Retina compresi) */
+const thumbnailWidth = Math.round(
+  Math.min(960, Math.max(480, Math.min(innerWidth * 0.64, innerHeight * 0.4, 500) * Math.min(devicePixelRatio || 1, 2))),
+);
+
 function renderThumbnail(surface) {
   const c = surface.param?.default ?? 0;
   const R = surface.view.boundRadius;
@@ -61,8 +66,8 @@ function renderThumbnail(surface) {
       segments,
       points,
     },
-    480,
-    520,
+    thumbnailWidth,
+    Math.round((thumbnailWidth * 13) / 12),
   );
 }
 
@@ -84,12 +89,15 @@ function scheduleThumbnails(delay = 40) {
 
 /* ───────────── Livello 1: l'ingresso ───────────── */
 
+// la sala aperta sta al centro, con le altre ai due lati
+const halls = [HALLS[1], HALLS[0], ...HALLS.slice(2)];
+
 const lobbyFlow = new Coverflow($('lobby-flow'), {
   onOpen: (i) => {
-    if (HALLS[i].open) location.hash = HALLS[i].route;
+    if (halls[i].open) location.hash = halls[i].route;
   },
   onChange: (i) => {
-    const hall = HALLS[i];
+    const hall = halls[i];
     $('lobby-title').textContent = hall.title;
     $('lobby-blurb').textContent = hall.blurb;
     const enter = $('lobby-enter');
@@ -99,7 +107,7 @@ const lobbyFlow = new Coverflow($('lobby-flow'), {
 });
 
 lobbyFlow.setItems(
-  HALLS.map((hall) => {
+  halls.map((hall) => {
     const art = hall.cover.surface
       ? `<img alt="" draggable="false" data-surface="${hall.cover.surface}">`
       : `<img alt="" draggable="false" src="${hall.cover.draw()}">`;
@@ -110,6 +118,7 @@ lobbyFlow.setItems(
         ${hall.open ? '' : '<span class="card-status">In arrivo</span>'}
       </button>`);
   }),
+  halls.findIndex((hall) => hall.open),
 );
 $('lobby-enter').addEventListener('click', () => lobbyFlow.onOpen(lobbyFlow.index));
 
@@ -230,6 +239,19 @@ document.addEventListener('keydown', (e) => {
     if (!$('sheet').hidden) studio.setSheet(false);
     else goUp('#/superfici');
   } else if (document.body.dataset.view === 'hall') goUp('#/');
+});
+
+/* frecce e Invio funzionano anche senza aver prima cliccato sulla galleria */
+document.addEventListener('keydown', (e) => {
+  if (studio.open || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+  const flow = document.body.dataset.view === 'hall' ? hallFlow : lobbyFlow;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    flow.next(e.key === 'ArrowLeft' ? -1 : 1);
+    flow.items[flow.index]?.focus({ preventScroll: true });
+  } else if (e.key === 'Enter' && e.target === document.body) {
+    flow.onOpen(flow.index);
+  }
 });
 
 document.fonts?.ready.then(() => {
