@@ -3,7 +3,9 @@
  * le due gallerie e le miniature.
  */
 import { Coverflow } from './ui/coverflow.js';
-import { HALLS } from './museum/registry.js';
+import { HALLS, DYNAMICS } from './museum/registry.js';
+import { LiveCover } from './museum/live.js';
+import { StandardMapLab } from './dynamics/view.js';
 import { SURFACES, CATEGORIES, getSurface } from './surfaces/dataset.js';
 import { compileEquation } from './surfaces/parser.js';
 import { Renderer } from './surfaces/renderer.js';
@@ -22,6 +24,9 @@ const studio = new Studio(renderer, {
     location.hash = `#/calcolatore/${encodeURIComponent(equation)}`;
   },
 });
+
+const lab = new StandardMapLab();
+const live = new LiveCover(renderer);
 
 /* ───────────── miniature: un solo contesto WebGL, un disegno per volta ───────────── */
 
@@ -80,6 +85,7 @@ function scheduleThumbnails(delay = 40) {
     try {
       thumbnails.set(id, renderThumbnail(getSurface(id)));
       paintThumbnails();
+      live.redraw(); // stesso canvas della sala in movimento all'ingresso
     } catch (error) {
       console.warn(`Miniatura non disponibile per ${id}:`, error.message);
     }
@@ -89,38 +95,46 @@ function scheduleThumbnails(delay = 40) {
 
 /* ───────────── Livello 1: l'ingresso ───────────── */
 
-// la sala aperta sta al centro, con le altre ai due lati
-const halls = [HALLS[1], HALLS[0], ...HALLS.slice(2)];
+/* una galleria di sale (o di opere) con la sua targa sotto */
+function exhibitFlow(prefix, list, { onSelect } = {}) {
+  const flow = new Coverflow($(`${prefix}-flow`), {
+    onOpen: (i) => {
+      if (list[i].open) location.hash = list[i].route || `#/dinamica/${list[i].id}`;
+    },
+    onChange: (i, element) => {
+      const item = list[i];
+      $(`${prefix}-title`).textContent = item.title;
+      $(`${prefix}-blurb`).textContent = item.blurb;
+      const enter = $(`${prefix}-enter`);
+      enter.textContent = item.open ? (item.cover ? 'Entra' : 'Apri') : 'In preparazione';
+      enter.disabled = !item.open;
+      onSelect?.(item, element);
+    },
+  });
+  $(`${prefix}-enter`).addEventListener('click', () => flow.onOpen(flow.index));
+  return flow;
+}
 
-const lobbyFlow = new Coverflow($('lobby-flow'), {
-  onOpen: (i) => {
-    if (halls[i].open) location.hash = halls[i].route;
-  },
-  onChange: (i) => {
-    const hall = halls[i];
-    $('lobby-title').textContent = hall.title;
-    $('lobby-blurb').textContent = hall.blurb;
-    const enter = $('lobby-enter');
-    enter.textContent = hall.open ? 'Entra nella sala' : 'In arrivo';
-    enter.disabled = !hall.open;
-  },
-});
+function arch(item) {
+  const art = item.cover?.surface
+    ? `<img alt="" draggable="false" data-surface="${item.cover.surface}">`
+    : `<img alt="" draggable="false" src="${(item.cover?.draw || item.draw)()}">`;
+  const label = item.room || (item.open ? '' : 'in preparazione');
+  return html(`
+    <button type="button" class="card card--hall ${item.open ? '' : 'card--locked'}" aria-label="${item.title}${item.open ? '' : ', in preparazione'}">
+      <span class="card-art">${art}</span>
+      ${label ? `<span class="${item.room ? 'card-room' : 'card-status'}">${label}</span>` : ''}
+    </button>`);
+}
 
-lobbyFlow.setItems(
-  halls.map((hall) => {
-    const art = hall.cover.surface
-      ? `<img alt="" draggable="false" data-surface="${hall.cover.surface}">`
-      : `<img alt="" draggable="false" src="${hall.cover.draw()}">`;
-    return html(`
-      <button type="button" class="card card--hall ${hall.open ? '' : 'card--locked'}" aria-label="${hall.title}${hall.open ? '' : ', in arrivo'}">
-        <span class="card-art">${art}</span>
-        <span class="card-name">${hall.title}</span>
-        ${hall.open ? '' : '<span class="card-status">In arrivo</span>'}
-      </button>`);
-  }),
-  halls.findIndex((hall) => hall.open),
-);
-$('lobby-enter').addEventListener('click', () => lobbyFlow.onOpen(lobbyFlow.index));
+const animate = (item, element) => {
+  if (document.body.dataset.view === 'lobby') live.start(element, item.cover.live);
+};
+const lobbyFlow = exhibitFlow('lobby', HALLS, { onSelect: animate });
+lobbyFlow.setItems(HALLS.map(arch), HALLS.findIndex((hall) => hall.id === 'superfici'));
+
+const dynamicsFlow = exhibitFlow('dynamics', DYNAMICS);
+dynamicsFlow.setItems(DYNAMICS.map(arch), 0);
 
 /* ───────────── Livello 2: Superfici algebriche ───────────── */
 
@@ -177,21 +191,29 @@ showCategory('tutte');
 
 /* ───────────── navigazione ───────────── */
 
+const flows = { lobby: lobbyFlow, hall: hallFlow, dynamics: dynamicsFlow };
+
 function route() {
   const [, section, ...rest] = location.hash.split('/');
   const argument = rest.join('/');
   const surface = section === 'superfici' && argument ? getSurface(argument) : null;
   const calculator = section === 'calcolatore';
-  const inStudio = Boolean(surface) || calculator;
-  const view = inStudio ? 'studio' : section === 'superfici' ? 'hall' : 'lobby';
+  let view = 'lobby';
+  if (surface || calculator) view = 'studio';
+  else if (section === 'superfici') view = 'hall';
+  else if (section === 'dinamica') view = argument === 'standard' ? 'lab' : 'dynamics';
   const previous = document.body.dataset.view;
 
   document.body.dataset.view = view;
   $('lobby').hidden = view !== 'lobby';
   $('hall').hidden = view !== 'hall';
-  $('crumb').hidden = view !== 'hall';
+  $('dynamics').hidden = view !== 'dynamics';
+  $('crumb').hidden = view !== 'hall' && view !== 'dynamics';
+  if (view !== 'lobby') live.stop();
+  if (view !== 'studio' && studio.open) studio.hide();
+  if (view !== 'lab' && lab.open) lab.hide();
 
-  if (inStudio) {
+  if (view === 'studio') {
     clearTimeout(thumbnailTimer);
     if (surface) {
       studio.showSurface(surface);
@@ -209,12 +231,19 @@ function route() {
     $('studio-back').focus({ preventScroll: true });
     return;
   }
+  if (view === 'lab') {
+    clearTimeout(thumbnailTimer);
+    lab.show();
+    document.title = 'Mappa standard | Mathgallery';
+    $('lab-back').focus({ preventScroll: true });
+    return;
+  }
 
-  if (studio.open) studio.hide();
-  document.title = view === 'hall' ? 'Superfici algebriche | Mathgallery' : 'Mathgallery di Simo';
-  const flow = view === 'hall' ? hallFlow : lobbyFlow;
+  document.title = { lobby: 'Mathgallery di Simo', hall: 'Superfici algebriche | Mathgallery', dynamics: 'Sistemi dinamici | Mathgallery' }[view];
+  const flow = flows[view];
   flow.layout();
   if (previous && previous !== view) flow.items[flow.index]?.focus({ preventScroll: true });
+  if (view === 'lobby') live.start(flow.items[flow.index], HALLS[flow.index].cover.live);
   scheduleThumbnails(previous ? 40 : 250);
 }
 
@@ -229,6 +258,7 @@ window.addEventListener('hashchange', (event) => {
   route();
 });
 $('studio-back').addEventListener('click', () => goUp('#/superfici'));
+$('lab-back').addEventListener('click', () => goUp('#/dinamica'));
 $('crumb').addEventListener('click', (e) => {
   e.preventDefault();
   goUp('#/');
@@ -238,13 +268,16 @@ document.addEventListener('keydown', (e) => {
   if (studio.open) {
     if (!$('sheet').hidden) studio.setSheet(false);
     else goUp('#/superfici');
-  } else if (document.body.dataset.view === 'hall') goUp('#/');
+  } else if (lab.open) {
+    if (!$('lab-sheet').hidden) lab.setSheet(false);
+    else goUp('#/dinamica');
+  } else if (document.body.dataset.view !== 'lobby') goUp('#/');
 });
 
 /* frecce e Invio funzionano anche senza aver prima cliccato sulla galleria */
 document.addEventListener('keydown', (e) => {
-  if (studio.open || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
-  const flow = document.body.dataset.view === 'hall' ? hallFlow : lobbyFlow;
+  const flow = flows[document.body.dataset.view];
+  if (!flow || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
     e.preventDefault();
     flow.next(e.key === 'ArrowLeft' ? -1 : 1);
@@ -254,9 +287,6 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-document.fonts?.ready.then(() => {
-  lobbyFlow.layout();
-  hallFlow.layout();
-});
+document.fonts?.ready.then(() => Object.values(flows).forEach((flow) => flow.layout()));
 
 route();

@@ -12,11 +12,10 @@ Questo è l'unico elenco di ciò che manca. **Chi implementa cancella da qui.**
 
 ## A. Modifiche richieste all'app (priorità)
 
-- **Icona nuova.** Quella attuale è brutta e confusa. La vuole «da museo», non basata sulle
-  superfici algebriche (saranno solo una delle sale).
-- **Home molto più elegante.** Ora sembra un po' cheap: forse le scritte, i tasti o il colore.
-  La vuole «mega gasing». Non è obbligatorio usare il verde petrolio ovunque (e quello attuale
-  sembra più un verde acqua).
+- **Home: giudizio di Simo sul nuovo stile.** Online c'è la direzione «Notte» (blu profondo,
+  ottone, avorio, Marcellus ed EB Garamond, sale come portali ad arco). Alternativa mostrata a
+  confronto, «Marmo»: fondo calcare `#e9e5db`, testo inchiostro, titoli in Bodoni Moda, nicchie
+  scure con cornice avorio. Si tiene, si ritocca o si passa a «Marmo» secondo quello che dice.
 - **Tutto più elegante e premium**, in generale: qualcosa non lo convince. Conviene proporre
   un paio di direzioni visive da confrontare prima di rifare tutto.
 - **Tastierino per le equazioni**, come quello di GeoGebra, apribile con un tasto quando si scrive
@@ -84,10 +83,6 @@ Avvertenze di implementazione:
   - *Scheda:* il ponte storico tra biliardi caotici e gas di sfere dure in meccanica statistica.
 
 ### 2. Sistemi Dinamici & Hamiltoniani
-- **Teoria KAM & Curva di Moser:** teorema *twist* di Moser e sopravvivenza/rottura delle curve invarianti al crescere della perturbazione.
-  - *Scheda:* perché i moti quasi-periodici non crollano al minimo disturbo — il ruolo dei numeri "più irrazionali" (sezione aurea).
-- **Mappa standard di Chirikov–Taylor** ($p' = p + K\sin q,\; q' = q + p' \pmod{2\pi}$): isole risonanti di Poincaré–Birkhoff e soglia critica di Greene per l'ultimo toro aureo ($K_c \approx 0.971635$).
-  - *Scheda:* come leggere una sezione di Poincaré e riconoscere il momento in cui si apre la "porta" al caos globale.
 - **Mappa del gatto di Arnold** su $\mathbb{T}^2$: azione iperbolica, stiramento/ripiegamento, mescolamento e periodicità razionale su griglie discrete $N \times N$ (con immagine/pattern personalizzabile).
   - *Scheda:* perché un'immagine distrutta in 2 mosse torna miracolosamente intera dopo un numero finito di iterazioni su una griglia discreta.
 - **Sistema di Hénon–Heiles:** $V(x,y) = \frac{1}{2}(x^2+y^2) + x^2y - \frac{1}{3}y^3$, slider sull'energia da $E=0$ alla soglia di fuga $E = 1/6$ + sezione di Poincaré a $x = 0$.

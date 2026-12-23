@@ -23,7 +23,7 @@ export function drawStandardMap(width = 440, height = 500) {
     let theta = n % 2 ? Math.PI : 0.02;
     let p = (TAU * (n + 0.5)) / orbits;
     const tone = n / orbits;
-    g.fillStyle = n % 7 === 3 ? 'rgba(237,232,218,0.75)' : `rgba(${40 + 90 * tone},${170 + 60 * tone},${165 + 50 * tone},0.62)`;
+    g.fillStyle = n % 7 === 3 ? 'rgba(234,215,166,0.85)' : `rgba(${120 + 100 * tone},${135 + 95 * tone},${180 + 50 * tone},0.62)`;
     for (let i = 0; i < 700; i++) {
       p = (((p + K * Math.sin(theta)) % TAU) + TAU) % TAU;
       theta = (theta + p) % TAU;
@@ -45,7 +45,7 @@ export function drawChambers(width = 440, height = 500) {
       const y = 40 + random() * (height - 80);
       const angle = random() * Math.PI * 2;
       const speed = warm ? 16 + random() * 18 : 3 + random() * 6;
-      const color = warm ? '237,232,218' : '60,200,184';
+      const color = warm ? '241,234,219' : '196,165,107';
       const trail = g.createLinearGradient(x, y, x - Math.cos(angle) * speed, y - Math.sin(angle) * speed);
       trail.addColorStop(0, `rgba(${color},0.8)`);
       trail.addColorStop(1, `rgba(${color},0)`);
@@ -61,7 +61,7 @@ export function drawChambers(width = 440, height = 500) {
       g.fill();
     }
   }
-  g.strokeStyle = 'rgba(167,230,220,0.55)';
+  g.strokeStyle = 'rgba(234,215,166,0.6)';
   g.lineWidth = 2;
   g.beginPath();
   g.moveTo(width / 2, 20);
@@ -70,6 +70,106 @@ export function drawChambers(width = 440, height = 500) {
   g.lineTo(width / 2, height - 20);
   g.moveTo(width / 2, height / 2 - 36);
   g.lineTo(width / 2 + 30, height / 2 + 24);
+  g.stroke();
+  return canvas.toDataURL('image/png');
+}
+
+/** Traiettoria nello stadio di Bunimovich (segmenti retti, riflessione speculare). */
+export function drawStadium(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const r = width * 0.22;
+  const a = width * 0.2; // semilunghezza dei lati rettilinei
+  const cx = width / 2;
+  const cy = height / 2;
+  const inside = (x, y) => Math.hypot(x - Math.max(-a, Math.min(a, x)), y) < r;
+  let x = 3;
+  let y = -7;
+  let vx = Math.cos(0.83);
+  let vy = Math.sin(0.83);
+  g.strokeStyle = 'rgba(234,215,166,0.42)';
+  g.lineWidth = 0.9;
+  g.beginPath();
+  g.moveTo(cx + x, cy + y);
+  for (let bounce = 0; bounce < 70; bounce++) {
+    while (inside(x + vx, y + vy)) {
+      x += vx;
+      y += vy;
+    }
+    g.lineTo(cx + x, cy + y);
+    let nx = x - Math.max(-a, Math.min(a, x));
+    let ny = y;
+    const n = Math.hypot(nx, ny);
+    nx /= n;
+    ny /= n;
+    const dot = vx * nx + vy * ny;
+    vx -= 2 * dot * nx;
+    vy -= 2 * dot * ny;
+  }
+  g.stroke();
+  g.strokeStyle = 'rgba(241,234,219,0.85)';
+  g.lineWidth = 1.6;
+  g.beginPath();
+  g.arc(cx + a, cy, r, -Math.PI / 2, Math.PI / 2);
+  g.arc(cx - a, cy, r, Math.PI / 2, (3 * Math.PI) / 2);
+  g.closePath();
+  g.stroke();
+  return canvas.toDataURL('image/png');
+}
+
+/** La mappa del gatto [[2,1],[1,1]] applicata due volte a un disco su un reticolo. */
+export function drawCatMap(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const N = 56;
+  const side = width * 0.68;
+  const x0 = (width - side) / 2;
+  const y0 = (height - side) / 2;
+  for (let i = 0; i < N; i++) {
+    for (let j = 0; j < N; j++) {
+      if (Math.hypot(i - N / 2, j - N / 2) > N * 0.3) continue;
+      let x = i;
+      let y = j;
+      for (let k = 0; k < 2; k++) [x, y] = [(2 * x + y) % N, (x + y) % N];
+      g.fillStyle = i < N / 2 ? 'rgba(234,215,166,0.85)' : 'rgba(170,184,225,0.8)';
+      g.fillRect(x0 + (x / N) * side, y0 + (1 - (y + 1) / N) * side, side / N - 1, side / N - 1);
+    }
+  }
+  return canvas.toDataURL('image/png');
+}
+
+/** Il pendolo rovesciato e il punto di sospensione che vibra. */
+export function drawKapitza(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const cx = width / 2;
+  const base = height * 0.68;
+  const length = height * 0.38;
+  for (let k = -5; k <= 5; k++) {
+    const angle = 0.55 * Math.sin((k / 5) * (Math.PI / 2));
+    const y = base + 16 * Math.cos(k * Math.PI);
+    const alpha = k === 3 ? 0.95 : 0.16;
+    g.strokeStyle = g.fillStyle = `rgba(234,215,166,${alpha})`;
+    g.lineWidth = k === 3 ? 2 : 1;
+    g.beginPath();
+    g.moveTo(cx, y);
+    g.lineTo(cx + length * Math.sin(angle), y - length * Math.cos(angle));
+    g.stroke();
+    g.beginPath();
+    g.arc(cx + length * Math.sin(angle), y - length * Math.cos(angle), k === 3 ? 13 : 9, 0, 2 * Math.PI);
+    g.fill();
+  }
+  g.strokeStyle = 'rgba(241,234,219,0.7)';
+  g.lineWidth = 1.2;
+  g.beginPath();
+  g.moveTo(cx, base - 34);
+  g.lineTo(cx, base + 34);
+  g.moveTo(cx - 5, base - 27);
+  g.lineTo(cx, base - 34);
+  g.lineTo(cx + 5, base - 27);
+  g.moveTo(cx - 5, base + 27);
+  g.lineTo(cx, base + 34);
+  g.lineTo(cx + 5, base + 27);
   g.stroke();
   return canvas.toDataURL('image/png');
 }

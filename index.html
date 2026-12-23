@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#050a14">
+  <meta name="theme-color" content="#070a13">
   <meta name="description" content="Mathgallery di Simo: un museo interattivo di forme matematiche in 3D.">
   <title>Mathgallery di Simo</title>
   <link rel="icon" href="assets/icons/favicon-64.png" type="image/png">
@@ -13,24 +13,34 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Mathgallery">
-  <link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/main.css">
   <script type="module" src="src/app.js"></script>
 </head>
 <body>
   <header class="masthead">
-    <a class="brand" href="#/">Mathgallery <span>di Simo</span></a>
+    <a class="brand" href="#/"><span class="brand-name">Mathgallery</span> <span class="brand-sub">di Simo</span></a>
     <a class="crumb" id="crumb" href="#/" hidden>Torna all’ingresso</a>
   </header>
 
   <main>
     <section class="view" id="lobby" aria-label="Ingresso del museo">
-      <h1 class="view-title">Forme che si lasciano guardare</h1>
+      <h1 class="visually-hidden">Ingresso del museo</h1>
       <div class="flow" id="lobby-flow" role="group" aria-label="Sale del museo"></div>
       <div class="caption" aria-live="polite">
         <h2 id="lobby-title"></h2>
         <p id="lobby-blurb"></p>
-        <button type="button" class="button" id="lobby-enter">Entra nella sala</button>
+        <button type="button" class="button" id="lobby-enter">Entra</button>
+      </div>
+    </section>
+
+    <section class="view" id="dynamics" aria-label="Sistemi dinamici" hidden>
+      <h1 class="view-title">Sistemi dinamici</h1>
+      <div class="flow" id="dynamics-flow" role="group" aria-label="Galleria dei sistemi dinamici"></div>
+      <div class="caption" aria-live="polite">
+        <h2 id="dynamics-title"></h2>
+        <p id="dynamics-blurb"></p>
+        <button type="button" class="button" id="dynamics-enter">Apri</button>
       </div>
     </section>
 
@@ -122,7 +132,85 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </header>
-      <div id="sheet-body"></div>
+      <div id="sheet-body" class="sheet-body"></div>
+    </aside>
+  </section>
+
+  <section class="studio lab" id="lab" aria-label="Mappa standard" hidden>
+    <header class="studio-bar">
+      <button type="button" class="icon-button" id="lab-back" aria-label="Torna ai sistemi dinamici">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+      </button>
+      <div class="studio-heading">
+        <h1>Mappa standard</h1>
+        <p class="math"><i>p</i>′ = <i>p</i> + <i>K</i> sin <i>q</i>, <i>q</i>′ = <i>q</i> + <i>p</i>′</p>
+      </div>
+      <button type="button" class="button button--quiet" id="lab-info" aria-expanded="false" aria-controls="lab-sheet">Scheda</button>
+    </header>
+
+    <div class="lab-stage" id="lab-stage">
+      <div class="portrait" id="portrait" tabindex="0" role="application" aria-label="Ritratto di fase. Tocca per lanciare un’orbita, pizzica o usa la rotellina per ingrandire.">
+        <canvas id="portrait-orbits"></canvas>
+        <canvas id="portrait-overlay"></canvas>
+        <span class="axis-label axis-label--p" id="label-p"></span>
+        <span class="axis-label axis-label--q" id="label-q"></span>
+      </div>
+    </div>
+
+    <div class="dock">
+      <label class="slider">
+        <span class="math"><i>K</i></span>
+        <input type="range" id="kick" min="0" max="5" step="0.005" aria-label="Parametro K">
+        <output class="math" id="kick-value"></output>
+      </label>
+      <div class="row" id="kick-presets" role="group" aria-label="Valori notevoli di K"></div>
+      <p class="readout" id="lab-readout" aria-live="polite"></p>
+      <div class="residues" id="residues" hidden></div>
+      <div class="row" role="group" aria-label="Elementi visibili">
+        <button type="button" class="chip" id="golden" aria-pressed="false">Toro aureo</button>
+        <button type="button" class="chip" id="chaos" aria-pressed="true">Colora il caos</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="link-button" id="lab-clear">Togli le mie orbite</button>
+        <button type="button" class="link-button" id="lab-reset">Ricentra</button>
+      </div>
+    </div>
+
+    <aside class="sheet" id="lab-sheet" aria-labelledby="lab-sheet-title" hidden>
+      <header>
+        <h2 id="lab-sheet-title">La porta del caos</h2>
+        <button type="button" class="icon-button" id="lab-sheet-close" aria-label="Chiudi la scheda">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="sheet-body">
+        <h3>La sfida</h3>
+        <p>Tocca il quadrato per lanciare un punto e guarda dove finisce a forza di iterare. Poi alza <i>K</i>: fino a quando l’orbita resta chiusa in una fascia, e da quando può andare dal fondo alla cima?</p>
+        <h3>L’idea chiave</h3>
+        <p>Il quadrato va letto incollando i lati opposti. Una curva invariante che lo attraversa da sinistra a destra è un muro: nessuna orbita la scavalca. Finché ne resta una, l’impulso <i>p</i> non può crescere senza limite. Quando si rompe l’ultima si apre la porta al caos globale.</p>
+        <p>Come leggere il disegno:</p>
+        <ul>
+          <li><em>curve</em>: moto quasi periodico;</li>
+          <li><em>catene di isole</em>: risonanze, con numero di rotazione razionale;</li>
+          <li><em>polvere</em>: moto caotico.</li>
+        </ul>
+        <p>Resistono più a lungo i numeri di rotazione peggio approssimabili dai razionali. Il campione è il rapporto aureo, la cui frazione continua è fatta di soli 1.</p>
+        <h3>Sotto il cofano</h3>
+        <p>La mappa, con <i>q</i> e <i>p</i> presi modulo 2π, è un twist che conserva l’area. Per <i>K</i> piccolo il teorema di Moser (KAM) dà curve invarianti con numero di rotazione ν diofanteo, e la misura di ciò che si perde tende a zero con <i>K</i>. Un toro risonante ν = <i>m/n</i> invece si rompe in orbite periodiche, genericamente alternate ellittiche e iperboliche (Poincaré–Birkhoff).</p>
+        <p><em>Criterio di Greene.</em> Per un’orbita di periodo <i>n</i> il residuo è <i>R</i> = (2 − tr D<i>F</i><sup><i>n</i></sup>)/4. Lungo le convergenti di Fibonacci del rapporto aureo, <i>R</i> → 0 se la curva esiste, diverge se non esiste, e alla soglia tende a circa 0,250.</p>
+        <p><em>Che cosa è dimostrato.</em> Con dimostrazioni assistite da calcolatore: la curva aurea esiste almeno fino a <i>K</i> = 0,9716, e per <i>K</i> ≥ 63/64 non resta nessuna curva invariante rotazionale. Il valore <i>K</i> ≈ 0,971635 è numerico, e che l’ultima curva sia quella aurea è una congettura con forte evidenza numerica.</p>
+        <p><em>Oltre la soglia</em> la curva diventa un insieme di Cantor invariante, un cantoro (Aubry–Mather), attraversato lentamente dalle orbite.</p>
+        <p><em>Come l’app distingue il caos:</em> confronta due medie di Birkhoff pesate del numero di rotazione su tratti successivi dell’orbita. Se coincidono con molte cifre l’orbita è regolare. È un test numerico, non una dimostrazione.</p>
+        <h3>Per approfondire</h3>
+        <ul class="refs">
+          <li>J. Moser, Nachr. Akad. Wiss. Göttingen (1962).</li>
+          <li>J. M. Greene, J. Math. Phys. 20 (1979), 1183.</li>
+          <li>B. V. Chirikov, Phys. Rep. 52 (1979), 263.</li>
+          <li>R. S. MacKay, I. C. Percival, Comm. Math. Phys. 98 (1985), 469.</li>
+          <li>J.-Ll. Figueras, A. Haro, A. Luque, Found. Comput. Math. 17 (2017), 1123.</li>
+          <li>E. Sander, J. D. Meiss, Physica D 411 (2020), 132569.</li>
+        </ul>
+      </div>
     </aside>
   </section>
 </body>

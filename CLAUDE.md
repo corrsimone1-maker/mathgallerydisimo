@@ -10,7 +10,7 @@ si implementa ciò che è elencato e si **cancella** ogni voce solo dopo averla 
 
 ## Controlli
 
-- `node --test tests/math.test.mjs`
+- `node --test tests/*.test.mjs`
 - prova nel browser (`python3 -m http.server`), a misura di telefono e di Mac, senza errori in console
 
 ## Vincoli

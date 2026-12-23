@@ -38,8 +38,8 @@ float gBad;
 ${equationGLSL}
 
 const vec3 PORCELAIN = vec3(0.80, 0.815, 0.80);
-const vec3 PETROL = vec3(0.035, 0.36, 0.34);
-const vec3 AQUA = vec3(0.36, 0.86, 0.79);
+const vec3 PETROL = vec3(0.028, 0.245, 0.315);
+const vec3 BRASS = vec3(0.87, 0.70, 0.40);
 const vec3 IVORY = vec3(0.95, 0.93, 0.86);
 
 /* Illuminazione da studio, solidale alla camera: key morbida, fill blu, rim e Fresnel petrolio. */
@@ -56,7 +56,7 @@ vec3 light(vec3 base, vec3 n, vec3 v, float gloss){
   vec3 h = normalize(key + v);
   col += vec3(1.0, 0.97, 0.90) * (pow(max(dot(n, h), 0.0), 56.0) * 0.30 + pow(max(dot(n, h), 0.0), 9.0) * 0.055) * gloss;
   float fres = pow(1.0 - nv, 3.0);
-  col += AQUA * fres * 0.34;
+  col += BRASS * fres * 0.2;
   col += vec3(0.10, 0.22, 0.46) * pow(1.0 - nv, 2.0) * clamp(dot(n, uRight), 0.0, 1.0) * 0.5;
   return col;
 }
@@ -76,12 +76,12 @@ vec3 shade(vec3 p, vec3 rd, float t){
     vec3 slope = max(sqrt(max(vec3(1.0) - n * n, 0.0)), vec3(0.12));
     vec3 d = q / slope;
     float ink = 1.0 - smoothstep(0.55 * px, 1.45 * px, min(d.x, min(d.y, d.z)));
-    col = mix(col, inner ? AQUA : PETROL * 0.8, ink * 0.75);
+    col = mix(col, inner ? BRASS : PETROL * 0.8, ink * 0.75);
   }
 
   // filo sul bordo del taglio sferico
   float rim = smoothstep(0.987, 0.998, length(p) / uR);
-  col = mix(col, AQUA * 0.9, rim * 0.7);
+  col = mix(col, BRASS * 0.9, rim * 0.6);
   return col;
 }
 
@@ -152,7 +152,7 @@ void main(){
       vec3 ba = uSegB[i] - uSegA[i];
       vec3 n = normalize(p - uSegA[i] - ba * clamp(dot(p - uSegA[i], ba) / dot(ba, ba), 0.0, 1.0));
       tOver = t;
-      overColor = axis ? vec3(0.30, 0.42, 0.58) : mix(AQUA, IVORY, 0.25) * (0.72 + 0.34 * clamp(dot(n, -rd), 0.0, 1.0));
+      overColor = axis ? vec3(0.30, 0.42, 0.58) : mix(BRASS, IVORY, 0.18) * (0.72 + 0.34 * clamp(dot(n, -rd), 0.0, 1.0));
     }
   }
   for (int i = 0; i < ${maxPoints}; i++) {
@@ -161,7 +161,7 @@ void main(){
     if (t > 0.0 && t < tOver && t >= t0 - uPointRadius && t <= t1 + uPointRadius) {
       vec3 n = normalize(ro + t * rd - uPts[i]);
       tOver = t;
-      overColor = light(vec3(0.95, 0.87, 0.66), n, -rd, 1.0) + vec3(0.10, 0.07, 0.02);
+      overColor = light(vec3(0.98, 0.95, 0.88), n, -rd, 1.0) + vec3(0.10, 0.09, 0.06);
     }
   }
   bool overDone = tOver > 1e8;
