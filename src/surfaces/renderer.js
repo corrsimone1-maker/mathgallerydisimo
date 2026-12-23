@@ -394,7 +394,7 @@ export class Renderer {
     gl.uniform1i(u('uPtCount'), points.length);
     if (points.length) gl.uniform3fv(u('uPts[0]'), new Float32Array(points.flat()));
     // spessori proporzionali alla distanza: restano costanti a schermo durante lo zoom
-    gl.uniform1f(u('uLineRadius'), dist * 0.0019);
+    gl.uniform1f(u('uLineRadius'), dist * 0.0019 * (scene.lineScale || 1));
     gl.uniform1f(u('uPointRadius'), dist * 0.0085);
 
     gl.drawArrays(gl.TRIANGLES, 0, 3);
