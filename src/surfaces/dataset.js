@@ -6,6 +6,8 @@
  *   id, name, category, degree, equation, formula (HTML sintetico)
  *   view    : { boundRadius, camDistance, maxSteps, stepScale, yaw, pitch }
  *   param?  : { name, label, min, max, step, default, presets: [{ value, label }] }
+ *             parametro unico c: le funzioni del catalogo ricevono il suo valore
+ *   params? : come sopra, più parametri (a, b, c): le funzioni ricevono l'oggetto { a, b, c }
  *   lines?  : { label, on, get(c) }        rette sulla superficie (forma esatta)
  *   extras? : { label, on, get(c) }        componenti di dimensione 1 invisibili al cambio di segno
  *   points? : { label, on, get(c) | numeric: true }  punti singolari
@@ -20,6 +22,7 @@ import {
   coneRulings,
   whitneyHandle,
   steinerWhiskers,
+  scaleLines,
 } from './geometry.js';
 
 export const CATEGORIES = [
@@ -39,6 +42,31 @@ const view = (boundRadius, camDistance, extra = {}) => ({
   pitch: 0.38,
   ...extra,
 });
+
+const axis = (name, value, min, max) => ({ name, min, max, step: 0.01, default: value });
+const show = (v) => String(Number(v.toFixed(2)));
+
+export const paramList = (s) => s.params || (s.param ? [s.param] : []);
+export const defaultValues = (s) => Object.fromEntries(paramList(s).map((p) => [p.name, p.default]));
+/** Ciò che ricevono lines.get, points.get, info.facts: il numero c, oppure l'oggetto dei parametri. */
+export const argumentFor = (s, values) => (s.params ? values : values.c ?? 0);
+
+function ellipsoidFacts({ a, b, c }) {
+  const axes = [['x', a], ['y', b], ['z', c]].sort((p, q) => p[1] - q[1]);
+  const [small, middle, large] = axes;
+  const shape = near(small[1], large[1])
+    ? 'È una sfera: ogni punto è ombelicale.'
+    : near(small[1], middle[1])
+      ? `Di rivoluzione attorno all’asse <i>${large[0]}</i>: 2 soli punti ombelicali, ai poli.`
+      : near(middle[1], large[1])
+        ? `Di rivoluzione attorno all’asse <i>${small[0]}</i>: 2 soli punti ombelicali, ai poli.`
+        : `Triassiale: esattamente 4 punti ombelicali, nel piano <i>${middle[0]}</i> = 0.`;
+  return [
+    `Semiassi <i>a</i> = ${show(a)}, <i>b</i> = ${show(b)}, <i>c</i> = ${show(c)}. Curvatura gaussiana ovunque positiva.`,
+    shape,
+    'Nessun punto reale all’infinito e nessuna retta reale.',
+  ];
+}
 
 const HALF = Math.SQRT1_2;
 function chmutovNodes(c) {
@@ -75,17 +103,14 @@ export const SURFACES = [
     name: 'Ellissoide',
     category: 'quadriche',
     degree: 2,
-    equation: 'x^2/2.25 + y^2 + z^2/0.64 = 1',
-    formula: '<i>x</i><sup>2</sup>/2.25 + <i>y</i><sup>2</sup> + <i>z</i><sup>2</sup>/0.64 = 1',
+    equation: 'x^2/a^2 + y^2/b^2 + z^2/c^2 = 1',
+    formula: '<i>x</i><sup>2</sup>/<i>a</i><sup>2</sup> + <i>y</i><sup>2</sup>/<i>b</i><sup>2</sup> + <i>z</i><sup>2</sup>/<i>c</i><sup>2</sup> = 1',
+    params: [axis('a', 1.5, 0.4, 1.8), axis('b', 1, 0.4, 1.8), axis('c', 0.8, 0.4, 1.8)],
     view: view(1.9, 5.0),
     info: {
-      homogeneous: '<i>x</i><sup>2</sup>/2.25 + <i>y</i><sup>2</sup> + <i>z</i><sup>2</sup>/0.64 − <i>w</i><sup>2</sup> = 0',
+      homogeneous: '<i>x</i><sup>2</sup>/<i>a</i><sup>2</sup> + <i>y</i><sup>2</sup>/<i>b</i><sup>2</sup> + <i>z</i><sup>2</sup>/<i>c</i><sup>2</sup> − <i>w</i><sup>2</sup> = 0',
       singular: 'Nessuna: la quadrica proiettiva è liscia (rango 4).',
-      facts: [
-        'Semiassi 1.5, 1, 0.8. Curvatura gaussiana ovunque positiva.',
-        'Essendo triassiale, ha esattamente 4 punti ombelicali, nel piano <i>y</i> = 0.',
-        'Nessun punto reale all’infinito e nessuna retta reale.',
-      ],
+      facts: ellipsoidFacts,
     },
   },
   {
@@ -93,17 +118,18 @@ export const SURFACES = [
     name: 'Iperboloide a una falda',
     category: 'quadriche',
     degree: 2,
-    equation: 'x^2 + y^2 - z^2 = 1',
-    formula: '<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> − <i>z</i><sup>2</sup> = 1',
+    equation: 'x^2/a^2 + y^2/b^2 - z^2/c^2 = 1',
+    formula: '<i>x</i><sup>2</sup>/<i>a</i><sup>2</sup> + <i>y</i><sup>2</sup>/<i>b</i><sup>2</sup> − <i>z</i><sup>2</sup>/<i>c</i><sup>2</sup> = 1',
+    params: [axis('a', 1, 0.5, 1.8), axis('b', 1, 0.5, 1.8), axis('c', 1, 0.5, 1.8)],
     view: view(2.7, 7.4),
-    lines: { label: 'Rigature', on: true, get: () => hyperboloidRulings() },
+    lines: { label: 'Rigature', on: true, get: ({ a, b, c }) => scaleLines(hyperboloidRulings(), [a, b, c]) },
     info: {
-      homogeneous: '<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> − <i>z</i><sup>2</sup> − <i>w</i><sup>2</sup> = 0',
+      homogeneous: '<i>x</i><sup>2</sup>/<i>a</i><sup>2</sup> + <i>y</i><sup>2</sup>/<i>b</i><sup>2</sup> − <i>z</i><sup>2</sup>/<i>c</i><sup>2</sup> − <i>w</i><sup>2</sup> = 0',
       singular: 'Nessuna: quadrica liscia di segnatura (2,2), isomorfa a ℙ<sup>1</sup> × ℙ<sup>1</sup>.',
       facts: [
         'Doppiamente rigata: per ogni punto passano due rette, una per schiera.',
         'Rette di una stessa schiera sono sghembe; rette di schiere opposte sono complanari.',
-        'Curvatura gaussiana negativa; all’infinito la conica <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> = <i>z</i><sup>2</sup>.',
+        'Curvatura gaussiana negativa; all’infinito la conica <i>x</i><sup>2</sup>/<i>a</i><sup>2</sup> + <i>y</i><sup>2</sup>/<i>b</i><sup>2</sup> = <i>z</i><sup>2</sup>/<i>c</i><sup>2</sup>.',
       ],
     },
   },
@@ -112,15 +138,16 @@ export const SURFACES = [
     name: 'Iperboloide a due falde',
     category: 'quadriche',
     degree: 2,
-    equation: 'x^2 + y^2 - z^2 = -1',
-    formula: '<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> − <i>z</i><sup>2</sup> = −1',
+    equation: 'x^2/a^2 + y^2/b^2 - z^2/c^2 = -1',
+    formula: '<i>x</i><sup>2</sup>/<i>a</i><sup>2</sup> + <i>y</i><sup>2</sup>/<i>b</i><sup>2</sup> − <i>z</i><sup>2</sup>/<i>c</i><sup>2</sup> = −1',
+    params: [axis('a', 1, 0.5, 1.8), axis('b', 1, 0.5, 1.8), axis('c', 1, 0.5, 1.8)],
     view: view(3.0, 8.4, { pitch: 0.3 }),
     info: {
-      homogeneous: '<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> − <i>z</i><sup>2</sup> + <i>w</i><sup>2</sup> = 0',
+      homogeneous: '<i>x</i><sup>2</sup>/<i>a</i><sup>2</sup> + <i>y</i><sup>2</sup>/<i>b</i><sup>2</sup> − <i>z</i><sup>2</sup>/<i>c</i><sup>2</sup> + <i>w</i><sup>2</sup> = 0',
       singular: 'Nessuna: quadrica liscia di segnatura (3,1), proiettivamente una sfera.',
       facts: [
-        'Due falde <i>z</i> = ±√(1 + <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup>), ciascuna con curvatura gaussiana euclidea positiva.',
-        'Con la metrica di Minkowski d<i>x</i><sup>2</sup> + d<i>y</i><sup>2</sup> − d<i>z</i><sup>2</sup>, una falda è il modello dell’iperboloide del piano iperbolico (curvatura −1).',
+        'Due falde <i>z</i> = ±<i>c</i>√(1 + <i>x</i><sup>2</sup>/<i>a</i><sup>2</sup> + <i>y</i><sup>2</sup>/<i>b</i><sup>2</sup>), ciascuna con curvatura gaussiana euclidea positiva.',
+        'Per <i>a</i> = <i>b</i> = <i>c</i> = 1, con la metrica di Minkowski d<i>x</i><sup>2</sup> + d<i>y</i><sup>2</sup> − d<i>z</i><sup>2</sup>, una falda è il modello dell’iperboloide del piano iperbolico (curvatura −1).',
         'Non contiene rette reali.',
       ],
     },
@@ -130,17 +157,18 @@ export const SURFACES = [
     name: 'Paraboloide iperbolico',
     category: 'quadriche',
     degree: 2,
-    equation: 'z = x^2 - y^2',
-    formula: '<i>z</i> = <i>x</i><sup>2</sup> − <i>y</i><sup>2</sup>',
+    equation: 'z = x^2/a^2 - y^2/b^2',
+    formula: '<i>z</i> = <i>x</i><sup>2</sup>/<i>a</i><sup>2</sup> − <i>y</i><sup>2</sup>/<i>b</i><sup>2</sup>',
+    params: [axis('a', 1, 0.6, 1.8), axis('b', 1, 0.6, 1.8)],
     view: view(2.0, 5.6, { pitch: 0.5 }),
-    lines: { label: 'Rigature', on: true, get: () => saddleRulings() },
+    lines: { label: 'Rigature', on: true, get: ({ a, b }) => scaleLines(saddleRulings(), [a, b, 1]) },
     info: {
-      homogeneous: '<i>x</i><sup>2</sup> − <i>y</i><sup>2</sup> − <i>zw</i> = 0',
+      homogeneous: '<i>x</i><sup>2</sup>/<i>a</i><sup>2</sup> − <i>y</i><sup>2</sup>/<i>b</i><sup>2</sup> − <i>zw</i> = 0',
       singular: 'Nessuna, neanche all’infinito.',
       facts: [
-        'Doppiamente rigato: <i>x</i> − <i>y</i> = <i>k</i>, <i>z</i> = <i>k</i>(<i>x</i> + <i>y</i>) e la schiera simmetrica.',
-        'È tangente al piano all’infinito: lo interseca nelle due rette <i>x</i> = ±<i>y</i>.',
-        '<i>K</i> = −4/(1 + 4<i>x</i><sup>2</sup> + 4<i>y</i><sup>2</sup>)<sup>2</sup>.',
+        'Doppiamente rigato: <i>x</i>/<i>a</i> − <i>y</i>/<i>b</i> = <i>k</i>, <i>z</i> = <i>k</i>(<i>x</i>/<i>a</i> + <i>y</i>/<i>b</i>) e la schiera simmetrica.',
+        'È tangente al piano all’infinito: lo interseca nelle due rette <i>x</i>/<i>a</i> = ±<i>y</i>/<i>b</i>.',
+        '<i>K</i> = −4/[<i>a</i><sup>2</sup><i>b</i><sup>2</sup>(1 + 4<i>x</i><sup>2</sup>/<i>a</i><sup>4</sup> + 4<i>y</i><sup>2</sup>/<i>b</i><sup>4</sup>)<sup>2</sup>].',
       ],
     },
   },
@@ -149,17 +177,18 @@ export const SURFACES = [
     name: 'Cono doppio',
     category: 'quadriche',
     degree: 2,
-    equation: 'x^2 + y^2 - z^2 = 0',
-    formula: '<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> = <i>z</i><sup>2</sup>',
+    equation: 'x^2/a^2 + y^2/b^2 = z^2/c^2',
+    formula: '<i>x</i><sup>2</sup>/<i>a</i><sup>2</sup> + <i>y</i><sup>2</sup>/<i>b</i><sup>2</sup> = <i>z</i><sup>2</sup>/<i>c</i><sup>2</sup>',
+    params: [axis('a', 1, 0.5, 1.8), axis('b', 1, 0.5, 1.8), axis('c', 1, 0.5, 1.8)],
     view: view(2.2, 6.1, { pitch: 0.28 }),
-    lines: { label: 'Generatrici', on: false, get: () => coneRulings() },
+    lines: { label: 'Generatrici', on: false, get: ({ a, b, c }) => scaleLines(coneRulings(), [a, b, c]) },
     points: { label: 'Vertice', on: true, get: () => [[0, 0, 0]] },
     info: {
-      homogeneous: '<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> − <i>z</i><sup>2</sup> = 0 (rango 3)',
+      homogeneous: '<i>x</i><sup>2</sup>/<i>a</i><sup>2</sup> + <i>y</i><sup>2</sup>/<i>b</i><sup>2</sup> − <i>z</i><sup>2</sup>/<i>c</i><sup>2</sup> = 0 (rango 3)',
       singular: 'Un nodo A<sub>1</sub> nel vertice: cono quadratico reale.',
       facts: [
         'Cono proiettivo su una conica liscia: rigato, con curvatura gaussiana nulla nei punti lisci.',
-        'È il limite comune degli iperboloidi <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> − <i>z</i><sup>2</sup> = ±<i>ε</i> per <i>ε</i> → 0.',
+        'È il limite comune degli iperboloidi <i>x</i><sup>2</sup>/<i>a</i><sup>2</sup> + <i>y</i><sup>2</sup>/<i>b</i><sup>2</sup> − <i>z</i><sup>2</sup>/<i>c</i><sup>2</sup> = ±<i>ε</i> per <i>ε</i> → 0.',
       ],
     },
   },
@@ -373,14 +402,15 @@ export const SURFACES = [
     name: 'Toro',
     category: 'singolari',
     degree: 4,
-    equation: '(x^2 + y^2 + z^2 + 1.44 - 0.25)^2 - 4*1.44*(x^2 + y^2) = 0',
+    equation: '(x^2 + y^2 + z^2 + a^2 - b^2)^2 = 4a^2(x^2 + y^2)',
     formula: '(<i>r</i><sup>2</sup> + R<sup>2</sup> − <i>ρ</i><sup>2</sup>)<sup>2</sup> = 4R<sup>2</sup>(<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup>)',
+    params: [{ ...axis('a', 1.2, 0.8, 1.25), label: 'R' }, { ...axis('b', 0.5, 0.15, 0.7), label: 'ρ' }],
     view: view(2.0, 5.4, { pitch: 0.62 }),
     info: {
-      homogeneous: '(<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> + <i>z</i><sup>2</sup> + 1.19<i>w</i><sup>2</sup>)<sup>2</sup> − 5.76(<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup>)<i>w</i><sup>2</sup> = 0',
-      singular: 'La parte reale è liscia. Su ℂ però ci sono la conica doppia all’infinito (l’assoluto) e due punti conici in (0, 0, ±i√(R<sup>2</sup> − <i>ρ</i><sup>2</sup>)).',
-      facts: [
-        'R = 1.2 (raggio maggiore), <i>ρ</i> = 0.5 (raggio del tubo).',
+      homogeneous: '(<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> + <i>z</i><sup>2</sup> + (R<sup>2</sup> − <i>ρ</i><sup>2</sup>)<i>w</i><sup>2</sup>)<sup>2</sup> − 4R<sup>2</sup>(<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup>)<i>w</i><sup>2</sup> = 0',
+      singular: 'La parte reale è liscia (qui R > <i>ρ</i>). Su ℂ però ci sono la conica doppia all’infinito (l’assoluto) e due punti conici in (0, 0, ±i√(R<sup>2</sup> − <i>ρ</i><sup>2</sup>)).',
+      facts: ({ a, b }) => [
+        `R = ${show(a)} (raggio maggiore), <i>ρ</i> = ${show(b)} (raggio del tubo).`,
         'Ciclide di Dupin; i piani bitangenti la tagliano in due cerchi di Villarceau.',
         '<i>K</i> > 0 all’esterno e <i>K</i> < 0 all’interno, con ∫<i>K</i> d<i>A</i> = 0 (Gauss–Bonnet).',
       ],

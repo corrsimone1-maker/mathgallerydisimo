@@ -91,7 +91,7 @@ export class LiveCover {
     const canvas = this.canvas(art, size);
     const g = canvas.getContext('2d');
     const [, , scale] = size();
-    const side = Math.min(canvas.width, canvas.height);
+    const side = Math.max(canvas.width, canvas.height); // riempie la nicchia: i lati si ritagliano
     const x0 = (canvas.width - side) / 2;
     const y0 = (canvas.height - side) / 2;
     const orbits = Array.from({ length: 44 }, (_, i) => ({ state: [Math.PI, TAU * (((i + 1) * GOLDEN) % 1)], i }));

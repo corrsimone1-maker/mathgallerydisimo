@@ -107,6 +107,12 @@ export function steinerWhiskers() {
   return rays;
 }
 
+/** Immagine di rette sotto (x, y, z) ↦ (sx·x, sy·y, sz·z): la mappa lineare manda rette in rette. */
+export function scaleLines(lines, [sx, sy, sz]) {
+  const map = ([x, y, z]) => [sx * x, sy * y, sz * z];
+  return lines.map((l) => ({ ...l, p: map(l.p), d: map(l.d) }));
+}
+
 /** Ritaglia una retta o semiretta con la palla di raggio R; restituisce [a, b] oppure null. */
 export function clipToBall({ p, d, ray: isRay }, R) {
   const dd = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];

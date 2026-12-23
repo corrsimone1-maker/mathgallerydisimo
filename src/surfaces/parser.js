@@ -17,7 +17,9 @@ export class ParseError extends Error {
 const FUNCTIONS = ['sqrt', 'sin', 'cos', 'tan', 'exp', 'log', 'abs', 'ln'];
 const CONSTANTS = { pi: Math.PI, e: Math.E };
 const VARIABLES = ['x', 'y', 'z'];
-const PARAMETERS = ['c', 'a'];
+const PARAMETERS = ['a', 'b', 'c'];
+/* valori «generici», distinti, per stimare il grado senza cancellazioni accidentali */
+const GENERIC = { a: 0.7391, b: 1.2917, c: 0.5831 };
 const MAX_NODES = 1500;
 const MAX_EXPONENT = 32;
 
@@ -69,7 +71,7 @@ export function tokenize(source) {
       if (VARIABLES.includes(letter)) tokens.push({ type: 'var', value: letter, position: i });
       else if (PARAMETERS.includes(letter)) tokens.push({ type: 'par', value: letter, position: i });
       else if (letter === 'e') tokens.push({ type: 'const', value: 'e', position: i });
-      else throw new ParseError(`Simbolo «${ch}» non riconosciuto. Usa x, y, z e un parametro c oppure a.`, i);
+      else throw new ParseError(`Simbolo «${ch}» non riconosciuto. Usa x, y, z e i parametri a, b, c.`, i);
       i++;
       continue;
     }
@@ -333,9 +335,9 @@ export function polynomialDegree(node) {
   };
   const expand = (n) => {
     switch (n.t) {
-      case 'num': return new Map([['0,0,0,0', n.v]]);
-      case 'var': return new Map([[[VARIABLES.indexOf(n.n) === 0 ? 1 : 0, n.n === 'y' ? 1 : 0, n.n === 'z' ? 1 : 0, 0].join(','), 1]]);
-      case 'par': return new Map([['0,0,0,1', 1]]);
+      case 'num': return new Map([['0,0,0', n.v]]);
+      case 'var': return new Map([[VARIABLES.map((v) => (v === n.n ? 1 : 0)).join(','), 1]]);
+      case 'par': return new Map([['0,0,0', GENERIC[n.n]]]);
       case 'neg': return combine(new Map(), expand(n.a), -1);
       case 'add': return combine(expand(n.a), expand(n.b), 1);
       case 'sub': return combine(expand(n.a), expand(n.b), -1);
@@ -343,13 +345,13 @@ export function polynomialDegree(node) {
       case 'div': {
         if (contains(n.b, VARIABLES)) throw new Error('non polinomiale');
         // denominatore che dipende al più dal parametro: valutato in un valore generico
-        const d = toFunction(n.b)(0, 0, 0, 0.7391);
-        return times(expand(n.a), new Map([['0,0,0,0', 1 / d]]));
+        const d = toFunction(n.b)(0, 0, 0, GENERIC);
+        return times(expand(n.a), new Map([['0,0,0', 1 / d]]));
       }
       case 'pow': {
         if (n.b.t !== 'num' || !Number.isInteger(n.b.v) || n.b.v < 0 || n.b.v > MAX_EXPONENT) throw new Error('non polinomiale');
         const base = expand(n.a);
-        let out = new Map([['0,0,0,0', 1]]);
+        let out = new Map([['0,0,0', 1]]);
         for (let i = 0; i < n.b.v; i++) out = times(out, base);
         return out;
       }
@@ -377,6 +379,8 @@ export function glslNumber(v) {
   if (!/[.e]/.test(s)) s += '.0';
   return v < 0 ? `(${s})` : s;
 }
+
+/* Nelle closure f e grad l'ultimo argomento è un numero (vale per ogni parametro) o { a, b, c }. */
 
 /** Potenza intera per quadrature successive: mai pow(), che è indefinita per base negativa. */
 function integerPowerHelper(n) {
@@ -410,7 +414,7 @@ export function toGLSL(node, powers) {
   switch (node.t) {
     case 'num': return glslNumber(node.v);
     case 'var': return `p.${node.n}`;
-    case 'par': return 'uC';
+    case 'par': return `u${node.n.toUpperCase()}`;
     case 'neg': return `(-${g(node.a)})`;
     case 'add': return `(${g(node.a)} + ${g(node.b)})`;
     case 'sub': return `(${g(node.a)} - ${g(node.b)})`;
@@ -442,7 +446,7 @@ export function toFunction(node) {
   switch (node.t) {
     case 'num': { const v = node.v; return () => v; }
     case 'var': return node.n === 'x' ? (x) => x : node.n === 'y' ? (x, y) => y : (x, y, z) => z;
-    case 'par': return (x, y, z, c) => c;
+    case 'par': { const name = node.n; return (x, y, z, q) => (typeof q === 'number' ? q : q[name]); }
     default: break;
   }
   const a = toFunction(node.a);
@@ -509,7 +513,6 @@ export function compileEquation(source) {
 
   const parameters = new Set();
   walk(F, (n) => { if (n.t === 'par') parameters.add(n.n); });
-  if (parameters.size > 1) throw new ParseError('È ammesso un solo parametro: usa c oppure a, non entrambi.');
 
   const gradient = VARIABLES.map((v) => derive(F, v));
   const powers = new Set();
@@ -531,7 +534,7 @@ export function compileEquation(source) {
     source,
     ast: F,
     gradientAst: gradient,
-    param: parameters.size ? [...parameters][0] : null,
+    params: [...parameters].sort(),
     degree: polynomialDegree(F),
     glsl,
     f: (x, y, z, c = 0) => fx(x, y, z, c),

@@ -1,6 +1,6 @@
 # Mathgallery di Simo
 
-Un museo interattivo di forme matematiche. Sale aperte: **Sistemi dinamici** (mappa standard) e
+Un museo interattivo di forme matematiche. Sale aperte: **Sistemi dinamici** (mappa standard, gatto di Arnold) e
 **Superfici algebriche**, disegnate pixel per pixel con ray marching implicito in WebGL1. Sito statico, nessuna compilazione.
 
 ## Provarlo in locale
@@ -25,7 +25,7 @@ Il sito sarà su `https://corrsimone1-maker.github.io/mathgallerydisimo/`.
 | `src/app.js` | navigazione, gallerie, miniature |
 | `src/ui/coverflow.js` | galleria orizzontale in prospettiva |
 | `src/museum/` | registro delle sale, copertine, animazione all’ingresso |
-| `src/dynamics/` | mappa standard: matematica e vista |
+| `src/dynamics/` | mappa standard e gatto di Arnold: matematica e viste |
 | `src/surfaces/parser.js` | equazione → albero → derivate esatte → GLSL, JS, formula |
 | `src/surfaces/dataset.js` | catalogo delle superfici e schede |
 | `src/surfaces/geometry.js` | rette in forma esatta, ricerca numerica dei nodi |

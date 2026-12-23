@@ -37,11 +37,7 @@
     <section class="view" id="dynamics" aria-label="Sistemi dinamici" hidden>
       <h1 class="view-title">Sistemi dinamici</h1>
       <div class="flow" id="dynamics-flow" role="group" aria-label="Galleria dei sistemi dinamici"></div>
-      <div class="caption" aria-live="polite">
-        <h2 id="dynamics-title"></h2>
-        <p id="dynamics-blurb"></p>
-        <button type="button" class="button" id="dynamics-enter">Apri</button>
-      </div>
+      <p class="position position--blurb" id="dynamics-position" aria-live="polite"></p>
     </section>
 
     <section class="view" id="hall" aria-label="Superfici algebriche" hidden>
@@ -85,11 +81,7 @@
       </div>
 
       <div class="param" id="param-block" hidden>
-        <label class="slider">
-          <span class="math" id="param-name">c</span>
-          <input type="range" id="param">
-          <output class="math" id="param-value"></output>
-        </label>
+        <div class="param-sliders" id="param-sliders"></div>
         <div class="row" id="param-presets" role="group" aria-label="Valori notevoli"></div>
       </div>
 
@@ -209,6 +201,77 @@
           <li>R. S. MacKay, I. C. Percival, Comm. Math. Phys. 98 (1985), 469.</li>
           <li>J.-Ll. Figueras, A. Haro, A. Luque, Found. Comput. Math. 17 (2017), 1123.</li>
           <li>E. Sander, J. D. Meiss, Physica D 411 (2020), 132569.</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+  <section class="studio lab" id="cat" aria-label="Gatto di Arnold" hidden>
+    <header class="studio-bar">
+      <button type="button" class="icon-button" id="cat-exit" aria-label="Torna ai sistemi dinamici">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+      </button>
+      <div class="studio-heading">
+        <h1>Gatto di Arnold</h1>
+        <p class="math">(<i>x, y</i>) ↦ (2<i>x</i> + <i>y</i>, <i>x</i> + <i>y</i>) mod 1</p>
+      </div>
+      <button type="button" class="button button--quiet" id="cat-info" aria-expanded="false" aria-controls="cat-sheet">Scheda</button>
+    </header>
+
+    <div class="lab-stage" id="cat-stage">
+      <div class="portrait portrait--cat" id="cat-portrait">
+        <canvas id="cat-canvas" role="img" aria-label="Immagine sul toro"></canvas>
+      </div>
+    </div>
+
+    <div class="dock">
+      <label class="slider">
+        <span class="math"><i>n</i></span>
+        <input type="range" id="cat-step" min="0" step="1" aria-label="Numero di passi">
+        <output class="math" id="cat-step-value"></output>
+      </label>
+      <p class="readout" id="cat-readout" aria-live="polite"></p>
+      <div class="row" role="group" aria-label="Iterazione">
+        <button type="button" class="chip" id="cat-fold">Un passo, al rallentatore</button>
+        <button type="button" class="chip" id="cat-play" aria-pressed="false">Avvia</button>
+      </div>
+      <div class="row" id="cat-sizes" role="group" aria-label="Lato della griglia"></div>
+      <div class="row" id="cat-patterns" role="group" aria-label="Immagine">
+        <button type="button" class="chip" data-pattern="cat">Gatto</button>
+        <button type="button" class="chip" data-pattern="letter">Lettera</button>
+        <button type="button" class="chip" data-pattern="photo">Una tua foto</button>
+      </div>
+      <input type="file" id="cat-file" accept="image/*" hidden>
+      <div class="actions">
+        <button type="button" class="link-button" id="cat-back">Un passo indietro</button>
+        <button type="button" class="link-button" id="cat-reset">Ricomincia</button>
+      </div>
+    </div>
+
+    <aside class="sheet" id="cat-sheet" aria-labelledby="cat-sheet-title" hidden>
+      <header>
+        <h2 id="cat-sheet-title">Il gatto che ritorna</h2>
+        <button type="button" class="icon-button" id="cat-sheet-close" aria-label="Chiudi la scheda">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="sheet-body">
+        <h3>La sfida</h3>
+        <p>Premi «Avvia»: dopo pochi passi il gatto è irriconoscibile. Tornerà? Scommetti su quando, poi cambia <i>N</i> e riprova. La foto che carichi resta sul tuo dispositivo.</p>
+        <h3>L’idea chiave</h3>
+        <p>La mappa stira il quadrato lungo una direzione, lo schiaccia nell’altra, lo ritaglia e rimette i pezzi al loro posto. Sulla griglia <i>N</i>×<i>N</i>, però, è solo una permutazione di <i>N</i><sup>2</sup> pixel: una permutazione di un insieme finito ha ordine finito, quindi prima o poi tutto torna.</p>
+        <p>Il periodo <i>T</i>(<i>N</i>) non cresce con regolarità: <i>T</i>(124) = 15, <i>T</i>(101) = 25, <i>T</i>(150) = 300.</p>
+        <h3>Sotto il cofano</h3>
+        <p>La matrice <i>A</i> = [[2, 1], [1, 1]] ha determinante 1 e autovalori <i>λ</i><sup>±1</sup>, con <i>λ</i> = (3 + √5)/2 = φ<sup>2</sup>. È iperbolica: la direzione instabile è (φ, 1), quella stabile (1, −φ), ortogonali perché <i>A</i> è simmetrica. L’esponente di Lyapunov, ln <i>λ</i> ≈ 0,962, è anche l’entropia della mappa.</p>
+        <p><em>Mescolamento.</em> Per i caratteri <i>e<sub>k</sub></i>(<i>x</i>) = e<sup>2πi <i>k·x</i></sup> vale <i>e<sub>k</sub></i>∘<i>A<sup>n</sup></i> = <i>e<sub>j</sub></i> con <i>j</i> = <i>A<sup>n</sup>k</i>. Se <i>k</i> ≠ 0, <i>A<sup>n</sup>k</i> va all’infinito: la correlazione con un qualunque altro carattere si annulla per <i>n</i> grande, e per densità si ha mescolamento in <i>L</i><sup>2</sup>.</p>
+        <p><em>Orbite periodiche.</em> Sono periodici esattamente i punti a coordinate razionali. La griglia contiene quelli con denominatore <i>N</i>, per questo il ritorno non contraddice il mescolamento.</p>
+        <p><em>Fibonacci.</em> <i>A<sup>n</sup></i> = [[F<sub>2<i>n</i>+1</sub>, F<sub>2<i>n</i></sub>], [F<sub>2<i>n</i></sub>, F<sub>2<i>n</i>−1</sub>]], quindi per <i>N</i> > 2 il periodo <i>T</i>(<i>N</i>) è la metà del periodo di Pisano. Dyson e Falk: <i>T</i>(<i>N</i>) ≤ 3<i>N</i>, con uguaglianza se e solo se <i>N</i> = 2·5<sup><i>k</i></sup>, <i>k</i> ≥ 1.</p>
+        <p><em>Il passo al rallentatore</em> usa le potenze reali <i>A<sup>t</sup></i>, 0 ≤ <i>t</i> ≤ 1, che conservano l’area. È un modo di disegnare la deformazione: la mappa agisce a tempi discreti.</p>
+        <h3>Per approfondire</h3>
+        <ul class="refs">
+          <li>V. I. Arnold, A. Avez, Problèmes ergodiques de la mécanique classique (1967).</li>
+          <li>R. L. Adler, B. Weiss, Proc. Nat. Acad. Sci. 57 (1967), 1573.</li>
+          <li>F. J. Dyson, H. Falk, Amer. Math. Monthly 99 (1992), 603.</li>
         </ul>
       </div>
     </aside>

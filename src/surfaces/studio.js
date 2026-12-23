@@ -4,6 +4,7 @@
  */
 import { compileEquation } from './parser.js';
 import { clipToBall, findSingularPoints } from './geometry.js';
+import { paramList, defaultValues, argumentFor } from './dataset.js';
 
 export const PRESETS = [
   { label: 'Cuore di Taubin', equation: '(x^2 + 9/4 y^2 + z^2 - 1)^3 = x^2 z^3 + 9/80 y^2 z^3', R: 1.8 },
@@ -30,7 +31,10 @@ const toggle = (label, pressed, onChange) => {
   return button;
 };
 
-/** Rette, raggi e punti (in forma esatta) da sovrapporre a una superficie del catalogo. */
+/**
+ * Rette, raggi e punti (in forma esatta) da sovrapporre a una superficie del catalogo.
+ * `c` è ciò che restituisce argumentFor: il numero c oppure l'oggetto { a, b, c }.
+ */
 export function surfaceOverlays(surface, c, R, show) {
   const clip = (list) => list.map((l) => clipToBall(l, R)).filter(Boolean);
   const segments = [];
@@ -52,7 +56,7 @@ export class Studio {
     this.scene = null;
     this.frame = 0;
     this.idleTimer = 0;
-    this.lowScale = 0.55;
+    this.lowScale = 0.8;
     this.pointers = new Map();
     this.velocity = [0, 0];
     this.lastTap = 0;
@@ -92,9 +96,8 @@ export class Studio {
     this.root.dataset.mode = 'surface';
     this.surface = surface;
     this.compiled = compileEquation(surface.equation);
-    const p = surface.param;
     this.state = {
-      c: p ? p.default : 0,
+      params: defaultValues(surface),
       R: surface.view.boundRadius,
       defaultR: surface.view.boundRadius,
       dist: surface.view.camDistance,
@@ -112,7 +115,7 @@ export class Studio {
     };
     $('studio-title').textContent = surface.name;
     $('studio-formula').innerHTML = surface.formula;
-    this.buildParam(p);
+    this.buildParams(paramList(surface), surface.param?.presets);
     this.buildToggles();
     this.syncSliders();
     this.buildInfo();
@@ -128,11 +131,13 @@ export class Studio {
     this.root.dataset.mode = 'calculator';
     this.surface = null;
     this.state = {
-      c: 1, R: 3, defaultR: 3, dist: 9, yaw: -0.9, pitch: 0.4, opacity: 1, zoom: 1,
+      params: { a: 1, b: 1, c: 1 }, R: 3, defaultR: 3, dist: 9, yaw: -0.9, pitch: 0.4, opacity: 1, zoom: 1,
       cutAxis: 'z', cut: 1, axes: true, levels: false, lines: false, extras: false, points: false,
     };
     this.compiled = null;
     this.singular = [];
+    this.specs = {};
+    this.buildParams([]);
     $('studio-title').textContent = 'Calcolatore libero';
     $('studio-formula').textContent = 'F(x, y, z) = 0';
     this.setSheet(false);
@@ -150,7 +155,11 @@ export class Studio {
 
   /** Porta nel calcolatore la superficie aperta, con parametro e inquadratura correnti. */
   seedFromSurface() {
-    this.seed = { c: this.state.c, R: this.state.R };
+    this.seed = {
+      params: { ...this.state.params },
+      specs: Object.fromEntries(paramList(this.surface).map((spec) => [spec.name, spec])),
+      R: this.state.R,
+    };
     this.onOpenCalculator(this.surface.equation);
   }
 
@@ -159,7 +168,8 @@ export class Studio {
     this.state.R = this.state.defaultR = preset.R;
     this.state.dist = preset.R * 3;
     this.state.zoom = 1;
-    if (preset.c !== undefined) this.state.c = preset.c;
+    this.specs = {};
+    if (preset.c !== undefined) this.state.params.c = preset.c;
     this.submitEquation();
   }
 
@@ -185,7 +195,8 @@ export class Studio {
     }
     if (!this.safeCompile(compiled)) return; // la superficie visibile resta intatta
     if (this.seed) {
-      this.state.c = this.seed.c;
+      Object.assign(this.state.params, this.seed.params);
+      this.specs = this.seed.specs; // stessi intervalli che aveva nella galleria
       this.state.R = this.state.defaultR = this.seed.R;
       this.state.dist = this.seed.R * 3;
       this.seed = null;
@@ -196,7 +207,7 @@ export class Studio {
     const degree = compiled.degree === null ? 'non polinomiale' : `grado ${compiled.degree}`;
     this.setMessage(`Letta come ${compiled.html} <span class="dim">(${degree})</span>`);
     $('studio-formula').innerHTML = compiled.html;
-    this.buildParam(compiled.param ? { name: compiled.param, min: -7, max: 7, step: 0.01, presets: [] } : null);
+    this.buildParams(compiled.params.map((name) => this.specs[name] || { name, min: -7, max: 7, step: 0.01 }));
     this.syncSliders();
     this.refreshOverlays();
     this.invalidate();
@@ -215,7 +226,7 @@ export class Studio {
     button.disabled = true;
     button.textContent = 'Cerco…';
     setTimeout(() => {
-      const { points, nonIsolated } = findSingularPoints(this.compiled, this.state.c, this.state.R);
+      const { points, nonIsolated } = findSingularPoints(this.compiled, this.argument(), this.state.R);
       this.singular = nonIsolated && points.length > 24 ? [] : points;
       this.state.points = true;
       const radius = `nella sfera di raggio ${this.state.R.toFixed(2)}`;
@@ -232,21 +243,39 @@ export class Studio {
 
   /* ───────────── controlli ───────────── */
 
-  buildParam(param) {
-    const block = $('param-block');
-    block.hidden = !param;
-    this.param = param;
-    if (!param) return;
-    const input = $('param');
-    input.min = param.min;
-    input.max = param.max;
-    input.step = param.step;
-    this.state.c = clamp(this.state.c, param.min, param.max);
-    input.value = this.state.c;
-    $('param-name').textContent = param.label || param.name;
-    $('param-value').textContent = signed(this.state.c);
+  /** Il valore da passare a catalogo, ricerca numerica e scheda. */
+  argument() {
+    return this.surface ? argumentFor(this.surface, this.state.params) : this.state.params;
+  }
+
+  /** Un cursore per ciascun parametro; i valori notevoli solo per la famiglia a un parametro. */
+  buildParams(specs, presets = []) {
+    $('param-block').hidden = specs.length === 0;
+    this.sliders = new Map();
+    $('param-sliders').replaceChildren(
+      ...specs.map((spec) => {
+        const row = document.createElement('label');
+        row.className = 'slider';
+        row.innerHTML = '<span class="math"></span><input type="range"><output class="math"></output>';
+        const [name, input, output] = row.children;
+        name.textContent = spec.label || spec.name;
+        Object.assign(input, { min: spec.min, max: spec.max, step: spec.step });
+        const value = clamp(this.state.params[spec.name] ?? 1, spec.min, spec.max);
+        this.state.params[spec.name] = value;
+        input.value = value;
+        output.textContent = signed(value);
+        input.addEventListener('input', () => {
+          cancelAnimationFrame(this.glideFrame);
+          this.setParam(spec.name, Number(input.value));
+          this.invalidate(true);
+        });
+        this.sliders.set(spec.name, { input, output });
+        return row;
+      }),
+    );
+    $('param-presets').hidden = !presets.length;
     $('param-presets').replaceChildren(
-      ...(param.presets || []).map(({ value, label }) => {
+      ...presets.map(({ value, label }) => {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'chip';
@@ -261,14 +290,17 @@ export class Studio {
 
   markPresets() {
     for (const button of $('param-presets').children) {
-      button.setAttribute('aria-pressed', String(Math.abs(Number(button.dataset.value) - this.state.c) < 1e-6));
+      button.setAttribute('aria-pressed', String(Math.abs(Number(button.dataset.value) - this.state.params.c) < 1e-6));
     }
   }
 
-  setParam(value) {
-    this.state.c = value;
-    $('param').value = value;
-    $('param-value').textContent = signed(value);
+  setParam(name, value) {
+    this.state.params[name] = value;
+    const slider = this.sliders.get(name);
+    if (slider) {
+      slider.input.value = value;
+      slider.output.textContent = signed(value);
+    }
     this.markPresets();
     this.refreshOverlays();
     if (this.mode === 'surface') this.buildInfo();
@@ -278,9 +310,9 @@ export class Studio {
   /** Transizione continua fino a un preset: la deformazione è parte del contenuto. */
   glide(target) {
     cancelAnimationFrame(this.glideFrame);
-    const from = this.state.c;
+    const from = this.state.params.c;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      this.setParam(target);
+      this.setParam('c', target);
       this.invalidate();
       return;
     }
@@ -289,8 +321,8 @@ export class Studio {
       if (!this.open) return;
       const s = clamp((now - start) / 900, 0, 1);
       const eased = s < 0.5 ? 4 * s ** 3 : 1 - (-2 * s + 2) ** 3 / 2;
-      this.setParam(s === 1 ? target : from + (target - from) * eased);
-      this.invalidate();
+      this.setParam('c', s === 1 ? target : from + (target - from) * eased);
+      this.invalidate(s < 1); // in movimento a risoluzione ridotta, l'ultimo fotogramma pieno
       if (s < 1) this.glideFrame = requestAnimationFrame(step);
     };
     this.glideFrame = requestAnimationFrame(step);
@@ -331,11 +363,6 @@ export class Studio {
 
   bindControls() {
     const on = (id, event, handler) => $(id).addEventListener(event, handler);
-    on('param', 'input', (e) => {
-      cancelAnimationFrame(this.glideFrame);
-      this.setParam(Number(e.target.value));
-      this.invalidate(true);
-    });
     on('radius', 'input', (e) => {
       this.state.R = Number(e.target.value);
       this.refreshOverlays();
@@ -402,7 +429,7 @@ export class Studio {
   buildInfo() {
     const s = this.surface;
     if (!s) return;
-    const value = (v) => (typeof v === 'function' ? v(this.state.c) : v);
+    const value = (v) => (typeof v === 'function' ? v(this.argument()) : v);
     $('sheet-title').textContent = s.name;
     $('sheet-body').innerHTML = `
       <p class="math">${s.formula}</p>
@@ -420,18 +447,18 @@ export class Studio {
   refreshOverlays() {
     const { state, surface } = this;
     const { segments, points } = surface
-      ? surfaceOverlays(surface, state.c, state.R, state)
+      ? surfaceOverlays(surface, this.argument(), state.R, state)
       : { segments: [], points: [] };
     this.segments = segments;
     this.points = points;
     clearTimeout(this.nodesTimer);
     if (surface?.points?.numeric && state.points) {
-      const key = `${surface.id}:${state.c.toFixed(3)}`;
+      const key = `${surface.id}:${JSON.stringify(state.params)}`;
       if (this.numericKey === key) this.points.push(...this.numeric);
       else {
         // Newton costa decine di millisecondi: si calcola solo quando il parametro si ferma
         this.nodesTimer = setTimeout(() => {
-          this.numeric = findSingularPoints(this.compiled, state.c, surface.view.boundRadius, { seeds: 13 }).points;
+          this.numeric = findSingularPoints(this.compiled, this.argument(), surface.view.boundRadius, { seeds: 13 }).points;
           this.numericKey = key;
           this.refreshOverlays();
           this.invalidate();
@@ -460,7 +487,7 @@ export class Studio {
     return {
       equation: this.compiled,
       R: state.R,
-      c: state.c,
+      params: state.params,
       yaw: state.yaw,
       pitch: state.pitch,
       dist: state.dist * (state.R / state.defaultR) ** 0.7 * state.zoom * framing,
@@ -491,15 +518,15 @@ export class Studio {
     if (!this.open || !this.compiled || this.renderer.lost) return;
     if (!this.segments) this.refreshOverlays();
     const dpr = window.devicePixelRatio || 1;
-    // da fermi: fino a 2× su computer (Retina), 1.75× sul telefono, con un tetto ai pixel totali
-    const cap = window.matchMedia('(pointer: fine)').matches ? 2 : 1.75;
+    // da fermi: fino a 2× su computer (Retina), 2,5× sugli schermi 3× dei telefoni, con un tetto ai pixel
+    const cap = window.matchMedia('(pointer: fine)').matches ? 2 : 2.5;
     const budget = Math.sqrt(4.5e6 / Math.max(1, this.stage.clientWidth * this.stage.clientHeight));
     const full = Math.max(1, Math.min(cap, Math.max(dpr, 1.5), budget));
     const low = this.interactive;
     if (low && this.lastDraw && now - this.lastDraw < 200) {
       // risoluzione adattiva in base al tempo tra fotogrammi
       const delta = now - this.lastDraw;
-      this.lowScale = clamp(this.lowScale * (delta > 26 ? 0.9 : delta < 19 ? 1.04 : 1), 0.32, 1);
+      this.lowScale = clamp(this.lowScale * (delta > 26 ? 0.9 : delta < 19 ? 1.04 : 1), 0.6, 1);
     }
     this.lastDraw = low ? now : 0;
     const scale = low ? this.lowScale : full;

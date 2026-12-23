@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { TAU, GREENE_K, GOLDEN, GOLDEN_CONVERGENTS, step, classify, asResonance, periodicOrbit } from '../src/dynamics/standard-map.js';
+import { period, powerMod, transport, realPower } from '../src/dynamics/cat-map.js';
 
 test('la mappa conserva l’area (det DF = 1, verifica alle differenze finite)', () => {
   const h = 1e-6;
@@ -50,4 +51,32 @@ test('numero di rotazione e riconoscimento del caos', () => {
   assert.equal(classify(0.1, 0.1, 5).chaotic, true);
   assert.deepEqual(asResonance(1 / 3), [1, 3]);
   assert.equal(asResonance(GOLDEN), null);
+});
+
+test('gatto di Arnold: periodi sul reticolo', () => {
+  for (const [N, T] of [[2, 3], [101, 25], [124, 15], [150, 300], [250, 750]]) assert.equal(period(N), T, `N=${N}`);
+  for (let N = 2; N <= 400; N++) {
+    const T = period(N);
+    assert.deepEqual(powerMod(T, N), [1, 0, 0, 1], `N=${N}`);
+    assert.ok(T <= 3 * N, `Dyson–Falk, N=${N}`);
+    assert.equal(T === 3 * N, [10, 50, 250].includes(N), `uguaglianza, N=${N}`);
+  }
+});
+
+test('gatto di Arnold: il trasporto è una permutazione e torna dopo un periodo', () => {
+  const N = 37;
+  const source = Uint32Array.from({ length: N * N }, (_, i) => i);
+  const once = transport(source, new Uint32Array(N * N), N, 1);
+  assert.equal(new Set(once).size, N * N);
+  assert.notDeepEqual(once, source);
+  assert.deepEqual(transport(source, new Uint32Array(N * N), N, period(N)), source);
+});
+
+test('gatto di Arnold: potenze reali', () => {
+  const close = (a, b) => a.forEach((v, i) => assert.ok(Math.abs(v - b[i]) < 1e-12, `${a} vs ${b}`));
+  close(realPower(0), [1, 0, 0, 1]);
+  close(realPower(1), [2, 1, 1, 1]);
+  close(realPower(2), [5, 3, 3, 2]);
+  const [a, b, c, d] = realPower(0.37);
+  assert.ok(Math.abs(a * d - b * c - 1) < 1e-12);
 });

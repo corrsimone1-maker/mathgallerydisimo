@@ -33,16 +33,38 @@ export const HALLS = [
   },
 ];
 
-/** Le opere della sala dei sistemi dinamici. */
+/** Le opere della sala dei sistemi dinamici: card rettangolari, come nella galleria delle superfici. */
 export const DYNAMICS = [
   {
     id: 'standard',
     title: 'Mappa standard',
+    formula: '<i>p</i>′ = <i>p</i> + <i>K</i> sin <i>q</i>',
     blurb: 'Curve di Moser, isole di risonanza e il criterio di Greene.',
     open: true,
     draw: drawStandardMap,
   },
-  { id: 'biliardi', title: 'Biliardi', blurb: 'Ellisse, stadio, fungo: la forma del tavolo decide il destino.', open: false, draw: drawStadium },
-  { id: 'gatto', title: 'Gatto di Arnold', blurb: 'Un’immagine che si distrugge e poi ritorna.', open: false, draw: drawCatMap },
-  { id: 'kapitza', title: 'Pendolo di Kapitza', blurb: 'Vibrare in fretta per restare in piedi.', open: false, draw: drawKapitza },
+  {
+    id: 'gatto',
+    title: 'Gatto di Arnold',
+    formula: '(<i>x, y</i>) ↦ (2<i>x</i> + <i>y</i>, <i>x</i> + <i>y</i>)',
+    blurb: 'Un’immagine che si distrugge e poi ritorna.',
+    open: true,
+    draw: drawCatMap,
+  },
+  {
+    id: 'biliardi',
+    title: 'Biliardi',
+    formula: '(<i>s</i>, cos φ) ↦ (<i>s</i>′, cos φ′)',
+    blurb: 'Ellisse, stadio, fungo: la forma del tavolo decide il destino.',
+    open: false,
+    draw: drawStadium,
+  },
+  {
+    id: 'kapitza',
+    title: 'Pendolo di Kapitza',
+    formula: 'θ̈ = (<i>g</i> − <i>aω</i><sup>2</sup> cos <i>ωt</i>) sin θ / <i>ℓ</i>',
+    blurb: 'Vibrare in fretta per restare in piedi.',
+    open: false,
+    draw: drawKapitza,
+  },
 ];

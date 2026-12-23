@@ -6,7 +6,8 @@ import { Coverflow } from './ui/coverflow.js';
 import { HALLS, DYNAMICS } from './museum/registry.js';
 import { LiveCover } from './museum/live.js';
 import { StandardMapLab } from './dynamics/view.js';
-import { SURFACES, CATEGORIES, getSurface } from './surfaces/dataset.js';
+import { CatLab } from './dynamics/cat-view.js';
+import { SURFACES, CATEGORIES, getSurface, defaultValues, argumentFor } from './surfaces/dataset.js';
 import { compileEquation } from './surfaces/parser.js';
 import { Renderer } from './surfaces/renderer.js';
 import { Studio, surfaceOverlays } from './surfaces/studio.js';
@@ -26,6 +27,7 @@ const studio = new Studio(renderer, {
 });
 
 const lab = new StandardMapLab();
+const cat = new CatLab();
 const live = new LiveCover(renderer);
 
 /* ───────────── miniature: un solo contesto WebGL, un disegno per volta ───────────── */
@@ -51,9 +53,9 @@ const thumbnailWidth = Math.round(
 );
 
 function renderThumbnail(surface) {
-  const c = surface.param?.default ?? 0;
+  const params = defaultValues(surface);
   const R = surface.view.boundRadius;
-  const { segments, points } = surfaceOverlays(surface, c, R, {
+  const { segments, points } = surfaceOverlays(surface, argumentFor(surface, params), R, {
     lines: surface.lines?.on,
     extras: surface.extras?.on,
     points: false,
@@ -62,7 +64,7 @@ function renderThumbnail(surface) {
     {
       equation: compileEquation(surface.equation),
       R,
-      c,
+      params,
       yaw: surface.view.yaw,
       pitch: surface.view.pitch,
       dist: surface.view.camDistance * 0.96,
@@ -95,11 +97,11 @@ function scheduleThumbnails(delay = 40) {
 
 /* ───────────── Livello 1: l'ingresso ───────────── */
 
-/* una galleria di sale (o di opere) con la sua targa sotto */
+/* la galleria delle sale, con la sua targa sotto */
 function exhibitFlow(prefix, list, { onSelect } = {}) {
   const flow = new Coverflow($(`${prefix}-flow`), {
     onOpen: (i) => {
-      if (list[i].open) location.hash = list[i].route || `#/dinamica/${list[i].id}`;
+      if (list[i].open) location.hash = list[i].route;
     },
     onChange: (i, element) => {
       const item = list[i];
@@ -116,12 +118,12 @@ function exhibitFlow(prefix, list, { onSelect } = {}) {
 }
 
 function arch(item) {
-  const art = item.cover?.surface
+  const art = item.cover.surface
     ? `<img alt="" draggable="false" data-surface="${item.cover.surface}">`
-    : `<img alt="" draggable="false" src="${(item.cover?.draw || item.draw)()}">`;
+    : `<img alt="" draggable="false" src="${item.cover.draw()}">`;
   const label = item.room || (item.open ? '' : 'in preparazione');
   return html(`
-    <button type="button" class="card card--hall ${item.open ? '' : 'card--locked'}" aria-label="${item.title}${item.open ? '' : ', in preparazione'}">
+    <button type="button" class="card card--hall ${item.cover.draw ? 'card--window' : ''} ${item.open ? '' : 'card--locked'}" aria-label="${item.title}${item.open ? '' : ', in preparazione'}">
       <span class="card-art">${art}</span>
       ${label ? `<span class="${item.room ? 'card-room' : 'card-status'}">${label}</span>` : ''}
     </button>`);
@@ -133,8 +135,26 @@ const animate = (item, element) => {
 const lobbyFlow = exhibitFlow('lobby', HALLS, { onSelect: animate });
 lobbyFlow.setItems(HALLS.map(arch), HALLS.findIndex((hall) => hall.id === 'superfici'));
 
-const dynamicsFlow = exhibitFlow('dynamics', DYNAMICS);
-dynamicsFlow.setItems(DYNAMICS.map(arch), 0);
+/* ───────────── Livello 2: Sistemi dinamici ───────────── */
+
+const workCard = (w) =>
+  html(`
+    <button type="button" class="card card--work ${w.open ? '' : 'card--locked'}" aria-label="${w.title}${w.open ? '' : ', in preparazione'}">
+      <span class="card-art"><img alt="" draggable="false" src="${w.draw()}"></span>
+      <span class="card-name">${w.title}</span>
+      <span class="card-formula">${w.formula}</span>
+      <span class="card-degree">${w.open ? 'tocca per aprire' : 'in preparazione'}</span>
+    </button>`);
+
+const dynamicsFlow = new Coverflow($('dynamics-flow'), {
+  onOpen: (i) => {
+    if (DYNAMICS[i].open) location.hash = `#/dinamica/${DYNAMICS[i].id}`;
+  },
+  onChange: (i) => {
+    $('dynamics-position').textContent = DYNAMICS[i].blurb;
+  },
+});
+dynamicsFlow.setItems(DYNAMICS.map(workCard), 0);
 
 /* ───────────── Livello 2: Superfici algebriche ───────────── */
 
@@ -201,7 +221,7 @@ function route() {
   let view = 'lobby';
   if (surface || calculator) view = 'studio';
   else if (section === 'superfici') view = 'hall';
-  else if (section === 'dinamica') view = argument === 'standard' ? 'lab' : 'dynamics';
+  else if (section === 'dinamica') view = argument === 'standard' ? 'lab' : argument === 'gatto' ? 'cat' : 'dynamics';
   const previous = document.body.dataset.view;
 
   document.body.dataset.view = view;
@@ -212,6 +232,7 @@ function route() {
   if (view !== 'lobby') live.stop();
   if (view !== 'studio' && studio.open) studio.hide();
   if (view !== 'lab' && lab.open) lab.hide();
+  if (view !== 'cat' && cat.open) cat.hide();
 
   if (view === 'studio') {
     clearTimeout(thumbnailTimer);
@@ -238,6 +259,13 @@ function route() {
     $('lab-back').focus({ preventScroll: true });
     return;
   }
+  if (view === 'cat') {
+    clearTimeout(thumbnailTimer);
+    cat.show();
+    document.title = 'Gatto di Arnold | Mathgallery';
+    $('cat-exit').focus({ preventScroll: true });
+    return;
+  }
 
   document.title = { lobby: 'Mathgallery di Simo', hall: 'Superfici algebriche | Mathgallery', dynamics: 'Sistemi dinamici | Mathgallery' }[view];
   const flow = flows[view];
@@ -259,6 +287,7 @@ window.addEventListener('hashchange', (event) => {
 });
 $('studio-back').addEventListener('click', () => goUp('#/superfici'));
 $('lab-back').addEventListener('click', () => goUp('#/dinamica'));
+$('cat-exit').addEventListener('click', () => goUp('#/dinamica'));
 $('crumb').addEventListener('click', (e) => {
   e.preventDefault();
   goUp('#/');
@@ -270,6 +299,9 @@ document.addEventListener('keydown', (e) => {
     else goUp('#/superfici');
   } else if (lab.open) {
     if (!$('lab-sheet').hidden) lab.setSheet(false);
+    else goUp('#/dinamica');
+  } else if (cat.open) {
+    if (!$('cat-sheet').hidden) cat.setSheet(false);
     else goUp('#/dinamica');
   } else if (document.body.dataset.view !== 'lobby') goUp('#/');
 });

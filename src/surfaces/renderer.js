@@ -23,7 +23,7 @@ precision mediump float;
 uniform vec2 uRes;
 uniform vec2 uShift;
 uniform vec3 uEye, uRight, uUp, uFwd;
-uniform float uTanFov, uR, uC, uStepScale, uOpacity, uLevels, uLevelStep;
+uniform float uTanFov, uR, uA, uB, uC, uStepScale, uOpacity, uLevels, uLevelStep;
 uniform int uSteps;
 uniform vec4 uCut;
 uniform vec3 uSegA[${maxSegments}];
@@ -331,7 +331,7 @@ export class Renderer {
   }
 
   /**
-   * scene = { equation, R, c, yaw, pitch, dist, maxSteps, stepScale, opacity,
+   * scene = { equation, R, c | params: {a, b, c}, yaw, pitch, dist, maxSteps, stepScale, opacity,
    *           cut: {axis, value} | null, segments: [[a,b]], axisSegments: [[a,b]],
    *           points: [p], levels: bool, shift: [x,y] (frazioni del canvas) }
    */
@@ -367,7 +367,7 @@ export class Renderer {
     gl.uniform3fv(u('uUp'), up);
     gl.uniform1f(u('uTanFov'), 0.37);
     gl.uniform1f(u('uR'), R);
-    gl.uniform1f(u('uC'), scene.c || 0);
+    for (const name of ['a', 'b', 'c']) gl.uniform1f(u(`u${name.toUpperCase()}`), scene.params?.[name] ?? scene.c ?? 0);
     gl.uniform1f(u('uStepScale'), scene.stepScale || 0.6);
     gl.uniform1i(u('uSteps'), scene.maxSteps || 220);
     gl.uniform1f(u('uOpacity'), scene.opacity ?? 1);

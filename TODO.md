@@ -12,17 +12,10 @@ Questo è l'unico elenco di ciò che manca. **Chi implementa cancella da qui.**
 
 ## A. Modifiche richieste all'app (priorità)
 
-- **Home: giudizio di Simo sul nuovo stile.** Online c'è la direzione «Notte» (blu profondo,
-  ottone, avorio, Marcellus ed EB Garamond, sale come portali ad arco). Alternativa mostrata a
-  confronto, «Marmo»: fondo calcare `#e9e5db`, testo inchiostro, titoli in Bodoni Moda, nicchie
-  scure con cornice avorio. Si tiene, si ritocca o si passa a «Marmo» secondo quello che dice.
-- **Tutto più elegante e premium**, in generale: qualcosa non lo convince. Conviene proporre
-  un paio di direzioni visive da confrontare prima di rifare tutto.
+- **Tutto più elegante e premium**: la direzione scelta è «Notte» (quella online). Restano
+  i ritocchi che Simo segnala.
 - **Tastierino per le equazioni**, come quello di GeoGebra, apribile con un tasto quando si scrive
   o si modifica un'equazione.
-- **Equazioni generiche in galleria**: per esempio x²/a² + y²/b² + z²/c² = 1 invece dei numeri,
-  anche se la figura è disegnata con valori particolari. Vale per tutte le superfici.
-  (Nota: oggi il parser accetta un solo parametro; per muovere a, b, c ne servono più d'uno.)
 - **Galleria divisa in sezioni**: accanto a «Calcolatore libero» una card per le quadriche, una
   per le cubiche, ecc.; cliccando si apre la galleria di quella sezione. Ciò che non è
   catalogabile va in una sezione a parte.
@@ -31,9 +24,10 @@ Questo è l'unico elenco di ciò che manca. **Chi implementa cancella da qui.**
   sezione adatta e, nel calcolatore, intitolare i tasti «Esempi». «Con un polo» è la stessa
   superficie della «Cubica delle tangenti» (z = (x+y)/(xy−1) equivale a x+y+z = xyz).
   Il giroide non è algebrico.
-- **Qualità delle superfici**: per alcuni valori di c è tutto liscio, per altri sgrana.
-  Da riprodurre e diagnosticare. Cause possibili (non verificate): risoluzione ridotta mentre si
-  muove un cursore, ray marching vicino ai punti singolari, tetto alla risoluzione da fermi.
+- **Qualità delle superfici**: alzata la risoluzione sul telefono (da fermi e in movimento);
+  da confermare con Simo sull’iPhone. Nel browser di prova il ray marching coincide con un
+  riferimento molto più fine, quindi se sgrana ancora servono screenshot, superficie e valore
+  del parametro.
 - **Curve in galleria**, non solo superfici.
 
 ## B. Correzioni alla lista, da rispettare quando si implementa
@@ -83,8 +77,6 @@ Avvertenze di implementazione:
   - *Scheda:* il ponte storico tra biliardi caotici e gas di sfere dure in meccanica statistica.
 
 ### 2. Sistemi Dinamici & Hamiltoniani
-- **Mappa del gatto di Arnold** su $\mathbb{T}^2$: azione iperbolica, stiramento/ripiegamento, mescolamento e periodicità razionale su griglie discrete $N \times N$ (con immagine/pattern personalizzabile).
-  - *Scheda:* perché un'immagine distrutta in 2 mosse torna miracolosamente intera dopo un numero finito di iterazioni su una griglia discreta.
 - **Sistema di Hénon–Heiles:** $V(x,y) = \frac{1}{2}(x^2+y^2) + x^2y - \frac{1}{3}y^3$, slider sull'energia da $E=0$ alla soglia di fuga $E = 1/6$ + sezione di Poincaré a $x = 0$.
   - *Scheda:* nato per modellare il moto delle stelle in una galassia — dal moto ordinato alla fuga oltre i tre punti di sella.
 - **Mappa del *flip time* del pendolo doppio:** quadro frattale su $(\theta_1, \theta_2)$ colorato per tempo al primo giro completo; tocchi un pixel e parte il pendolo corrispondente.

@@ -2,12 +2,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { compileEquation, ParseError } from '../src/surfaces/parser.js';
-import { SURFACES, getSurface } from '../src/surfaces/dataset.js';
+import { SURFACES, getSurface, defaultValues } from '../src/surfaces/dataset.js';
 import { cayleyClebschLines, findSingularPoints, clipToBall } from '../src/surfaces/geometry.js';
 
 let seed = 7;
 const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-const paramValues = (s) => (s.param ? [s.param.default, ...s.param.presets.map((p) => p.value)] : [0]);
+/* per ogni superficie: i valori di default, quelli notevoli e, se ha più parametri, una terna a caso */
+const paramValues = (s) => {
+  if (s.params) return [defaultValues(s), Object.fromEntries(s.params.map((p) => [p.name, p.min + (p.max - p.min) * random()]))];
+  return s.param ? [s.param.default, ...s.param.presets.map((p) => p.value)] : [0];
+};
 const at = (l, t) => l.p.map((v, i) => v + t * l.d[i]);
 
 test('le derivate simboliche coincidono con le differenze finite', () => {
@@ -39,9 +43,11 @@ test('parser: precedenze, moltiplicazione implicita, errori', () => {
   assert.equal(value('x = y', 5, 2), 3);
   assert.equal(value('x² + 2,5y', 2, 2), 9);
   assert.ok(Math.abs(value('sin(pi x)', 0.5) - 1) < 1e-12);
-  assert.equal(compileEquation('x^2 + c').param, 'c');
-  assert.equal(compileEquation('x y - a z').param, 'a');
-  for (const bad of ['', 'x +', 'x = y = z', '(x', 'x)', 'foo(x)', 'x + a + c', '3 = 3', 'sin x', 'x/0']) {
+  assert.deepEqual(compileEquation('x^2 + c').params, ['c']);
+  assert.deepEqual(compileEquation('x^2/a^2 + y^2/b^2 - c').params, ['a', 'b', 'c']);
+  assert.equal(compileEquation('x^2/a^2 + y^2/b^2 - c').f(2, 3, 0, { a: 2, b: 3, c: 2 }), 0);
+  assert.equal(compileEquation('(a - b) x^3 + y').degree, 3);
+  for (const bad of ['', 'x +', 'x = y = z', '(x', 'x)', 'foo(x)', 'x + d', '3 = 3', 'sin x', 'x/0']) {
     assert.throws(() => compileEquation(bad), ParseError, bad);
   }
 });
@@ -61,7 +67,7 @@ test('le rette disegnate stanno sulle superfici', () => {
     const k = compileEquation(s.equation);
     for (const c of paramValues(s)) {
       for (const l of [...(s.lines?.get(c) || []), ...(s.extras?.get(c) || [])]) {
-        for (const t of [0, 0.3, 1, 2.5]) assert.ok(Math.abs(k.f(...at(l, t), c)) < 1e-8, `${s.id} c=${c}`);
+        for (const t of [0, 0.3, 1, 2.5]) assert.ok(Math.abs(k.f(...at(l, t), c)) < 1e-8, `${s.id} ${JSON.stringify(c)}`);
       }
     }
   }
