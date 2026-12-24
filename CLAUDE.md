@@ -10,6 +10,9 @@ si implementa ciò che è elencato e si **cancella** ogni voce solo dopo averla 
 
 ## Pubblicazione
 
+Simo vuole che le modifiche vadano su `main` subito, senza chiedere conferma, una volta passati i
+controlli qui sotto.
+
 A ogni pubblicazione su `main` si aumenta di uno `VERSION` in `src/version.js` (il «v…» in fondo
 alla home).
 
