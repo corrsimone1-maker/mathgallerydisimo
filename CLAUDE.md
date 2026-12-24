@@ -11,7 +11,8 @@ si implementa ciò che è elencato e si **cancella** ogni voce solo dopo averla 
 ## Pubblicazione
 
 Simo vuole che le modifiche vadano su `main` subito, senza chiedere conferma, una volta passati i
-controlli qui sotto.
+controlli qui sotto. Anche a metà lavoro: ogni volta che una parte è finita e verificata si pubblica,
+senza aspettare la fine dell’intera richiesta.
 
 A ogni pubblicazione su `main` si aumenta di uno `VERSION` in `src/version.js` (il «v…» in fondo
 alla home).
