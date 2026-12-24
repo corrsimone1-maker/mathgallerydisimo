@@ -14,16 +14,6 @@ Questo è l'unico elenco di ciò che manca. **Chi implementa cancella da qui.**
 
 - **Tutto più elegante e premium**: la direzione scelta è «Notte» (quella online). Restano
   i ritocchi che Simo segnala.
-- **Tastierino per le equazioni**, come quello di GeoGebra, apribile con un tasto quando si scrive
-  o si modifica un'equazione.
-- **Galleria divisa in sezioni**: accanto a «Calcolatore libero» una card per le quadriche, una
-  per le cubiche, ecc.; cliccando si apre la galleria di quella sezione. Ciò che non è
-  catalogabile va in una sezione a parte.
-- **Esempi del calcolatore** (Cuore di Taubin, Giroide, Con un polo, Tanglecube): Simo non capiva
-  perché compaiano lì e non in galleria. Sono solo equazioni di prova. Dar loro una card nella
-  sezione adatta e, nel calcolatore, intitolare i tasti «Esempi». «Con un polo» è la stessa
-  superficie della «Cubica delle tangenti» (z = (x+y)/(xy−1) equivale a x+y+z = xyz).
-  Il giroide non è algebrico.
 - **Qualità delle superfici**: alzata la risoluzione sul telefono (da fermi e in movimento);
   da confermare con Simo sull’iPhone. Nel browser di prova il ray marching coincide con un
   riferimento molto più fine, quindi se sgrana ancora servono screenshot, superficie e valore

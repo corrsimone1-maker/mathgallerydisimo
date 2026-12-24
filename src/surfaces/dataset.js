@@ -25,12 +25,16 @@ import {
   scaleLines,
 } from './geometry.js';
 
+/** Le sezioni della galleria, nell'ordine in cui compaiono; `cover` è la superficie in copertina. */
 export const CATEGORIES = [
-  { id: 'tutte', label: 'Tutte' },
-  { id: 'quadriche', label: 'Quadriche' },
-  { id: 'cubiche', label: 'Cubiche' },
-  { id: 'singolari', label: 'Quartiche & Singolarità' },
+  { id: 'quadriche', label: 'Quadriche', note: 'grado 2', cover: 'iperboloide-una' },
+  { id: 'cubiche', label: 'Cubiche', note: 'grado 3', cover: 'clebsch' },
+  { id: 'quartiche', label: 'Quartiche', note: 'grado 4', cover: 'kummer' },
+  { id: 'sestiche', label: 'Sestiche', note: 'grado 6', cover: 'barth' },
+  { id: 'altre', label: 'Non algebriche', note: 'equazioni trascendenti', cover: 'giroide' },
 ];
+
+export const getCategory = (id) => CATEGORIES.find((c) => c.id === id) || null;
 
 const near = (c, v) => Math.abs(c - v) < 1e-6;
 const view = (boundRadius, camDistance, extra = {}) => ({
@@ -92,6 +96,16 @@ function chmutovNodes(c) {
     }
   }
   return out;
+}
+
+/* punti con ∇F = 0 sul tanglecube: le coordinate valgono 0 o ±√(5/2), tante non nulle quante ne chiede c */
+function tanglecubePoints(c) {
+  const nonzero = [0, 6.25, 12.5, 18.75].findIndex((v) => near(c, v));
+  if (nonzero < 1) return []; // c = 0 è il solo punto isolato nell'origine
+  const r = Math.sqrt(2.5);
+  const coordinates = [-r, 0, r];
+  return coordinates.flatMap((x) => coordinates.flatMap((y) => coordinates.map((z) => [x, y, z])))
+    .filter((p) => p.filter(Boolean).length === nonzero);
 }
 
 const CAYLEY_NODES = [[-1, -1, -1], [-1, 1, 1], [1, -1, 1], [1, 1, -1]];
@@ -259,7 +273,7 @@ export const SURFACES = [
         'Con <i>x</i> = tan α, <i>y</i> = tan β, <i>z</i> = tan γ l’equazione diventa α + β + γ ∈ πℤ: le tre falde reali corrispondono a −π, 0, π.',
         'Tre rette reali affini, concorrenti in O nel piano tangente <i>x</i> + <i>y</i> + <i>z</i> = 0: l’origine è un punto di Eckardt.',
         'In totale 12 rette, come per ogni cubica con tre nodi A<sub>1</sub>: 3 reali affini, 3 all’infinito, 6 complesse.',
-        'È il grafico di <i>z</i> = (<i>x</i> + <i>y</i>)/(<i>xy</i> − 1).',
+        'È tutta e sola il grafico di <i>z</i> = (<i>x</i> + <i>y</i>)/(<i>xy</i> − 1): su <i>xy</i> = 1 non ha punti reali. Nel calcolatore è l’esempio «Con un polo».',
       ],
     },
   },
@@ -284,12 +298,12 @@ export const SURFACES = [
     },
   },
 
-  /* ───────────── Quartiche e singolarità ───────────── */
+  /* ───────────── Quartiche ───────────── */
   {
     id: 'steiner',
     name: 'Superficie romana di Steiner',
     shortName: 'Romana di Steiner',
-    category: 'singolari',
+    category: 'quartiche',
     degree: 4,
     equation: 'x^2 y^2 + y^2 z^2 + z^2 x^2 - x y z = 0',
     formula: '<i>x</i><sup>2</sup><i>y</i><sup>2</sup> + <i>y</i><sup>2</sup><i>z</i><sup>2</sup> + <i>z</i><sup>2</sup><i>x</i><sup>2</sup> = <i>xyz</i>',
@@ -314,7 +328,7 @@ export const SURFACES = [
     id: 'kummer',
     name: 'Superficie di Kummer',
     shortName: 'Kummer',
-    category: 'singolari',
+    category: 'quartiche',
     degree: 4,
     equation: '(x^2 + y^2 + z^2 - c)^2 = (3c - 1)/(3 - c) * ((1 - z)^2 - 2x^2) * ((1 + z)^2 - 2y^2)',
     formula: '(<i>r</i><sup>2</sup> − <i>μ</i><sup>2</sup>)<sup>2</sup> = λ <i>pqst</i>',
@@ -348,7 +362,7 @@ export const SURFACES = [
     id: 'chmutov',
     name: 'Superficie di Chmutov',
     shortName: 'Chmutov',
-    category: 'singolari',
+    category: 'quartiche',
     degree: 4,
     equation: '(8x^4 - 8x^2 + 1) + (8y^4 - 8y^2 + 1) + (8z^4 - 8z^2 + 1) - c = 0',
     formula: 'T<sub>4</sub>(<i>x</i>) + T<sub>4</sub>(<i>y</i>) + T<sub>4</sub>(<i>z</i>) = <i>c</i>',
@@ -380,9 +394,78 @@ export const SURFACES = [
     },
   },
   {
+    id: 'toro',
+    name: 'Toro',
+    category: 'quartiche',
+    degree: 4,
+    equation: '(x^2 + y^2 + z^2 + a^2 - b^2)^2 = 4a^2(x^2 + y^2)',
+    formula: '(<i>r</i><sup>2</sup> + R<sup>2</sup> − <i>ρ</i><sup>2</sup>)<sup>2</sup> = 4R<sup>2</sup>(<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup>)',
+    params: [{ ...axis('a', 1.2, 0.8, 1.25), label: 'R' }, { ...axis('b', 0.5, 0.15, 0.7), label: 'ρ' }],
+    view: view(2.0, 5.4, { pitch: 0.62 }),
+    info: {
+      homogeneous: '(<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> + <i>z</i><sup>2</sup> + (R<sup>2</sup> − <i>ρ</i><sup>2</sup>)<i>w</i><sup>2</sup>)<sup>2</sup> − 4R<sup>2</sup>(<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup>)<i>w</i><sup>2</sup> = 0',
+      singular: 'La parte reale è liscia (qui R > <i>ρ</i>). Su ℂ però ci sono la conica doppia all’infinito (l’assoluto) e due punti conici in (0, 0, ±i√(R<sup>2</sup> − <i>ρ</i><sup>2</sup>)).',
+      facts: ({ a, b }) => [
+        `R = ${show(a)} (raggio maggiore), <i>ρ</i> = ${show(b)} (raggio del tubo).`,
+        'Ciclide di Dupin; i piani bitangenti la tagliano in due cerchi di Villarceau.',
+        '<i>K</i> > 0 all’esterno e <i>K</i> < 0 all’interno, con ∫<i>K</i> d<i>A</i> = 0 (Gauss–Bonnet).',
+      ],
+    },
+  },
+  {
+    id: 'tanglecube',
+    name: 'Tanglecube',
+    category: 'quartiche',
+    degree: 4,
+    equation: 'x^4 - 5x^2 + y^4 - 5y^2 + z^4 - 5z^2 + c = 0',
+    formula: '∑ (<i>x</i><sup>4</sup> − 5<i>x</i><sup>2</sup>) + <i>c</i> = 0',
+    view: view(4, 12.6, { maxSteps: 280, stepScale: 0.55, yaw: -0.75, pitch: 0.42 }),
+    param: {
+      name: 'c',
+      min: 0,
+      max: 18.75,
+      step: 0.05,
+      default: 11.8,
+      presets: [
+        { value: 6.25, label: '6 nodi' },
+        { value: 11.8, label: 'Genere 5' },
+        { value: 12.5, label: '12 nodi' },
+      ],
+    },
+    points: { label: 'Punti singolari', on: true, get: (c) => tanglecubePoints(c) },
+    isolated: (c) => (near(c, 0) ? [[0, 0, 0]] : near(c, 18.75) ? tanglecubePoints(c) : []),
+    info: {
+      homogeneous: '∑ (<i>x</i><sup>4</sup> − 5<i>x</i><sup>2</sup><i>w</i><sup>2</sup>) + <i>cw</i><sup>4</sup> = 0, somma su <i>x, y, z</i>',
+      singular: (c) => {
+        if (near(c, 0)) return 'Un punto reale isolato nell’origine (nodo A<sub>1</sub>).';
+        if (near(c, 6.25)) return '6 nodi A<sub>1</sub>: le permutazioni di (±√(5/2), 0, 0).';
+        if (near(c, 12.5)) return '12 nodi A<sub>1</sub>: le permutazioni di (±√(5/2), ±√(5/2), 0).';
+        if (near(c, 18.75)) return '8 punti reali isolati (±√(5/2), ±√(5/2), ±√(5/2)), nodi A<sub>1</sub>.';
+        return 'La parte reale affine è liscia. I soli valori singolari reali di <i>c</i> sono 0, 25/4, 25/2 e 75/4.';
+      },
+      facts: (c) => {
+        const topology =
+          near(c, 0) ? 'Una superficie chiusa più il punto isolato.'
+          : c < 6.25 && !near(c, 6.25) ? 'Due sfere topologiche, una dentro l’altra.'
+          : near(c, 6.25) ? 'Le due falde si toccano in 6 punti, al centro delle facce del cubo.'
+          : near(c, 12.5) ? 'Gli otto lobi si toccano a due a due, a metà degli spigoli del cubo.'
+          : near(c, 18.75) ? 'Restano solo gli 8 vertici del cubo.'
+          : c < 12.5 ? 'Una superficie chiusa connessa di genere 5: otto lobi ai vertici di un cubo, uniti da dodici tubi lungo gli spigoli.'
+          : 'Otto ovali disgiunti, uno per vertice del cubo.';
+        return [
+          topology,
+          'Per la teoria di Morse la topologia cambia solo ai valori critici di <i>g</i>(<i>x</i>) + <i>g</i>(<i>y</i>) + <i>g</i>(<i>z</i>), con <i>g</i>(<i>t</i>) = <i>t</i><sup>4</sup> − 5<i>t</i><sup>2</sup>.',
+          'Con <i>c</i> = 11,8 è l’esempio «Tanglecube» del calcolatore.',
+        ];
+      },
+    },
+  },
+
+  /* ───────────── Sestiche ───────────── */
+  {
     id: 'barth',
     name: 'Sestica di Barth',
-    category: 'singolari',
+    category: 'sestiche',
     degree: 6,
     equation: '4 (2.6180339887x^2 - y^2) (2.6180339887y^2 - z^2) (2.6180339887z^2 - x^2) = 4.2360679775 (x^2 + y^2 + z^2 - 1)^2',
     formula: '4(φ<sup>2</sup><i>x</i><sup>2</sup> − <i>y</i><sup>2</sup>)(φ<sup>2</sup><i>y</i><sup>2</sup> − <i>z</i><sup>2</sup>)(φ<sup>2</sup><i>z</i><sup>2</sup> − <i>x</i><sup>2</sup>) = (1 + 2φ)(<i>r</i><sup>2</sup> − 1)<sup>2</sup>',
@@ -398,21 +481,53 @@ export const SURFACES = [
     },
   },
   {
-    id: 'toro',
-    name: 'Toro',
-    category: 'singolari',
-    degree: 4,
-    equation: '(x^2 + y^2 + z^2 + a^2 - b^2)^2 = 4a^2(x^2 + y^2)',
-    formula: '(<i>r</i><sup>2</sup> + R<sup>2</sup> − <i>ρ</i><sup>2</sup>)<sup>2</sup> = 4R<sup>2</sup>(<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup>)',
-    params: [{ ...axis('a', 1.2, 0.8, 1.25), label: 'R' }, { ...axis('b', 0.5, 0.15, 0.7), label: 'ρ' }],
-    view: view(2.0, 5.4, { pitch: 0.62 }),
+    id: 'cuore',
+    name: 'Cuore di Taubin',
+    category: 'sestiche',
+    degree: 6,
+    equation: '(x^2 + 9/4 y^2 + z^2 - 1)^3 = x^2 z^3 + 9/80 y^2 z^3',
+    formula: '(<i>x</i><sup>2</sup> + <sup>9</sup>⁄<sub>4</sub><i>y</i><sup>2</sup> + <i>z</i><sup>2</sup> − 1)<sup>3</sup> = (<i>x</i><sup>2</sup> + <sup>9</sup>⁄<sub>80</sub><i>y</i><sup>2</sup>) <i>z</i><sup>3</sup>',
+    view: view(1.8, 4.6, { maxSteps: 320, stepScale: 0.5, yaw: -1.35, pitch: 0.2 }),
+    points: { label: 'Cuspidi', on: false, get: () => [[0, 0, 1], [0, 0, -1]] },
     info: {
-      homogeneous: '(<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> + <i>z</i><sup>2</sup> + (R<sup>2</sup> − <i>ρ</i><sup>2</sup>)<i>w</i><sup>2</sup>)<sup>2</sup> − 4R<sup>2</sup>(<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup>)<i>w</i><sup>2</sup> = 0',
-      singular: 'La parte reale è liscia (qui R > <i>ρ</i>). Su ℂ però ci sono la conica doppia all’infinito (l’assoluto) e due punti conici in (0, 0, ±i√(R<sup>2</sup> − <i>ρ</i><sup>2</sup>)).',
-      facts: ({ a, b }) => [
-        `R = ${show(a)} (raggio maggiore), <i>ρ</i> = ${show(b)} (raggio del tubo).`,
-        'Ciclide di Dupin; i piani bitangenti la tagliano in due cerchi di Villarceau.',
-        '<i>K</i> > 0 all’esterno e <i>K</i> < 0 all’interno, con ∫<i>K</i> d<i>A</i> = 0 (Gauss–Bonnet).',
+      homogeneous: '(<i>x</i><sup>2</sup> + <sup>9</sup>⁄<sub>4</sub><i>y</i><sup>2</sup> + <i>z</i><sup>2</sup> − <i>w</i><sup>2</sup>)<sup>3</sup> − (<i>x</i><sup>2</sup> + <sup>9</sup>⁄<sub>80</sub><i>y</i><sup>2</sup>) <i>z</i><sup>3</sup><i>w</i> = 0',
+      singular: 'I punti reali con ∇<i>F</i> = 0 sono (0, 0, ±1), di tipo A<sub>2</sub>, e tutta l’ellisse <i>x</i><sup>2</sup> + <sup>9</sup>⁄<sub>4</sub><i>y</i><sup>2</sup> = 1, <i>z</i> = 0.',
+      facts: [
+        'Sull’ellisse la superficie reale è liscia, anche se ∇<i>F</i> = 0: vicino ad essa <i>F</i> = <i>u</i><sup>3</sup> − <i>k</i><sup>3</sup><i>z</i><sup>3</sup> con <i>k</i> > 0, e l’unico ramo reale è <i>u</i> = <i>kz</i>. Gli altri due sono complessi coniugati.',
+        'La fossetta in alto e la punta in basso sono le due singolarità vere anche per l’occhio.',
+        'L’equazione è dovuta a G. Taubin, che studiava il disegno di curve e superfici implicite (1993–94).',
+      ],
+    },
+  },
+
+  /* ───────────── Non algebriche ───────────── */
+  {
+    id: 'giroide',
+    name: 'Giroide',
+    category: 'altre',
+    degree: null,
+    equation: 'sin(x)cos(y) + sin(y)cos(z) + sin(z)cos(x) = c',
+    formula: 'sin <i>x</i> cos <i>y</i> + sin <i>y</i> cos <i>z</i> + sin <i>z</i> cos <i>x</i> = <i>c</i>',
+    view: view(5, 15, { maxSteps: 320, stepScale: 0.55, yaw: -0.9, pitch: 0.4 }),
+    param: {
+      name: 'c',
+      min: -1.4,
+      max: 1.4,
+      step: 0.01,
+      default: 0,
+      presets: [
+        { value: -1, label: 'c = −1' },
+        { value: 0, label: 'c = 0' },
+        { value: 1, label: 'c = 1' },
+      ],
+    },
+    info: {
+      singular: 'Nessuna per |<i>c</i>| < √2. I valori critici della funzione sono ±√2 e ±3/2.',
+      facts: [
+        'Non è algebrica: l’equazione usa funzioni trigonometriche e la superficie è periodica nelle tre direzioni.',
+        'È un’approssimazione nodale del giroide, la superficie minima scoperta da A. Schoen (1970): questa non ha curvatura media identicamente nulla.',
+        'Per <i>c</i> = 0 divide lo spazio in due labirinti intrecciati, scambiati da (<i>x, y, z</i>) ↦ (−<i>x</i>, −<i>y</i>, −<i>z</i>).',
+        'Oltre |<i>c</i>| = √2 si spezzerebbe in gocce separate, che svaniscono a |<i>c</i>| = 3/2.',
       ],
     },
   },

@@ -18,7 +18,7 @@ export const HALLS = [
     id: 'superfici',
     room: 'Sala II',
     title: 'Superfici algebriche',
-    blurb: 'Quadriche, cubiche, singolarità: tredici equazioni da ruotare, sezionare e deformare.',
+    blurb: 'Quadriche, cubiche, singolarità: sedici equazioni da ruotare, sezionare e deformare.',
     open: true,
     route: '#/superfici',
     cover: { surface: 'clebsch', live: 'surface' },

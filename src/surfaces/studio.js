@@ -5,6 +5,7 @@
 import { compileEquation } from './parser.js';
 import { clipToBall, findSingularPoints } from './geometry.js';
 import { paramList, defaultValues, argumentFor } from './dataset.js';
+import { Keypad } from './keypad.js';
 
 export const PRESETS = [
   { label: 'Cuore di Taubin', equation: '(x^2 + 9/4 y^2 + z^2 - 1)^3 = x^2 z^3 + 9/80 y^2 z^3', R: 1.8 },
@@ -12,6 +13,9 @@ export const PRESETS = [
   { label: 'Con un polo', equation: 'z = (x + y)/(x y - 1)', R: 5 },
   { label: 'Tanglecube', equation: 'x^4 - 5x^2 + y^4 - 5y^2 + z^4 - 5z^2 + 11.8 = 0', R: 3.6 },
 ];
+
+/* raggio della sfera di taglio per un'equazione libera */
+const CALCULATOR_R = 3;
 
 const $ = (id) => document.getElementById(id);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -62,6 +66,13 @@ export class Studio {
     this.lastTap = 0;
     this.bindGestures();
     this.bindControls();
+    this.keypad = new Keypad({
+      input: $('equation'),
+      panel: $('keypad'),
+      toggle: $('keypad-toggle'),
+      root: this.root,
+      onSubmit: () => $('equation-form').requestSubmit(),
+    });
     new ResizeObserver(() => this.invalidate()).observe(this.stage);
     renderer.onRestore = () => this.invalidate();
   }
@@ -73,11 +84,13 @@ export class Studio {
     clearTimeout(this.nodesTimer);
     this.open = true;
     this.root.hidden = false;
+    this.keypad.close();
     if (this.renderer.available) this.stage.prepend(this.renderer.canvas);
     $('no-webgl').hidden = this.renderer.available;
   }
 
   hide() {
+    this.keypad.close();
     this.open = false;
     this.root.hidden = true;
     this.velocity = [0, 0];
@@ -131,10 +144,11 @@ export class Studio {
     this.root.dataset.mode = 'calculator';
     this.surface = null;
     this.state = {
-      params: { a: 1, b: 1, c: 1 }, R: 3, defaultR: 3, dist: 9, yaw: -0.9, pitch: 0.4, opacity: 1, zoom: 1,
+      params: { a: 1, b: 1, c: 1 }, R: CALCULATOR_R, defaultR: CALCULATOR_R, dist: CALCULATOR_R * 3, yaw: -0.9, pitch: 0.4, opacity: 1, zoom: 1,
       cutAxis: 'z', cut: 1, axes: true, levels: false, lines: false, extras: false, points: false,
     };
     this.compiled = null;
+    this.example = null;
     this.singular = [];
     this.specs = {};
     this.buildParams([]);
@@ -170,7 +184,17 @@ export class Studio {
     this.state.zoom = 1;
     this.specs = {};
     if (preset.c !== undefined) this.state.params.c = preset.c;
+    this.example = preset.equation;
     this.submitEquation();
+  }
+
+  /** Un'equazione scritta a mano non eredita il raggio di taglio di un esempio: la nasconderebbe. */
+  leaveExample() {
+    if (!this.example || $('equation').value === this.example) return;
+    this.example = null;
+    this.state.R = this.state.defaultR = CALCULATOR_R;
+    this.state.dist = CALCULATOR_R * 3;
+    this.state.zoom = 1;
   }
 
   safeCompile(compiled) {
@@ -191,9 +215,9 @@ export class Studio {
       compiled = compileEquation(source);
     } catch (error) {
       this.setMessage(error.message, true);
-      return;
+      return false;
     }
-    if (!this.safeCompile(compiled)) return; // la superficie visibile resta intatta
+    if (!this.safeCompile(compiled)) return false; // la superficie visibile resta intatta
     if (this.seed) {
       Object.assign(this.state.params, this.seed.params);
       this.specs = this.seed.specs; // stessi intervalli che aveva nella galleria
@@ -211,6 +235,7 @@ export class Studio {
     this.syncSliders();
     this.refreshOverlays();
     this.invalidate();
+    return true;
   }
 
   setMessage(html, isError = false) {
@@ -399,7 +424,9 @@ export class Studio {
     on('equation-form', 'submit', (e) => {
       e.preventDefault();
       $('equation').blur();
-      this.submitEquation();
+      this.leaveExample();
+      // con un errore il tastierino resta aperto, per correggere
+      if (this.submitEquation()) this.keypad.close();
     });
     on('equation', 'keydown', (e) => {
       if (e.key === 'Enter' && !e.shiftKey) {
@@ -408,7 +435,11 @@ export class Studio {
       }
     });
     on('find-singular', 'click', () => this.findSingular());
+    const examples = document.createElement('span');
+    examples.className = 'row-label';
+    examples.textContent = 'Esempi';
     $('calc-presets').replaceChildren(
+      examples,
       ...PRESETS.map((preset) => {
         const button = document.createElement('button');
         button.type = 'button';
@@ -434,8 +465,8 @@ export class Studio {
     $('sheet-body').innerHTML = `
       <p class="math">${s.formula}</p>
       <dl>
-        <dt>Grado</dt><dd>${s.degree}</dd>
-        <dt>Chiusura proiettiva</dt><dd class="math">${s.info.homogeneous}</dd>
+        <dt>Grado</dt><dd>${s.degree ?? 'non polinomiale'}</dd>
+        ${s.info.homogeneous ? `<dt>Chiusura proiettiva</dt><dd class="math">${s.info.homogeneous}</dd>` : ''}
         <dt>Singolarità</dt><dd>${value(s.info.singular)}</dd>
       </dl>
       <h3>Geometria</h3>

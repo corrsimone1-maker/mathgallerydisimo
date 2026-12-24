@@ -42,9 +42,14 @@
 
     <section class="view" id="hall" aria-label="Superfici algebriche" hidden>
       <h1 class="view-title">Superfici algebriche</h1>
-      <div class="pills" id="filters" role="group" aria-label="Filtra per categoria"></div>
-      <div class="flow" id="hall-flow" role="group" aria-label="Galleria delle superfici"></div>
+      <div class="flow" id="hall-flow" role="group" aria-label="Sezioni delle superfici"></div>
       <p class="position" id="hall-position" aria-live="polite"></p>
+    </section>
+
+    <section class="view" id="collection" hidden>
+      <h1 class="view-title" id="collection-title"></h1>
+      <div class="flow" id="collection-flow" role="group" aria-label="Galleria delle superfici"></div>
+      <p class="position" id="collection-position" aria-live="polite"></p>
     </section>
 
     <noscript><p class="noscript">Il museo ha bisogno di JavaScript e WebGL.</p></noscript>
@@ -71,9 +76,15 @@
         <form id="equation-form" autocomplete="off">
           <label class="visually-hidden" for="equation">Equazione</label>
           <textarea id="equation" rows="3" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" placeholder="x^2 + y^2 - z^2 = 1"></textarea>
-          <button type="submit" class="button">Disegna</button>
+          <div class="form-buttons">
+            <button type="submit" class="button">Disegna</button>
+            <button type="button" class="button button--quiet keypad-toggle" id="keypad-toggle" aria-label="Tastierino matematico" aria-expanded="false" aria-controls="keypad">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM6.5 9.5h.01M10 9.5h.01M14 9.5h.01M17.5 9.5h.01M6.5 12.5h.01M10 12.5h.01M14 12.5h.01M17.5 12.5h.01M8 15.5h8"/></svg>
+            </button>
+          </div>
         </form>
         <p class="message" id="equation-message" aria-live="polite"></p>
+        <div class="keypad" id="keypad" role="group" aria-label="Tastierino matematico" hidden></div>
         <div class="row" id="calc-presets" role="group" aria-label="Esempi"></div>
         <div class="row">
           <button type="button" class="chip" id="find-singular">Cerca punti singolari</button>

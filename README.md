@@ -31,11 +31,13 @@ Il sito sarà su `https://corrsimone1-maker.github.io/mathgallerydisimo/`.
 | `src/surfaces/geometry.js` | rette in forma esatta, ricerca numerica dei nodi |
 | `src/surfaces/renderer.js` | ray marcher |
 | `src/surfaces/studio.js` | vista 3D, gesti, controlli, calcolatore |
+| `src/surfaces/keypad.js` | tastierino per le equazioni |
 | `tests/*.test.mjs` | controlli matematici: `node --test tests/*.test.mjs` |
 
 ## Aggiungere una superficie
 
-Una voce in `SURFACES` (`src/surfaces/dataset.js`): basta l'equazione, lo shader e le derivate si
+Una voce in `SURFACES` (`src/surfaces/dataset.js`), con `category` uguale a una delle sezioni di
+`CATEGORIES` (per grado, più «Non algebriche»): basta l'equazione, lo shader e le derivate si
 generano da soli. Se dichiari rette o punti singolari, i test verificano che stiano davvero sulla
 superficie.
 

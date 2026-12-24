@@ -7,7 +7,7 @@ import { HALLS, DYNAMICS } from './museum/registry.js';
 import { LiveCover } from './museum/live.js';
 import { StandardMapLab } from './dynamics/view.js';
 import { CatLab } from './dynamics/cat-view.js';
-import { SURFACES, CATEGORIES, getSurface, defaultValues, argumentFor } from './surfaces/dataset.js';
+import { SURFACES, CATEGORIES, getCategory, getSurface, defaultValues, argumentFor } from './surfaces/dataset.js';
 import { compileEquation } from './surfaces/parser.js';
 import { Renderer } from './surfaces/renderer.js';
 import { Studio, surfaceOverlays } from './surfaces/studio.js';
@@ -33,8 +33,8 @@ const live = new LiveCover(renderer);
 /* ───────────── miniature: un solo contesto WebGL, un disegno per volta ───────────── */
 
 const thumbnails = new Map();
-let queue = SURFACES.map((s) => s.id);
-queue = ['clebsch', ...queue.filter((id) => id !== 'clebsch')];
+/* prima le copertine: l'ingresso, poi le sezioni, poi tutto il resto */
+let queue = [...new Set(['clebsch', ...CATEGORIES.map((c) => c.cover), ...SURFACES.map((s) => s.id)])];
 let thumbnailTimer = 0;
 
 function paintThumbnails() {
@@ -156,20 +156,7 @@ const dynamicsFlow = new Coverflow($('dynamics-flow'), {
 });
 dynamicsFlow.setItems(DYNAMICS.map(workCard), 0);
 
-/* ───────────── Livello 2: Superfici algebriche ───────────── */
-
-let visible = SURFACES;
-let category = 'tutte';
-
-const hallFlow = new Coverflow($('hall-flow'), {
-  onOpen: (i) => {
-    location.hash = i === 0 ? '#/calcolatore' : `#/superfici/${visible[i - 1].id}`;
-  },
-  onChange: (i) => {
-    const surface = visible[i - 1];
-    $('hall-position').textContent = surface ? `${i} di ${visible.length}` : 'La tua equazione';
-  },
-});
+/* ───────────── Livello 2: Superfici algebriche (le sezioni) ───────────── */
 
 const plusCard = () =>
   html(`
@@ -181,37 +168,68 @@ const plusCard = () =>
       <span class="card-formula"><i>F</i>(<i>x, y, z</i>) = 0</span>
     </button>`);
 
+const inCategory = (id) => SURFACES.filter((s) => s.category === id);
+const counted = (n) => `${n} ${n === 1 ? 'superficie' : 'superfici'}`;
+
+const sectionCard = (c) =>
+  html(`
+    <button type="button" class="card card--surface card--section" aria-label="${c.label}, ${counted(inCategory(c.id).length)}">
+      <span class="card-art"><img alt="" draggable="false" data-surface="${c.cover}"></span>
+      <span class="card-name">${c.label}</span>
+      <span class="card-formula">${c.note}</span>
+      <span class="card-degree">${counted(inCategory(c.id).length)}</span>
+    </button>`);
+
+const hallFlow = new Coverflow($('hall-flow'), {
+  onOpen: (i) => {
+    location.hash = i === 0 ? '#/calcolatore' : `#/superfici/${CATEGORIES[i - 1].id}`;
+  },
+  onChange: (i) => {
+    $('hall-position').textContent = i === 0 ? 'La tua equazione' : `Sezione ${i} di ${CATEGORIES.length}`;
+  },
+});
+hallFlow.setItems([plusCard(), ...CATEGORIES.map(sectionCard)], 1);
+
+/* ───────────── Livello 3: le superfici di una sezione ───────────── */
+
+let visible = [];
+let openCategory = '';
+
+const collectionFlow = new Coverflow($('collection-flow'), {
+  onOpen: (i) => {
+    location.hash = `#/superfici/${visible[i].id}`;
+  },
+  onChange: (i) => {
+    $('collection-position').textContent = `${i + 1} di ${visible.length}`;
+  },
+});
+
 const surfaceCard = (s) =>
   html(`
-    <button type="button" class="card card--surface" aria-label="${s.name}, grado ${s.degree}">
+    <button type="button" class="card card--surface" aria-label="${s.name}${s.degree ? `, grado ${s.degree}` : ''}">
       <span class="card-art"><img alt="" draggable="false" data-surface="${s.id}"></span>
       <span class="card-name">${s.shortName || s.name}</span>
       <span class="card-formula">${s.formula}</span>
-      <span class="card-degree">grado ${s.degree}</span>
+      <span class="card-degree">${s.degree ? `grado ${s.degree}` : 'non algebrica'}</span>
     </button>`);
 
+/** Costruisce la galleria di una sezione; se è già quella, lascia la card dov'era. */
 function showCategory(id) {
-  category = id;
-  visible = id === 'tutte' ? SURFACES : SURFACES.filter((s) => s.category === id);
-  for (const pill of $('filters').children) pill.setAttribute('aria-pressed', String(pill.dataset.category === id));
-  hallFlow.setItems([plusCard(), ...visible.map(surfaceCard)], 1);
+  if (openCategory === id) return;
+  openCategory = id;
+  visible = inCategory(id);
+  $('collection').setAttribute('aria-label', getCategory(id).label);
+  $('collection-title').textContent = getCategory(id).label;
+  collectionFlow.setItems(visible.map(surfaceCard), 0);
   paintThumbnails();
 }
 
-$('filters').replaceChildren(
-  ...CATEGORIES.map(({ id, label }) => {
-    const pill = html(`<button type="button" class="pill" data-category="${id}">${label}</button>`);
-    pill.addEventListener('click', () => {
-      if (category !== id) showCategory(id);
-    });
-    return pill;
-  }),
-);
-showCategory('tutte');
-
 /* ───────────── navigazione ───────────── */
 
-const flows = { lobby: lobbyFlow, hall: hallFlow, dynamics: dynamicsFlow };
+const flows = { lobby: lobbyFlow, hall: hallFlow, collection: collectionFlow, dynamics: dynamicsFlow };
+
+/* dove porta «indietro» da una superficie: alla sua sezione */
+let studioParent = '#/superfici';
 
 function route() {
   const [, section, ...rest] = location.hash.split('/');
@@ -220,15 +238,19 @@ function route() {
   const calculator = section === 'calcolatore';
   let view = 'lobby';
   if (surface || calculator) view = 'studio';
-  else if (section === 'superfici') view = 'hall';
+  else if (section === 'superfici') view = getCategory(argument) ? 'collection' : 'hall';
   else if (section === 'dinamica') view = argument === 'standard' ? 'lab' : argument === 'gatto' ? 'cat' : 'dynamics';
   const previous = document.body.dataset.view;
 
   document.body.dataset.view = view;
   $('lobby').hidden = view !== 'lobby';
   $('hall').hidden = view !== 'hall';
+  $('collection').hidden = view !== 'collection';
   $('dynamics').hidden = view !== 'dynamics';
-  $('crumb').hidden = view !== 'hall' && view !== 'dynamics';
+  $('crumb').hidden = view !== 'hall' && view !== 'dynamics' && view !== 'collection';
+  $('crumb').textContent = view === 'collection' ? 'Torna alle sezioni' : 'Torna all’ingresso';
+  $('crumb').setAttribute('href', view === 'collection' ? '#/superfici' : '#/');
+  if (view === 'collection') showCategory(argument);
   if (view !== 'lobby') live.stop();
   if (view !== 'studio' && studio.open) studio.hide();
   if (view !== 'lab' && lab.open) lab.hide();
@@ -236,6 +258,7 @@ function route() {
 
   if (view === 'studio') {
     clearTimeout(thumbnailTimer);
+    studioParent = surface ? `#/superfici/${surface.category}` : '#/superfici';
     if (surface) {
       studio.showSurface(surface);
       document.title = `${surface.name} | Mathgallery`;
@@ -267,7 +290,12 @@ function route() {
     return;
   }
 
-  document.title = { lobby: 'Mathgallery di Simo', hall: 'Superfici algebriche | Mathgallery', dynamics: 'Sistemi dinamici | Mathgallery' }[view];
+  document.title = {
+    lobby: 'Mathgallery di Simo',
+    hall: 'Superfici algebriche | Mathgallery',
+    collection: `${getCategory(openCategory)?.label} | Mathgallery`,
+    dynamics: 'Sistemi dinamici | Mathgallery',
+  }[view];
   const flow = flows[view];
   flow.layout();
   if (previous && previous !== view) flow.items[flow.index]?.focus({ preventScroll: true });
@@ -285,25 +313,26 @@ window.addEventListener('hashchange', (event) => {
   if (!history.state) history.replaceState({ from: new URL(event.oldURL).hash || '#/' }, '');
   route();
 });
-$('studio-back').addEventListener('click', () => goUp('#/superfici'));
+$('studio-back').addEventListener('click', () => goUp(studioParent));
 $('lab-back').addEventListener('click', () => goUp('#/dinamica'));
 $('cat-exit').addEventListener('click', () => goUp('#/dinamica'));
 $('crumb').addEventListener('click', (e) => {
   e.preventDefault();
-  goUp('#/');
+  goUp(e.currentTarget.getAttribute('href'));
 });
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   if (studio.open) {
-    if (!$('sheet').hidden) studio.setSheet(false);
-    else goUp('#/superfici');
+    if (studio.keypad.open) studio.keypad.close();
+    else if (!$('sheet').hidden) studio.setSheet(false);
+    else goUp(studioParent);
   } else if (lab.open) {
     if (!$('lab-sheet').hidden) lab.setSheet(false);
     else goUp('#/dinamica');
   } else if (cat.open) {
     if (!$('cat-sheet').hidden) cat.setSheet(false);
     else goUp('#/dinamica');
-  } else if (document.body.dataset.view !== 'lobby') goUp('#/');
+  } else if (document.body.dataset.view !== 'lobby') goUp($('crumb').getAttribute('href'));
 });
 
 /* frecce e Invio funzionano anche senza aver prima cliccato sulla galleria */

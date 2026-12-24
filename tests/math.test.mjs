@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { compileEquation, ParseError } from '../src/surfaces/parser.js';
-import { SURFACES, getSurface, defaultValues } from '../src/surfaces/dataset.js';
+import { SURFACES, CATEGORIES, getSurface, defaultValues } from '../src/surfaces/dataset.js';
 import { cayleyClebschLines, findSingularPoints, clipToBall } from '../src/surfaces/geometry.js';
 
 let seed = 7;
@@ -125,4 +125,29 @@ test('ritaglio con la palla', () => {
   assert.equal(clipToBall({ p: [5, 0, 0], d: [0, 1, 0] }, 2), null);
   const [c] = clipToBall({ p: [0.5, 0, 0], d: [1, 0, 0], ray: true }, 2);
   assert.deepEqual(c, [0.5, 0, 0]);
+});
+
+test('sezioni: ogni superficie sta in quella del suo grado e le copertine esistono', () => {
+  const degrees = { quadriche: 2, cubiche: 3, quartiche: 4, sestiche: 6, altre: null };
+  for (const s of SURFACES) assert.equal(s.degree, degrees[s.category], s.id);
+  for (const c of CATEGORIES) assert.equal(getSurface(c.cover)?.category, c.id, c.id);
+});
+
+test('tanglecube: punti singolari ai quattro valori, e solo lì', () => {
+  const s = getSurface('tanglecube');
+  const k = compileEquation(s.equation);
+  for (const [c, n] of [[0, 1], [6.25, 6], [12.5, 12], [18.75, 8]]) {
+    const points = c ? s.points.get(c) : s.isolated(c);
+    assert.equal(points.length, n, `c = ${c}`);
+    for (const p of points) assert.ok(Math.abs(k.f(...p, c)) < 1e-9 && Math.hypot(...k.grad(...p, c)) < 1e-9);
+  }
+  assert.equal(s.points.get(11.8).length, 0);
+});
+
+test('cuore di Taubin: ∇F = 0 lungo l’ellisse z = 0', () => {
+  const k = compileEquation(getSurface('cuore').equation);
+  for (const t of [0, 0.4, 1.9, 4.2]) {
+    const p = [Math.cos(t), (2 / 3) * Math.sin(t), 0];
+    assert.ok(Math.abs(k.f(...p)) < 1e-9 && Math.hypot(...k.grad(...p)) < 1e-9);
+  }
 });
