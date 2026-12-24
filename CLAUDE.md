@@ -35,3 +35,6 @@ alla home).
 2. Una cartella `src/<sala>/` con un modulo di vista che esponga `show()` e `hide()` e fermi ogni
    ciclo di animazione quando è nascosto.
 3. Un ramo in `route()` (`src/app.js`) e la relativa `<section>` in `index.html`.
+
+Per le opere dei sistemi dinamici basta estendere `Lab` (`src/dynamics/lab.js`), che costruisce la
+sezione da sé, e aggiungerla a `works` in `src/app.js`.

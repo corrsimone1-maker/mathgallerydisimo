@@ -1,6 +1,7 @@
 /**
  * Copertine delle sale non ancora aperte. Sono immagini statiche, non simulazioni.
  */
+import { sectionState, nextCrossing } from '../dynamics/henon.js';
 
 function surface(width, height) {
   const canvas = document.createElement('canvas');
@@ -171,5 +172,22 @@ export function drawKapitza(width = 440, height = 500) {
   g.lineTo(cx, base + 34);
   g.lineTo(cx + 5, base + 27);
   g.stroke();
+  return canvas.toDataURL('image/png');
+}
+
+/** Sezione di Poincaré di Hénon–Heiles a E = 1/8. */
+export function drawHenon(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const E = 1 / 8;
+  const k = width * 0.95;
+  for (let i = 0; i < 15; i++) {
+    let state = i < 9 ? sectionState(-0.36 + 0.09 * i, 0, E) : sectionState(0, (i % 2 ? 1 : -1) * (0.08 + 0.045 * (i - 9)), E);
+    g.fillStyle = i % 5 === 2 ? 'rgba(234,215,166,0.9)' : `rgba(${130 + 6 * i},${145 + 6 * i},${195 + 3 * i},0.7)`;
+    for (let n = 0; state && n < 260; n++) {
+      g.fillRect(width / 2 + (state.y - 0.1) * k, height / 2 - state.py * k, 1.4, 1.4);
+      state = nextCrossing(state, 0.08);
+    }
+  }
   return canvas.toDataURL('image/png');
 }

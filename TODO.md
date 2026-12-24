@@ -52,8 +52,6 @@ Avvertenze di implementazione:
 ---
 
 ### 2. Sistemi Dinamici & Hamiltoniani
-- **Sistema di Hénon–Heiles:** $V(x,y) = \frac{1}{2}(x^2+y^2) + x^2y - \frac{1}{3}y^3$, slider sull'energia da $E=0$ alla soglia di fuga $E = 1/6$ + sezione di Poincaré a $x = 0$.
-  - *Scheda:* nato per modellare il moto delle stelle in una galassia — dal moto ordinato alla fuga oltre i tre punti di sella.
 - **Mappa del *flip time* del pendolo doppio:** quadro frattale su $(\theta_1, \theta_2)$ colorato per tempo al primo giro completo; tocchi un pixel e parte il pendolo corrispondente.
   - *Scheda:* cosa significa davvero sensibilità alle condizioni iniziali guardando due pixel adiacenti con destini opposti.
 - **Pendolo di Kapitza** (inverso forzato verticalmente): stabilizzazione dinamica, potenziale efficace mediato e zone di risonanza parametrica (equazione di Mathieu).

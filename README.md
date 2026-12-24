@@ -27,6 +27,7 @@ Il sito sarà su `https://corrsimone1-maker.github.io/mathgallerydisimo/`.
 | `src/ui/coverflow.js` | galleria orizzontale in prospettiva |
 | `src/museum/` | registro delle sale, copertine, animazione all’ingresso |
 | `src/dynamics/` | mappa standard e gatto di Arnold: matematica e viste |
+| `src/dynamics/lab.js` | ossatura comune delle opere dinamiche |
 | `src/curves/` | curve piane: catalogo, tracciamento, vista e bitangenti |
 | `src/billiards/` | tavoli, urti in forma chiusa, mappa di Birkhoff e schede |
 | `src/ui/no-zoom.js` | blocca lo zoom della pagina |

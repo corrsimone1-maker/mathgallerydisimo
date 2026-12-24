@@ -8,6 +8,7 @@ import { HALLS, DYNAMICS } from './museum/registry.js';
 import { LiveCover } from './museum/live.js';
 import { StandardMapLab } from './dynamics/view.js';
 import { CatLab } from './dynamics/cat-view.js';
+import { HenonLab } from './dynamics/henon-view.js';
 import { SURFACES, CATEGORIES, getSurface, defaultValues, argumentFor } from './surfaces/dataset.js';
 import { compileEquation } from './surfaces/parser.js';
 import { Renderer } from './surfaces/renderer.js';
@@ -38,6 +39,8 @@ const lab = new StandardMapLab();
 const cat = new CatLab();
 const curves = new CurveLab();
 const billiards = new BilliardLab();
+/* le opere costruite sull'ossatura comune (dynamics/lab.js), per id della card */
+const works = { henon: new HenonLab() };
 $('version').textContent = `v${VERSION}`;
 bindShare($('share'));
 const live = new LiveCover(renderer);
@@ -269,6 +272,7 @@ function route() {
   if (surface || calculator) view = 'studio';
   else if (curve) view = 'curve';
   else if (section === 'superfici') view = getSection(argument) ? 'collection' : 'hall';
+  else if (section === 'dinamica' && works[argument]) view = 'work';
   else if (section === 'dinamica') view = { standard: 'lab', gatto: 'cat', biliardi: 'billiards' }[argument] || 'dynamics';
   const previous = document.body.dataset.view;
 
@@ -287,6 +291,16 @@ function route() {
   if (view !== 'cat' && cat.open) cat.hide();
   if (view !== 'curve' && curves.open) curves.hide();
   if (view !== 'billiards' && billiards.open) billiards.hide();
+  const work = view === 'work' ? works[argument] : null;
+  for (const other of Object.values(works)) if (other !== work && other.open) other.hide();
+
+  if (work) {
+    clearTimeout(thumbnailTimer);
+    if (!work.open) work.show();
+    document.title = `${work.title} | Mathgallery`;
+    work.backButton.focus({ preventScroll: true });
+    return;
+  }
 
   if (view === 'curve') {
     clearTimeout(thumbnailTimer);
@@ -365,13 +379,18 @@ $('lab-back').addEventListener('click', () => goUp('#/dinamica'));
 $('cat-exit').addEventListener('click', () => goUp('#/dinamica'));
 $('curve-back').addEventListener('click', () => goUp('#/superfici/curve'));
 $('bill-back').addEventListener('click', () => goUp('#/dinamica'));
+for (const work of Object.values(works)) work.backButton.addEventListener('click', () => goUp('#/dinamica'));
 $('crumb').addEventListener('click', (e) => {
   e.preventDefault();
   goUp(e.currentTarget.getAttribute('href'));
 });
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
-  if (studio.open) {
+  const work = Object.values(works).find((w) => w.open);
+  if (work) {
+    if (!work.sheet.hidden) work.setSheet(false);
+    else goUp('#/dinamica');
+  } else if (studio.open) {
     if (studio.keypad.open) studio.keypad.close();
     else if (!$('sheet').hidden) studio.setSheet(false);
     else goUp(studioParent);

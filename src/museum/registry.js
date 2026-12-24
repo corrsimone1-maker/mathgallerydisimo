@@ -2,7 +2,7 @@
  * Il registro del museo: ogni sala è una voce. Per aprire un nuovo padiglione basta
  * passare open a true, dargli una route e un modulo di vista (vedi CLAUDE.md).
  */
-import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza } from './covers.js';
+import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon } from './covers.js';
 
 export const HALLS = [
   {
@@ -58,6 +58,14 @@ export const DYNAMICS = [
     blurb: 'Ellisse, stadio, fungo, L, Sinai: la forma del tavolo decide il destino.',
     open: true,
     draw: drawStadium,
+  },
+  {
+    id: 'henon',
+    title: 'Hénon–Heiles',
+    formula: '<i>V</i> = (<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup>)/2 + <i>x</i><sup>2</sup><i>y</i> − <i>y</i><sup>3</sup>/3',
+    blurb: 'Dalle stelle di una galassia al caos, fino alla soglia di fuga.',
+    open: true,
+    draw: drawHenon,
   },
   {
     id: 'kapitza',
