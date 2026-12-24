@@ -3,6 +3,7 @@
  * le due gallerie e le miniature.
  */
 import { Coverflow } from './ui/coverflow.js';
+import { lockPageZoom } from './ui/no-zoom.js';
 import { HALLS, DYNAMICS } from './museum/registry.js';
 import { LiveCover } from './museum/live.js';
 import { StandardMapLab } from './dynamics/view.js';
@@ -16,6 +17,8 @@ import { CurveLab, curveCover } from './curves/view.js';
 import { BilliardLab } from './billiards/view.js';
 import { VERSION } from './version.js';
 import { bindShare } from './ui/share.js';
+
+lockPageZoom();
 
 const $ = (id) => document.getElementById(id);
 const html = (markup) => {

@@ -44,6 +44,10 @@
 
 html { background: var(--ink-900); }
 html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+/* si scorre soltanto: niente zoom (nemmeno col doppio tocco), selezione o menu della pressione lunga */
+html, body { touch-action: pan-x pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* l'equazione del calcolatore si deve poter correggere */
+textarea { -webkit-user-select: text; user-select: text; }
 
 body {
   font-family: var(--text);
@@ -494,7 +498,7 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border-radius
 @keyframes rise { from { transform: translateY(26px); opacity: 0; } }
 .sheet header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 18px 6px; }
 .sheet h2 { font-family: var(--display); font-weight: 400; font-size: 1.45rem; line-height: 1.25; }
-.sheet-body { overflow-y: auto; padding: 4px 20px calc(var(--safe-bottom) + 24px); overscroll-behavior: contain; user-select: text; }
+.sheet-body { overflow-y: auto; padding: 4px 20px calc(var(--safe-bottom) + 24px); overscroll-behavior: contain; }
 .sheet-body > .math { font-size: 1.06rem; line-height: 2; color: var(--brass-hi); padding: 8px 0 14px; border-bottom: 1px solid var(--hair); overflow-x: auto; }
 .sheet-body dt { font-size: 0.95rem; font-style: italic; color: var(--stone); margin-top: 14px; }
 .sheet-body dd { font-size: 1.05rem; line-height: 1.55; }
