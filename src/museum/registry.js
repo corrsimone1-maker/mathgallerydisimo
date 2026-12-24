@@ -17,8 +17,8 @@ export const HALLS = [
   {
     id: 'superfici',
     room: 'Sala II',
-    title: 'Superfici algebriche',
-    blurb: 'Quadriche, cubiche, singolarità: sedici equazioni da ruotare, sezionare e deformare.',
+    title: 'Curve e superfici',
+    blurb: 'Coniche, cubiche, quadriche, singolarità: equazioni da esplorare, ruotare e deformare.',
     open: true,
     route: '#/superfici',
     cover: { surface: 'clebsch', live: 'surface' },
@@ -55,8 +55,8 @@ export const DYNAMICS = [
     id: 'biliardi',
     title: 'Biliardi',
     formula: '(<i>s</i>, cos φ) ↦ (<i>s</i>′, cos φ′)',
-    blurb: 'Ellisse, stadio, fungo: la forma del tavolo decide il destino.',
-    open: false,
+    blurb: 'Ellisse, stadio, fungo, L, Sinai: la forma del tavolo decide il destino.',
+    open: true,
     draw: drawStadium,
   },
   {

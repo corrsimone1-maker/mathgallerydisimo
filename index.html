@@ -32,6 +32,10 @@
         <p id="lobby-blurb"></p>
         <button type="button" class="button" id="lobby-enter">Entra</button>
       </div>
+      <footer class="lobby-foot">
+        <span class="version" id="version"></span>
+        <button type="button" class="foot-link" id="share">Condividi</button>
+      </footer>
     </section>
 
     <section class="view" id="dynamics" aria-label="Sistemi dinamici" hidden>
@@ -40,15 +44,15 @@
       <p class="position position--blurb" id="dynamics-position" aria-live="polite"></p>
     </section>
 
-    <section class="view" id="hall" aria-label="Superfici algebriche" hidden>
-      <h1 class="view-title">Superfici algebriche</h1>
-      <div class="flow" id="hall-flow" role="group" aria-label="Sezioni delle superfici"></div>
+    <section class="view" id="hall" aria-label="Curve e superfici" hidden>
+      <h1 class="view-title">Curve e superfici</h1>
+      <div class="flow" id="hall-flow" role="group" aria-label="Sezioni della sala"></div>
       <p class="position" id="hall-position" aria-live="polite"></p>
     </section>
 
     <section class="view" id="collection" hidden>
       <h1 class="view-title" id="collection-title"></h1>
-      <div class="flow" id="collection-flow" role="group" aria-label="Galleria delle superfici"></div>
+      <div class="flow" id="collection-flow" role="group" aria-label="Galleria della sezione"></div>
       <p class="position" id="collection-position" aria-live="polite"></p>
     </section>
 
@@ -285,6 +289,97 @@
           <li>F. J. Dyson, H. Falk, Amer. Math. Monthly 99 (1992), 603.</li>
         </ul>
       </div>
+    </aside>
+  </section>
+  <section class="studio lab" id="curve" aria-label="Curva piana" hidden>
+    <header class="studio-bar">
+      <button type="button" class="icon-button" id="curve-back" aria-label="Torna alle curve">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+      </button>
+      <div class="studio-heading">
+        <h1 id="curve-title"></h1>
+        <p class="math" id="curve-formula"></p>
+      </div>
+      <button type="button" class="button button--quiet" id="curve-info" aria-expanded="false" aria-controls="curve-sheet">Scheda</button>
+    </header>
+
+    <div class="stage curve-stage" id="curve-stage" tabindex="0" aria-label="Piano della curva. Trascina per spostare, pizzica o usa la rotellina per ingrandire.">
+      <canvas id="curve-canvas"></canvas>
+    </div>
+
+    <div class="dock">
+      <label class="slider" id="curve-param">
+        <span class="math"><i id="curve-param-name"></i></span>
+        <input type="range" id="curve-slider">
+        <output class="math" id="curve-value"></output>
+      </label>
+      <div class="row" id="curve-presets" role="group" aria-label="Valori notevoli"></div>
+      <div class="row" role="group" aria-label="Elementi visibili">
+        <button type="button" class="chip" id="curve-extras" aria-pressed="false"></button>
+      </div>
+      <div class="actions">
+        <button type="button" class="link-button" id="curve-reset">Ricentra</button>
+      </div>
+    </div>
+
+    <aside class="sheet" id="curve-sheet" aria-labelledby="curve-sheet-title" hidden>
+      <header>
+        <h2 id="curve-sheet-title"></h2>
+        <button type="button" class="icon-button" id="curve-sheet-close" aria-label="Chiudi la scheda">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="sheet-body" id="curve-sheet-body"></div>
+    </aside>
+  </section>
+
+  <section class="studio lab" id="billiards" aria-label="Biliardi" hidden>
+    <header class="studio-bar">
+      <button type="button" class="icon-button" id="bill-back" aria-label="Torna ai sistemi dinamici">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+      </button>
+      <div class="studio-heading">
+        <h1>Biliardi</h1>
+        <p class="math">(<i>s</i>, cos φ) ↦ (<i>s</i>′, cos φ′)</p>
+      </div>
+      <button type="button" class="button button--quiet" id="bill-info" aria-expanded="false" aria-controls="bill-sheet">Scheda</button>
+    </header>
+
+    <div class="bill-stage">
+      <div class="bill-table" id="bill-table">
+        <canvas id="bill-canvas" role="img" aria-label="Tavolo da biliardo: trascina per lanciare la pallina"></canvas>
+      </div>
+      <div class="bill-map" id="bill-map">
+        <canvas id="bill-map-canvas" role="img" aria-label="Mappa di Birkhoff: tocca un punto per lanciare da lì"></canvas>
+        <span class="axis-label axis-label--p">cos φ</span>
+        <span class="axis-label axis-label--q">s</span>
+      </div>
+    </div>
+
+    <div class="dock">
+      <div class="row" id="bill-tables" role="group" aria-label="Forma del tavolo"></div>
+      <div class="row" id="bill-presets" role="group" aria-label="Lanci notevoli"></div>
+      <div class="row" role="group" aria-label="Simulazione">
+        <button type="button" class="chip" id="bill-fan" aria-pressed="false">Ventaglio di 30</button>
+        <button type="button" class="chip" id="bill-special" aria-pressed="false">Caustica</button>
+        <button type="button" class="chip" id="bill-fast" aria-pressed="false">Veloce</button>
+        <button type="button" class="chip" id="bill-play">Pausa</button>
+      </div>
+      <p class="readout" id="bill-readout" aria-live="polite"></p>
+      <div class="actions">
+        <button type="button" class="link-button" id="bill-clear">Svuota la mappa</button>
+        <button type="button" class="link-button" id="bill-refill">Ridisegna la mappa</button>
+      </div>
+    </div>
+
+    <aside class="sheet" id="bill-sheet" aria-labelledby="bill-sheet-title" hidden>
+      <header>
+        <h2 id="bill-sheet-title"></h2>
+        <button type="button" class="icon-button" id="bill-sheet-close" aria-label="Chiudi la scheda">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="sheet-body" id="bill-sheet-body"></div>
     </aside>
   </section>
 </body>

@@ -7,10 +7,15 @@ import { HALLS, DYNAMICS } from './museum/registry.js';
 import { LiveCover } from './museum/live.js';
 import { StandardMapLab } from './dynamics/view.js';
 import { CatLab } from './dynamics/cat-view.js';
-import { SURFACES, CATEGORIES, getCategory, getSurface, defaultValues, argumentFor } from './surfaces/dataset.js';
+import { SURFACES, CATEGORIES, getSurface, defaultValues, argumentFor } from './surfaces/dataset.js';
 import { compileEquation } from './surfaces/parser.js';
 import { Renderer } from './surfaces/renderer.js';
 import { Studio, surfaceOverlays } from './surfaces/studio.js';
+import { CURVES, CURVE_SECTION, getCurve } from './curves/data.js';
+import { CurveLab, curveCover } from './curves/view.js';
+import { BilliardLab } from './billiards/view.js';
+import { VERSION } from './version.js';
+import { bindShare } from './ui/share.js';
 
 const $ = (id) => document.getElementById(id);
 const html = (markup) => {
@@ -28,6 +33,10 @@ const studio = new Studio(renderer, {
 
 const lab = new StandardMapLab();
 const cat = new CatLab();
+const curves = new CurveLab();
+const billiards = new BilliardLab();
+$('version').textContent = `v${VERSION}`;
+bindShare($('share'));
 const live = new LiveCover(renderer);
 
 /* ───────────── miniature: un solo contesto WebGL, un disegno per volta ───────────── */
@@ -171,33 +180,39 @@ const plusCard = () =>
 const inCategory = (id) => SURFACES.filter((s) => s.category === id);
 const counted = (n) => `${n} ${n === 1 ? 'superficie' : 'superfici'}`;
 
+const countOf = (id) => (id === CURVE_SECTION.id ? `${CURVES.length} curve` : counted(inCategory(id).length));
+
+/* le sezioni della sala: prima le curve piane, poi le superfici per grado */
+const SECTIONS = [{ ...CURVE_SECTION, image: curveCover(getCurve('trott')) }, ...CATEGORIES];
+const getSection = (id) => SECTIONS.find((c) => c.id === id) || null;
+
 const sectionCard = (c) =>
   html(`
-    <button type="button" class="card card--surface card--section" aria-label="${c.label}, ${counted(inCategory(c.id).length)}">
-      <span class="card-art"><img alt="" draggable="false" data-surface="${c.cover}"></span>
+    <button type="button" class="card card--surface card--section" aria-label="${c.label}, ${countOf(c.id)}">
+      <span class="card-art"><img alt="" draggable="false" ${c.image ? `src="${c.image}"` : `data-surface="${c.cover}"`}></span>
       <span class="card-name">${c.label}</span>
       <span class="card-formula">${c.note}</span>
-      <span class="card-degree">${counted(inCategory(c.id).length)}</span>
+      <span class="card-degree">${countOf(c.id)}</span>
     </button>`);
 
 const hallFlow = new Coverflow($('hall-flow'), {
   onOpen: (i) => {
-    location.hash = i === 0 ? '#/calcolatore' : `#/superfici/${CATEGORIES[i - 1].id}`;
+    location.hash = i === 0 ? '#/calcolatore' : `#/superfici/${SECTIONS[i - 1].id}`;
   },
   onChange: (i) => {
-    $('hall-position').textContent = i === 0 ? 'La tua equazione' : `Sezione ${i} di ${CATEGORIES.length}`;
+    $('hall-position').textContent = i === 0 ? 'La tua equazione' : `Sezione ${i} di ${SECTIONS.length}`;
   },
 });
-hallFlow.setItems([plusCard(), ...CATEGORIES.map(sectionCard)], 1);
+hallFlow.setItems([plusCard(), ...SECTIONS.map(sectionCard)], 1);
 
-/* ───────────── Livello 3: le superfici di una sezione ───────────── */
+/* ───────────── Livello 3: le opere di una sezione ───────────── */
 
 let visible = [];
 let openCategory = '';
 
 const collectionFlow = new Coverflow($('collection-flow'), {
   onOpen: (i) => {
-    location.hash = `#/superfici/${visible[i].id}`;
+    location.hash = openCategory === CURVE_SECTION.id ? `#/curve/${visible[i].id}` : `#/superfici/${visible[i].id}`;
   },
   onChange: (i) => {
     $('collection-position').textContent = `${i + 1} di ${visible.length}`;
@@ -213,14 +228,24 @@ const surfaceCard = (s) =>
       <span class="card-degree">${s.degree ? `grado ${s.degree}` : 'non algebrica'}</span>
     </button>`);
 
+const curveCard = (c) =>
+  html(`
+    <button type="button" class="card card--surface" aria-label="${c.name}, grado ${c.degree}">
+      <span class="card-art"><img alt="" draggable="false" src="${curveCover(c)}"></span>
+      <span class="card-name">${c.shortName || c.name}</span>
+      <span class="card-formula">${c.formula}</span>
+      <span class="card-degree">grado ${c.degree}</span>
+    </button>`);
+
 /** Costruisce la galleria di una sezione; se è già quella, lascia la card dov'era. */
 function showCategory(id) {
   if (openCategory === id) return;
   openCategory = id;
-  visible = inCategory(id);
-  $('collection').setAttribute('aria-label', getCategory(id).label);
-  $('collection-title').textContent = getCategory(id).label;
-  collectionFlow.setItems(visible.map(surfaceCard), 0);
+  const flat = id === CURVE_SECTION.id;
+  visible = flat ? CURVES : inCategory(id);
+  $('collection').setAttribute('aria-label', getSection(id).label);
+  $('collection-title').textContent = getSection(id).label;
+  collectionFlow.setItems(visible.map(flat ? curveCard : surfaceCard), 0);
   paintThumbnails();
 }
 
@@ -236,10 +261,12 @@ function route() {
   const argument = rest.join('/');
   const surface = section === 'superfici' && argument ? getSurface(argument) : null;
   const calculator = section === 'calcolatore';
+  const curve = section === 'curve' ? getCurve(argument) : null;
   let view = 'lobby';
   if (surface || calculator) view = 'studio';
-  else if (section === 'superfici') view = getCategory(argument) ? 'collection' : 'hall';
-  else if (section === 'dinamica') view = argument === 'standard' ? 'lab' : argument === 'gatto' ? 'cat' : 'dynamics';
+  else if (curve) view = 'curve';
+  else if (section === 'superfici') view = getSection(argument) ? 'collection' : 'hall';
+  else if (section === 'dinamica') view = { standard: 'lab', gatto: 'cat', biliardi: 'billiards' }[argument] || 'dynamics';
   const previous = document.body.dataset.view;
 
   document.body.dataset.view = view;
@@ -255,6 +282,23 @@ function route() {
   if (view !== 'studio' && studio.open) studio.hide();
   if (view !== 'lab' && lab.open) lab.hide();
   if (view !== 'cat' && cat.open) cat.hide();
+  if (view !== 'curve' && curves.open) curves.hide();
+  if (view !== 'billiards' && billiards.open) billiards.hide();
+
+  if (view === 'curve') {
+    clearTimeout(thumbnailTimer);
+    curves.show(curve);
+    document.title = `${curve.name} | Mathgallery`;
+    $('curve-back').focus({ preventScroll: true });
+    return;
+  }
+  if (view === 'billiards') {
+    clearTimeout(thumbnailTimer);
+    billiards.show();
+    document.title = 'Biliardi | Mathgallery';
+    $('bill-back').focus({ preventScroll: true });
+    return;
+  }
 
   if (view === 'studio') {
     clearTimeout(thumbnailTimer);
@@ -292,8 +336,8 @@ function route() {
 
   document.title = {
     lobby: 'Mathgallery di Simo',
-    hall: 'Superfici algebriche | Mathgallery',
-    collection: `${getCategory(openCategory)?.label} | Mathgallery`,
+    hall: 'Curve e superfici | Mathgallery',
+    collection: `${getSection(openCategory)?.label} | Mathgallery`,
     dynamics: 'Sistemi dinamici | Mathgallery',
   }[view];
   const flow = flows[view];
@@ -316,6 +360,8 @@ window.addEventListener('hashchange', (event) => {
 $('studio-back').addEventListener('click', () => goUp(studioParent));
 $('lab-back').addEventListener('click', () => goUp('#/dinamica'));
 $('cat-exit').addEventListener('click', () => goUp('#/dinamica'));
+$('curve-back').addEventListener('click', () => goUp('#/superfici/curve'));
+$('bill-back').addEventListener('click', () => goUp('#/dinamica'));
 $('crumb').addEventListener('click', (e) => {
   e.preventDefault();
   goUp(e.currentTarget.getAttribute('href'));
@@ -331,6 +377,12 @@ document.addEventListener('keydown', (e) => {
     else goUp('#/dinamica');
   } else if (cat.open) {
     if (!$('cat-sheet').hidden) cat.setSheet(false);
+    else goUp('#/dinamica');
+  } else if (curves.open) {
+    if (!$('curve-sheet').hidden) curves.setSheet(false);
+    else goUp('#/superfici/curve');
+  } else if (billiards.open) {
+    if (!$('bill-sheet').hidden) billiards.setSheet(false);
     else goUp('#/dinamica');
   } else if (document.body.dataset.view !== 'lobby') goUp($('crumb').getAttribute('href'));
 });

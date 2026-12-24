@@ -18,7 +18,6 @@ Questo è l'unico elenco di ciò che manca. **Chi implementa cancella da qui.**
   da confermare con Simo sull’iPhone. Nel browser di prova il ray marching coincide con un
   riferimento molto più fine, quindi se sgrana ancora servono screenshot, superficie e valore
   del parametro.
-- **Curve in galleria**, non solo superfici.
 
 ## B. Correzioni alla lista, da rispettare quando si implementa
 
@@ -30,7 +29,6 @@ Il testo della sezione C è quello di Simo, lasciato com'è. In questi punti va 
   la catenoide resta solo un minimo locale, fino a d/R ≈ 1,3255.
 - **Figure di Chladni:** il Laplaciano descrive le membrane. Una piastra libera (Kirchhoff–Love)
   obbedisce al bilaplaciano Δ²; le combinazioni di coseni sono un'approssimazione.
-- **Stadio di Bunimovich:** caos senza pareti **dispersive** (i semicerchi sono focalizzanti).
 - **Curva di Gosper:** riempie l'«isola di Gosper», regione dal bordo frattale, non un quadrato.
 - **Superficie di Costa:** non è solo immersa, è propriamente embedded (senza autointersezioni).
 
@@ -52,19 +50,6 @@ Avvertenze di implementazione:
 3. **Sotto il cofano (livello rigoroso):** la definizione/teorema esatto e i riferimenti chiave per chi vuole approfondire.
 
 ---
-
-### 1. Biliardi Dinamici
-*Vista doppia sincronizzata: tavolo fisico + **mappa di Birkhoff** $(s, \cos\varphi)$ (preserva l'area $\mathrm{d}s\,\mathrm{d}(\cos\varphi)$).*
-- **Biliardo ellittico (integrabile):** fasci di raggi, caustiche confocali ellittiche/iperboliche, separatrice per i fuochi e cambio di segno del prodotto dei momenti angolari $M_1 M_2$ rispetto ai fuochi.
-  - *Scheda:* perché la forma del tavolo decide se una traiettoria è "prevedibile per sempre" — richiamo alla **congettura di Birkhoff**.
-- **Stadio di Bunimovich (caotico per *defocusing*):** lancio simultaneo di 30 particelle sfalsate di $10^{-4}$ con sfumature di colore.
-  - *Scheda:* come si genera caos puro **senza** pareti curve convesse (dispersione ritardata dopo il passaggio per il fuoco).
-- **Fungo di Bunimovich (spazio delle fasi misto):** semicerchio sopra un rettangolo.
-  - *Scheda:* la frontiera "tagliata col bisturi" nella mappa di Birkhoff tra orbite regolari intrappolate nel cappello e mare ergodico nel gambo.
-- **Biliardo a L + *unfolding*:** riflessione del tavolo a ogni rimbalzo.
-  - *Scheda:* perché un percorso spezzato apparentemente complicato è in realtà una **retta** su una superficie di traslazione di genere 2 (unica singolarità conica di angolo $6\pi$ sullo spigolo rientrante).
-- **Biliardo di Sinai:** toro piatto $\mathbb{T}^2$ con disco centrale dispersivo.
-  - *Scheda:* il ponte storico tra biliardi caotici e gas di sfere dure in meccanica statistica.
 
 ### 2. Sistemi Dinamici & Hamiltoniani
 - **Sistema di Hénon–Heiles:** $V(x,y) = \frac{1}{2}(x^2+y^2) + x^2y - \frac{1}{3}y^3$, slider sull'energia da $E=0$ alla soglia di fuga $E = 1/6$ + sezione di Poincaré a $x = 0$.

@@ -8,6 +8,11 @@ ramo `main`. Si usa soprattutto dall'iPhone (app sulla schermata Home) e dal Mac
 Quando Simo chiede di implementare nuove feature, apri `TODO.md` e segui la procedura scritta lì:
 si implementa ciò che è elencato e si **cancella** ogni voce solo dopo averla verificata.
 
+## Pubblicazione
+
+A ogni pubblicazione su `main` si aumenta di uno `VERSION` in `src/version.js` (il «v…» in fondo
+alla home).
+
 ## Controlli
 
 - `node --test tests/*.test.mjs`
