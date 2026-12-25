@@ -52,8 +52,6 @@ Avvertenze di implementazione:
 ---
 
 ### 2. Sistemi Dinamici & Hamiltoniani
-- **Pendolo di Kapitza** (inverso forzato verticalmente): stabilizzazione dinamica, potenziale efficace mediato e zone di risonanza parametrica (equazione di Mathieu).
-  - *Scheda:* come una vibrazione verticale veloce trasforma un equilibrio instabile in una buca di potenziale stabile.
 - **Attrattori strani 3D** (Lorenz, Thomas, Aizawa): rilascio di una nuvola di 150 punti vicini.
   - *Scheda:* dimensione frattale e dinamica di stiramento + ripiegamento nel caos deterministico.
 

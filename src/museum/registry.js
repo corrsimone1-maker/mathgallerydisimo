@@ -78,9 +78,9 @@ export const DYNAMICS = [
   {
     id: 'kapitza',
     title: 'Pendolo di Kapitza',
-    formula: 'θ̈ = (<i>g</i> − <i>aω</i><sup>2</sup> cos <i>ωt</i>) sin θ / <i>ℓ</i>',
+    formula: 'ℓ θ″ = (<i>g</i> − <i>aω</i><sup>2</sup> cos <i>ωt</i>) sin θ',
     blurb: 'Vibrare in fretta per restare in piedi.',
-    open: false,
+    open: true,
     draw: drawKapitza,
   },
 ];
