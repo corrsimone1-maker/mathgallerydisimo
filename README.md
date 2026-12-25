@@ -3,7 +3,7 @@
 Un museo interattivo di forme matematiche. Sale aperte: **Sistemi dinamici** (mappa standard, gatto di Arnold, Hénon–Heiles, pendolo doppio, pendolo di Kapitza,
 attrattori strani),
 **Curve e superfici** (curve piane in Canvas 2D; superfici disegnate pixel per pixel con ray marching implicito in
-WebGL1) e **Biliardi** (cinque tavoli con la mappa di Birkhoff). Sito statico, nessuna compilazione.
+WebGL1) e **Biliardi** (cinque tavoli con la mappa di Birkhoff), **Meccanica celeste** (problema dei tre corpi). Sito statico, nessuna compilazione.
 
 ## Provarlo in locale
 
@@ -29,6 +29,7 @@ Il sito sarà su `https://corrsimone1-maker.github.io/mathgallerydisimo/`.
 | `src/museum/` | registro delle sale, copertine, animazione all’ingresso |
 | `src/dynamics/` | mappa standard e gatto di Arnold: matematica e viste |
 | `src/dynamics/lab.js` | ossatura comune delle opere dinamiche |
+| `src/celestial/` | tre corpi: integratore (`nbody.js`), vista comune (`orbit-lab.js`) e opere |
 | `src/dynamics/{henon,flip,kapitza,attractors}*.js` | matematica e viste delle quattro opere |
 | `src/curves/` | curve piane: catalogo, tracciamento, vista e bitangenti |
 | `src/billiards/` | tavoli, urti in forma chiusa, mappa di Birkhoff e schede |

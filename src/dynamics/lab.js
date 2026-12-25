@@ -15,7 +15,8 @@ export function el(tag, className = '', content = '') {
 }
 
 export class Lab {
-  constructor({ id, title, formula, sheet }) {
+  constructor({ id, title, formula, sheet, parent = '#/dinamica' }) {
+    this.parent = parent;
     this.id = id;
     this.title = title;
     this.open = false;
@@ -23,7 +24,7 @@ export class Lab {
     this.frame = 0;
     this.root = el('section', 'studio lab', `
       <header class="studio-bar">
-        <button type="button" class="icon-button" data-role="back" aria-label="Torna ai sistemi dinamici">${BACK}</button>
+        <button type="button" class="icon-button" data-role="back" aria-label="Torna alla sala">${BACK}</button>
         <div class="studio-heading"><h1>${title}</h1><p class="math">${formula}</p></div>
         <button type="button" class="button button--quiet" data-role="info" aria-expanded="false">Scheda</button>
       </header>

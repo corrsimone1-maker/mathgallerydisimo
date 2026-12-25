@@ -3,6 +3,7 @@
  */
 import { sectionState, nextCrossing } from '../dynamics/henon.js';
 import { ATTRACTORS, shape } from '../dynamics/attractors.js';
+import { figureEight, step as eightStep, EIGHT_PERIOD } from '../celestial/nbody.js';
 
 function surface(width, height) {
   const canvas = document.createElement('canvas');
@@ -207,5 +208,32 @@ export function drawLorenz(width = 440, height = 500) {
     g.lineTo(width / 2 + points[i][0] * k, height / 2 - (points[i][2] - 25) * k);
     g.stroke();
   }
+  return canvas.toDataURL('image/png');
+}
+
+/** La figura a otto con i tre corpi a un terzo di periodo l’uno dall’altro. */
+export function drawEight(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const k = width / 2.55;
+  const system = figureEight();
+  const points = [];
+  while (system.t < EIGHT_PERIOD) {
+    eightStep(system, 0.02);
+    points.push([width / 2 + k * system.x[0], height / 2 - k * system.x[1]]);
+  }
+  g.strokeStyle = 'rgba(170,184,225,0.6)';
+  g.lineWidth = 2;
+  g.beginPath();
+  points.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](...p));
+  g.closePath();
+  g.stroke();
+  ['255,221,140', '140,190,230', '232,150,128'].forEach((color, i) => {
+    const [x, y] = points[Math.floor(((i / 3 + 0.08) % 1) * points.length)];
+    g.fillStyle = `rgb(${color})`;
+    g.beginPath();
+    g.arc(x, y, 9, 0, 2 * Math.PI);
+    g.fill();
+  });
   return canvas.toDataURL('image/png');
 }

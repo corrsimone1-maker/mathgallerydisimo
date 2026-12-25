@@ -2,7 +2,7 @@
  * Il registro del museo: ogni sala è una voce. Per aprire un nuovo padiglione basta
  * passare open a true, dargli una route e un modulo di vista (vedi CLAUDE.md).
  */
-import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz } from './covers.js';
+import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight } from './covers.js';
 
 export const HALLS = [
   {
@@ -24,8 +24,17 @@ export const HALLS = [
     cover: { surface: 'clebsch', live: 'surface' },
   },
   {
-    id: 'termodinamica',
+    id: 'celeste',
     room: 'Sala III',
+    title: 'Meccanica celeste',
+    blurb: 'Il problema dei tre corpi: coreografie, caos ed espulsioni.',
+    open: true,
+    route: '#/celeste',
+    cover: { draw: drawEight, live: 'orbit' },
+  },
+  {
+    id: 'termodinamica',
+    room: 'Sala IV',
     title: 'Meccanica statistica',
     blurb: 'Il diavoletto di Maxwell: entropia, informazione e una porta che sceglie.',
     open: false,
@@ -90,5 +99,17 @@ export const DYNAMICS = [
     blurb: '150 punti vicinissimi, stirati e ripiegati per sempre.',
     open: true,
     draw: drawLorenz,
+  },
+];
+
+/** Le opere della sala di meccanica celeste. */
+export const CELESTIAL = [
+  {
+    id: 'otto',
+    title: 'Figura a otto',
+    formula: 'tre masse, una sola curva',
+    blurb: 'La coreografia di Moore, Chenciner e Montgomery.',
+    open: true,
+    draw: drawEight,
   },
 ];

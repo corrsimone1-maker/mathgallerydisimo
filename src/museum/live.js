@@ -6,6 +6,7 @@ import { TAU, GOLDEN, GREENE_K, step } from '../dynamics/standard-map.js';
 import { getSurface } from '../surfaces/dataset.js';
 import { compileEquation } from '../surfaces/parser.js';
 import { surfaceOverlays } from '../surfaces/studio.js';
+import { figureEight, step as orbitStep, EIGHT_PERIOD } from '../celestial/nbody.js';
 
 export class LiveCover {
   constructor(renderer) {
@@ -25,7 +26,7 @@ export class LiveCover {
       const scale = Math.min(window.devicePixelRatio || 1, 2);
       return [Math.round(art.clientWidth * scale), Math.round(art.clientHeight * scale), scale];
     };
-    this.draw = { surface: () => this.surface(art, size), map: () => this.map(art, size), chambers: () => this.chambers(art, size) }[kind]();
+    this.draw = { surface: () => this.surface(art, size), map: () => this.map(art, size), chambers: () => this.chambers(art, size), orbit: () => this.orbit(art, size) }[kind]();
     let last = 0;
     const tick = (now) => {
       this.frame = requestAnimationFrame(tick);
@@ -106,6 +107,37 @@ export class LiveCover {
           step(state, GREENE_K);
         }
       }
+    };
+  }
+
+  orbit(art, size) {
+    const canvas = this.canvas(art, size);
+    const g = canvas.getContext('2d');
+    const [, , scale] = size();
+    const system = figureEight();
+    const points = [];
+    while (system.t < EIGHT_PERIOD) {
+      orbitStep(system, 0.02);
+      points.push([system.x[0], system.x[1]]);
+    }
+    const k = canvas.width / 2.55;
+    const at = ([x, y]) => [canvas.width / 2 + k * x, canvas.height / 2 - k * y];
+    let phase = 0.08;
+    return (dt) => {
+      phase = (phase + dt / 7) % 1;
+      g.clearRect(0, 0, canvas.width, canvas.height);
+      g.strokeStyle = 'rgba(170,184,225,0.55)';
+      g.lineWidth = scale;
+      g.beginPath();
+      points.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](...at(p)));
+      g.closePath();
+      g.stroke();
+      ['255,221,140', '140,190,230', '232,150,128'].forEach((color, i) => {
+        g.fillStyle = `rgb(${color})`;
+        g.beginPath();
+        g.arc(...at(points[Math.floor(((phase + i / 3) % 1) * points.length)]), 4.5 * scale, 0, TAU);
+        g.fill();
+      });
     };
   }
 

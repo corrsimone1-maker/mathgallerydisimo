@@ -4,7 +4,7 @@
  */
 import { Coverflow } from './ui/coverflow.js';
 import { lockPageZoom } from './ui/no-zoom.js';
-import { HALLS, DYNAMICS } from './museum/registry.js';
+import { HALLS, DYNAMICS, CELESTIAL } from './museum/registry.js';
 import { LiveCover } from './museum/live.js';
 import { StandardMapLab } from './dynamics/view.js';
 import { CatLab } from './dynamics/cat-view.js';
@@ -12,6 +12,7 @@ import { HenonLab } from './dynamics/henon-view.js';
 import { FlipLab } from './dynamics/flip-view.js';
 import { KapitzaLab } from './dynamics/kapitza-view.js';
 import { AttractorLab } from './dynamics/attractors-view.js';
+import { EightLab } from './celestial/eight-view.js';
 import { SURFACES, CATEGORIES, getSurface, defaultValues, argumentFor } from './surfaces/dataset.js';
 import { compileEquation } from './surfaces/parser.js';
 import { Renderer } from './surfaces/renderer.js';
@@ -43,7 +44,7 @@ const cat = new CatLab();
 const curves = new CurveLab();
 const billiards = new BilliardLab();
 /* le opere costruite sull'ossatura comune (dynamics/lab.js), per id della card */
-const works = { henon: new HenonLab(), doppio: new FlipLab(), kapitza: new KapitzaLab(), attrattori: new AttractorLab() };
+const works = { henon: new HenonLab(), doppio: new FlipLab(), kapitza: new KapitzaLab(), attrattori: new AttractorLab(), otto: new EightLab() };
 $('version').textContent = `v${VERSION}`;
 bindShare($('share'));
 const live = new LiveCover(renderer);
@@ -164,15 +165,21 @@ const workCard = (w) =>
       <span class="card-degree">${w.open ? 'tocca per aprire' : 'in preparazione'}</span>
     </button>`);
 
-const dynamicsFlow = new Coverflow($('dynamics-flow'), {
-  onOpen: (i) => {
-    if (DYNAMICS[i].open) location.hash = `#/dinamica/${DYNAMICS[i].id}`;
-  },
-  onChange: (i) => {
-    $('dynamics-position').textContent = DYNAMICS[i].blurb;
-  },
-});
-dynamicsFlow.setItems(DYNAMICS.map(workCard), 0);
+/* una sala di opere: card rettangolari, con la frase sotto */
+function workFlow(prefix, section, list) {
+  const flow = new Coverflow($(`${prefix}-flow`), {
+    onOpen: (i) => {
+      if (list[i].open) location.hash = `#/${section}/${list[i].id}`;
+    },
+    onChange: (i) => {
+      $(`${prefix}-position`).textContent = list[i].blurb;
+    },
+  });
+  flow.setItems(list.map(workCard), 0);
+  return flow;
+}
+const dynamicsFlow = workFlow('dynamics', 'dinamica', DYNAMICS);
+const celestialFlow = workFlow('celeste', 'celeste', CELESTIAL);
 
 /* ───────────── Livello 2: Superfici algebriche (le sezioni) ───────────── */
 
@@ -260,7 +267,7 @@ function showCategory(id) {
 
 /* ───────────── navigazione ───────────── */
 
-const flows = { lobby: lobbyFlow, hall: hallFlow, collection: collectionFlow, dynamics: dynamicsFlow };
+const flows = { lobby: lobbyFlow, hall: hallFlow, collection: collectionFlow, dynamics: dynamicsFlow, celeste: celestialFlow };
 
 /* dove porta «indietro» da una superficie: alla sua sezione */
 let studioParent = '#/superfici';
@@ -275,7 +282,8 @@ function route() {
   if (surface || calculator) view = 'studio';
   else if (curve) view = 'curve';
   else if (section === 'superfici') view = getSection(argument) ? 'collection' : 'hall';
-  else if (section === 'dinamica' && works[argument]) view = 'work';
+  else if (works[argument]?.parent === `#/${section}`) view = 'work';
+  else if (section === 'celeste') view = 'celeste';
   else if (section === 'dinamica') view = { standard: 'lab', gatto: 'cat', biliardi: 'billiards' }[argument] || 'dynamics';
   const previous = document.body.dataset.view;
 
@@ -284,7 +292,8 @@ function route() {
   $('hall').hidden = view !== 'hall';
   $('collection').hidden = view !== 'collection';
   $('dynamics').hidden = view !== 'dynamics';
-  $('crumb').hidden = view !== 'hall' && view !== 'dynamics' && view !== 'collection';
+  $('celeste').hidden = view !== 'celeste';
+  $('crumb').hidden = view !== 'hall' && view !== 'dynamics' && view !== 'collection' && view !== 'celeste';
   $('crumb').textContent = view === 'collection' ? 'Torna alle sezioni' : 'Torna all’ingresso';
   $('crumb').setAttribute('href', view === 'collection' ? '#/superfici' : '#/');
   if (view === 'collection') showCategory(argument);
@@ -359,6 +368,7 @@ function route() {
     hall: 'Curve e superfici | Mathgallery',
     collection: `${getSection(openCategory)?.label} | Mathgallery`,
     dynamics: 'Sistemi dinamici | Mathgallery',
+    celeste: 'Meccanica celeste | Mathgallery',
   }[view];
   const flow = flows[view];
   flow.layout();
@@ -382,7 +392,7 @@ $('lab-back').addEventListener('click', () => goUp('#/dinamica'));
 $('cat-exit').addEventListener('click', () => goUp('#/dinamica'));
 $('curve-back').addEventListener('click', () => goUp('#/superfici/curve'));
 $('bill-back').addEventListener('click', () => goUp('#/dinamica'));
-for (const work of Object.values(works)) work.backButton.addEventListener('click', () => goUp('#/dinamica'));
+for (const work of Object.values(works)) work.backButton.addEventListener('click', () => goUp(work.parent));
 $('crumb').addEventListener('click', (e) => {
   e.preventDefault();
   goUp(e.currentTarget.getAttribute('href'));
@@ -392,7 +402,7 @@ document.addEventListener('keydown', (e) => {
   const work = Object.values(works).find((w) => w.open);
   if (work) {
     if (!work.sheet.hidden) work.setSheet(false);
-    else goUp('#/dinamica');
+    else goUp(work.parent);
   } else if (studio.open) {
     if (studio.keypad.open) studio.keypad.close();
     else if (!$('sheet').hidden) studio.setSheet(false);
