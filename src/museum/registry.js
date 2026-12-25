@@ -2,7 +2,7 @@
  * Il registro del museo: ogni sala è una voce. Per aprire un nuovo padiglione basta
  * passare open a true, dargli una route e un modulo di vista (vedi CLAUDE.md).
  */
-import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight } from './covers.js';
+import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau } from './covers.js';
 
 export const HALLS = [
   {
@@ -111,5 +111,13 @@ export const CELESTIAL = [
     blurb: 'La coreografia di Moore, Chenciner e Montgomery.',
     open: true,
     draw: drawEight,
+  },
+  {
+    id: 'burrau',
+    title: 'Triangolo di Burrau',
+    formula: 'masse 3, 4, 5',
+    blurb: 'Partono ferme: una di loro non resterà.',
+    open: true,
+    draw: drawBurrau,
   },
 ];

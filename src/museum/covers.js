@@ -3,7 +3,7 @@
  */
 import { sectionState, nextCrossing } from '../dynamics/henon.js';
 import { ATTRACTORS, shape } from '../dynamics/attractors.js';
-import { figureEight, step as eightStep, EIGHT_PERIOD } from '../celestial/nbody.js';
+import { figureEight, burrau, step as eightStep, EIGHT_PERIOD } from '../celestial/nbody.js';
 
 function surface(width, height) {
   const canvas = document.createElement('canvas');
@@ -233,6 +233,31 @@ export function drawEight(width = 440, height = 500) {
     g.fillStyle = `rgb(${color})`;
     g.beginPath();
     g.arc(x, y, 9, 0, 2 * Math.PI);
+    g.fill();
+  });
+  return canvas.toDataURL('image/png');
+}
+
+/** Le prime scie del triangolo pitagorico. */
+export function drawBurrau(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const k = width / 7.6;
+  const system = burrau();
+  const paths = [[], [], []];
+  while (system.t < 16) {
+    eightStep(system, 0.01);
+    paths.forEach((p, i) => p.push([width / 2 + k * system.x[2 * i], height * 0.42 - k * system.x[2 * i + 1]]));
+  }
+  ['255,221,140', '140,190,230', '232,150,128'].forEach((color, i) => {
+    g.strokeStyle = `rgba(${color},0.6)`;
+    g.lineWidth = 1.6;
+    g.beginPath();
+    paths[i].forEach((p, n) => g[n ? 'lineTo' : 'moveTo'](...p));
+    g.stroke();
+    g.fillStyle = `rgb(${color})`;
+    g.beginPath();
+    g.arc(...paths[i].at(-1), 7 + i, 0, 2 * Math.PI);
     g.fill();
   });
   return canvas.toDataURL('image/png');

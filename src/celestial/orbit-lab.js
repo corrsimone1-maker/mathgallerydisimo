@@ -115,8 +115,15 @@ export class OrbitLab extends Lab {
     for (let i = 0; i < 3; i++) {
       g.fillStyle = `rgb(${COLORS[i]})`;
       g.beginPath();
-      g.arc(X(x[2 * i]), Y(x[2 * i + 1]), (3.5 + 4.5 * Math.cbrt(m[i] / heavy)) * s, 0, 2 * Math.PI);
+      const radius = (3.5 + 4.5 * Math.cbrt(m[i] / heavy)) * s;
+      g.arc(X(x[2 * i]), Y(x[2 * i + 1]), radius, 0, 2 * Math.PI);
       g.fill();
+      if (this.scene.names) {
+        g.font = `${13 * s}px STIX Two Text, serif`;
+        g.textAlign = 'left';
+        g.textBaseline = 'bottom';
+        g.fillText(this.scene.names[i], X(x[2 * i]) + radius, Y(x[2 * i + 1]) - radius * 0.5);
+      }
     }
     g.fillStyle = 'rgba(160,164,184,0.95)';
     g.font = `${13 * s}px STIX Two Text, serif`;
