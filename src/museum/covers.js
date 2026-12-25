@@ -3,6 +3,7 @@
  */
 import { sectionState, nextCrossing } from '../dynamics/henon.js';
 import { ATTRACTORS, shape } from '../dynamics/attractors.js';
+import { omega, lagrangePoints } from '../celestial/restricted.js';
 import { figureEight, burrau, step as eightStep, EIGHT_PERIOD } from '../celestial/nbody.js';
 
 function surface(width, height) {
@@ -260,5 +261,33 @@ export function drawBurrau(width = 440, height = 500) {
     g.arc(...paths[i].at(-1), 7 + i, 0, 2 * Math.PI);
     g.fill();
   });
+  return canvas.toDataURL('image/png');
+}
+
+/** Curve di livello del potenziale efficace e i cinque punti di Lagrange (μ esagerato). */
+export function drawLagrange(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const mu = 0.12;
+  const k = width / 3;
+  const [cx, cy] = [width / 2, height * 0.42];
+  const image = g.createImageData(width, height);
+  const band = (i, j) => Math.floor(7 * Math.log(2 * omega(mu, (i - cx) / k, (cy - j) / k) - 2.6));
+  for (let j = 0; j < height; j++) {
+    for (let i = 0; i < width; i++) {
+      const b = band(i, j);
+      if (b !== band(i + 1, j) || b !== band(i, j + 1)) image.data.set([170, 184, 225, b > 7 ? 0 : 130], 4 * (j * width + i));
+    }
+  }
+  g.putImageData(image, 0, 0);
+  const dot = ([x, y], r, color) => {
+    g.fillStyle = color;
+    g.beginPath();
+    g.arc(cx + k * x, cy - k * y, r, 0, 2 * Math.PI);
+    g.fill();
+  };
+  dot([-mu, 0], 15, '#ffdd8c');
+  dot([1 - mu, 0], 9, '#e89680');
+  for (const p of lagrangePoints(mu)) dot(p, 4.5, '#f1eadb');
   return canvas.toDataURL('image/png');
 }
