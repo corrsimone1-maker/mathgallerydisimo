@@ -2,7 +2,7 @@
  * Il registro del museo: ogni sala è una voce. Per aprire un nuovo padiglione basta
  * passare open a true, dargli una route e un modulo di vista (vedi CLAUDE.md).
  */
-import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha } from './covers.js';
+import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai } from './covers.js';
 
 export const HALLS = [
   {
@@ -135,5 +135,13 @@ export const CELESTIAL = [
     blurb: 'Tre soli veri: perché non sono caotici, e quando lo diventerebbero.',
     open: true,
     draw: drawAlpha,
+  },
+  {
+    id: 'kozai',
+    title: 'Kozai–Lidov',
+    formula: '<i>e</i> ⇄ <i>i</i>',
+    blurb: 'Oltre i 39°, un cerchio diventa un ago e torna cerchio.',
+    open: true,
+    draw: drawKozai,
   },
 ];

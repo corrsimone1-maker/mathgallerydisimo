@@ -317,3 +317,24 @@ export function drawAlpha(width = 440, height = 500) {
   dot(cx + 26 + width * 0.39, cy - 10 - width * 0.155, 6, '#e89680');
   return canvas.toDataURL('image/png');
 }
+
+/** Le orbite che si allungano: la stessa ellisse a eccentricità crescente, con un fuoco comune. */
+export function drawKozai(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const a = width * 0.3;
+  g.translate(width / 2, height * 0.4);
+  g.rotate(-0.6);
+  g.lineWidth = 1.6;
+  [0, 0.35, 0.6, 0.8, 0.93].forEach((e, i) => {
+    g.strokeStyle = `rgba(234,215,166,${0.25 + 0.16 * i})`;
+    g.beginPath();
+    g.ellipse(-a * e, 0, a, a * Math.sqrt(1 - e * e), 0, 0, 2 * Math.PI);
+    g.stroke();
+  });
+  g.fillStyle = '#ffdd8c';
+  g.beginPath();
+  g.arc(0, 0, 9, 0, 2 * Math.PI);
+  g.fill();
+  return canvas.toDataURL('image/png');
+}

@@ -16,6 +16,7 @@ import { EightLab } from './celestial/eight-view.js';
 import { BurrauLab } from './celestial/burrau-view.js';
 import { LagrangeLab } from './celestial/lagrange-view.js';
 import { AlphaLab } from './celestial/alpha-view.js';
+import { KozaiLab } from './celestial/kozai-view.js';
 import { SURFACES, CATEGORIES, getSurface, defaultValues, argumentFor } from './surfaces/dataset.js';
 import { compileEquation } from './surfaces/parser.js';
 import { Renderer } from './surfaces/renderer.js';
@@ -47,7 +48,7 @@ const cat = new CatLab();
 const curves = new CurveLab();
 const billiards = new BilliardLab();
 /* le opere costruite sull'ossatura comune (dynamics/lab.js), per id della card */
-const works = { henon: new HenonLab(), doppio: new FlipLab(), kapitza: new KapitzaLab(), attrattori: new AttractorLab(), otto: new EightLab(), burrau: new BurrauLab(), lagrange: new LagrangeLab(), alfa: new AlphaLab() };
+const works = { henon: new HenonLab(), doppio: new FlipLab(), kapitza: new KapitzaLab(), attrattori: new AttractorLab(), otto: new EightLab(), burrau: new BurrauLab(), lagrange: new LagrangeLab(), alfa: new AlphaLab(), kozai: new KozaiLab() };
 $('version').textContent = `v${VERSION}`;
 bindShare($('share'));
 const live = new LiveCover(renderer);

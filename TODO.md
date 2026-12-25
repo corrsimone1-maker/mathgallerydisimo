@@ -50,7 +50,6 @@ Avvertenze di implementazione:
 ---
 
 ### 3. Problema dei 3 Corpi (3BP) & Meccanica Celeste
-- **Oscillazioni di Kozai–Lidov:** orbita esterna inclinata oltre $i_0 \gtrsim 39.23^\circ$ ($\cos^2 i_0 < 3/5$, limite di quadrupolo con orbita interna circolare) con scambio periodico tra eccentricità e inclinazione.
 - **Mappa del tempo di espulsione:** mappa frattale stile *flip time* che separa isole stabili da regioni di rapida espulsione.
 
 ### 4. Trottole Matematiche & Meccanica Classica
