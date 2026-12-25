@@ -52,8 +52,6 @@ Avvertenze di implementazione:
 ---
 
 ### 2. Sistemi Dinamici & Hamiltoniani
-- **Mappa del *flip time* del pendolo doppio:** quadro frattale su $(\theta_1, \theta_2)$ colorato per tempo al primo giro completo; tocchi un pixel e parte il pendolo corrispondente.
-  - *Scheda:* cosa significa davvero sensibilità alle condizioni iniziali guardando due pixel adiacenti con destini opposti.
 - **Pendolo di Kapitza** (inverso forzato verticalmente): stabilizzazione dinamica, potenziale efficace mediato e zone di risonanza parametrica (equazione di Mathieu).
   - *Scheda:* come una vibrazione verticale veloce trasforma un equilibrio instabile in una buca di potenziale stabile.
 - **Attrattori strani 3D** (Lorenz, Thomas, Aizawa): rilascio di una nuvola di 150 punti vicini.

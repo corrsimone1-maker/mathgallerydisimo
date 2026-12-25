@@ -68,6 +68,14 @@ export const DYNAMICS = [
     draw: drawHenon,
   },
   {
+    id: 'doppio',
+    title: 'Pendolo doppio',
+    formula: '(θ<sub>1</sub>, θ<sub>2</sub>) ↦ <i>t</i> del primo giro',
+    blurb: 'Una mappa frattale: ogni punto è un pendolo, il colore il suo destino.',
+    open: true,
+    draw: () => 'assets/covers/pendolo-doppio.png',
+  },
+  {
     id: 'kapitza',
     title: 'Pendolo di Kapitza',
     formula: 'θ̈ = (<i>g</i> − <i>aω</i><sup>2</sup> cos <i>ωt</i>) sin θ / <i>ℓ</i>',
