@@ -2,6 +2,7 @@
  * Copertine delle sale non ancora aperte. Sono immagini statiche, non simulazioni.
  */
 import { sectionState, nextCrossing } from '../dynamics/henon.js';
+import { ATTRACTORS, shape } from '../dynamics/attractors.js';
 
 function surface(width, height) {
   const canvas = document.createElement('canvas');
@@ -188,6 +189,23 @@ export function drawHenon(width = 440, height = 500) {
       g.fillRect(width / 2 + (state.y - 0.1) * k, height / 2 - state.py * k, 1.4, 1.4);
       state = nextCrossing(state, 0.08);
     }
+  }
+  return canvas.toDataURL('image/png');
+}
+
+/** L’attrattore di Lorenz visto nel piano (x, z). */
+export function drawLorenz(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const k = width / 48;
+  const points = shape(ATTRACTORS.lorenz, 5000);
+  g.lineWidth = 0.8;
+  for (let i = 1; i < points.length; i++) {
+    g.strokeStyle = points[i][0] > 0 ? 'rgba(234,215,166,0.45)' : 'rgba(170,184,225,0.45)';
+    g.beginPath();
+    g.moveTo(width / 2 + points[i - 1][0] * k, height / 2 - (points[i - 1][2] - 25) * k);
+    g.lineTo(width / 2 + points[i][0] * k, height / 2 - (points[i][2] - 25) * k);
+    g.stroke();
   }
   return canvas.toDataURL('image/png');
 }

@@ -2,7 +2,7 @@
  * Il registro del museo: ogni sala è una voce. Per aprire un nuovo padiglione basta
  * passare open a true, dargli una route e un modulo di vista (vedi CLAUDE.md).
  */
-import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon } from './covers.js';
+import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz } from './covers.js';
 
 export const HALLS = [
   {
@@ -82,5 +82,13 @@ export const DYNAMICS = [
     blurb: 'Vibrare in fretta per restare in piedi.',
     open: true,
     draw: drawKapitza,
+  },
+  {
+    id: 'attrattori',
+    title: 'Attrattori strani',
+    formula: 'Lorenz · Thomas · Aizawa',
+    blurb: '150 punti vicinissimi, stirati e ripiegati per sempre.',
+    open: true,
+    draw: drawLorenz,
   },
 ];

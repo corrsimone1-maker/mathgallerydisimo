@@ -51,10 +51,6 @@ Avvertenze di implementazione:
 
 ---
 
-### 2. Sistemi Dinamici & Hamiltoniani
-- **Attrattori strani 3D** (Lorenz, Thomas, Aizawa): rilascio di una nuvola di 150 punti vicini.
-  - *Scheda:* dimensione frattale e dinamica di stiramento + ripiegamento nel caos deterministico.
-
 ### 3. Problema dei 3 Corpi (3BP) & Meccanica Celeste
 - **Sistema α Centauri + Proxima Centauri (gerarchico reale):**
   - Binaria stretta $\alpha$ Centauri A ($\sim 1.1\,M_\odot$) e B ($\sim 0.9\,M_\odot$) con $a_{\text{in}} \approx 23.4\text{ UA}$, $e_{\text{in}} \approx 0.52$, $P_{\text{in}} \approx 80$ anni; Proxima ($\sim 0.12\,M_\odot$) orbita il baricentro A+B con $a_{\text{out}} \approx 8\,700\text{ UA}$, $e_{\text{out}} \approx 0.50$, $P_{\text{out}} \approx 550\,000$ anni (rapporto $a_{\text{out}}/a_{\text{in}} \approx 372$, al periastro $r_{p,\text{out}}/a_{\text{in}} \approx 186$; legame gravitazionale confermato da Kervella et al., 2017).
