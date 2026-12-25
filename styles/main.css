@@ -478,6 +478,7 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border-radius
 .panel--map { flex: 1.5 1 0; cursor: crosshair; }
 .panel--cloud { cursor: grab; }
 .panel--orbit { overflow: hidden; }
+.panel--wide { flex: 1.4 1 0; }
 
 /* ───────────── piede dell’ingresso ───────────── */
 

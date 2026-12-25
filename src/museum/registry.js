@@ -2,7 +2,7 @@
  * Il registro del museo: ogni sala è una voce. Per aprire un nuovo padiglione basta
  * passare open a true, dargli una route e un modulo di vista (vedi CLAUDE.md).
  */
-import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange } from './covers.js';
+import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha } from './covers.js';
 
 export const HALLS = [
   {
@@ -127,5 +127,13 @@ export const CELESTIAL = [
     blurb: 'Cinque parcheggi nello spazio, e solo due possono essere stabili.',
     open: true,
     draw: drawLagrange,
+  },
+  {
+    id: 'alfa',
+    title: 'α Centauri',
+    formula: '<i>a</i><sub>out</sub> ≫ <i>a</i><sub>in</sub>',
+    blurb: 'Tre soli veri: perché non sono caotici, e quando lo diventerebbero.',
+    open: true,
+    draw: drawAlpha,
   },
 ];

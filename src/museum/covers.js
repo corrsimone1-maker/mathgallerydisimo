@@ -291,3 +291,29 @@ export function drawLagrange(width = 440, height = 500) {
   for (const p of lagrangePoints(mu)) dot(p, 4.5, '#f1eadb');
   return canvas.toDataURL('image/png');
 }
+
+/** Una coppia stretta e, lontanissima, una terza stella (scala non rispettata). */
+export function drawAlpha(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const [cx, cy] = [width / 2, height * 0.4];
+  const ring = (x, y, a, b, color) => {
+    g.strokeStyle = color;
+    g.lineWidth = 1.8;
+    g.beginPath();
+    g.ellipse(x, y, a, b, -0.35, 0, 2 * Math.PI);
+    g.stroke();
+  };
+  const dot = (x, y, r, color) => {
+    g.fillStyle = color;
+    g.beginPath();
+    g.arc(x, y, r, 0, 2 * Math.PI);
+    g.fill();
+  };
+  ring(cx + 26, cy - 10, width * 0.42, width * 0.26, 'rgba(232,150,128,0.55)');
+  ring(cx, cy, 36, 22, 'rgba(170,184,225,0.7)');
+  dot(cx - 26, cy + 14, 13, '#ffdd8c');
+  dot(cx + 30, cy - 16, 10, '#8cbee6');
+  dot(cx + 26 + width * 0.39, cy - 10 - width * 0.155, 6, '#e89680');
+  return canvas.toDataURL('image/png');
+}

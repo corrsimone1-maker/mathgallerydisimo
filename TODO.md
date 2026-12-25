@@ -34,8 +34,6 @@ Il testo della sezione C è quello di Simo, lasciato com'è. In questi punti va 
 
 Avvertenze di implementazione:
 
-- α Centauri: il criterio di Mardling–Aarseth riguarda r_p,out / a_in (qui la soglia è circa 3,9),
-  quindi con e_out = 0,5 la soglia in a_out / a_in è circa 8.
 - Scia di von Kármán: *Stable Fluids* è molto dissipativo e il distacco dei vortici potrebbe non
   comparire; valutare lattice Boltzmann (ipotesi da verificare).
 
@@ -52,10 +50,6 @@ Avvertenze di implementazione:
 ---
 
 ### 3. Problema dei 3 Corpi (3BP) & Meccanica Celeste
-- **Sistema α Centauri + Proxima Centauri (gerarchico reale):**
-  - Binaria stretta $\alpha$ Centauri A ($\sim 1.1\,M_\odot$) e B ($\sim 0.9\,M_\odot$) con $a_{\text{in}} \approx 23.4\text{ UA}$, $e_{\text{in}} \approx 0.52$, $P_{\text{in}} \approx 80$ anni; Proxima ($\sim 0.12\,M_\odot$) orbita il baricentro A+B con $a_{\text{out}} \approx 8\,700\text{ UA}$, $e_{\text{out}} \approx 0.50$, $P_{\text{out}} \approx 550\,000$ anni (rapporto $a_{\text{out}}/a_{\text{in}} \approx 372$, al periastro $r_{p,\text{out}}/a_{\text{in}} \approx 186$; legame gravitazionale confermato da Kervella et al., 2017).
-  - **Soluzione visiva:** **inset zoomato** su A–B sincronizzato con la vista esterna + **slider sulla distanza di Proxima** ($a_{\text{out}}/a_{\text{in}}$): si parte dal sistema reale stabile e la si avvicina finché oltrepassa il criterio di stabilità gerarchica di **Mardling–Aarseth (2001)** (ordine di poche unità per masse/eccentricità comparabili) e scoppia il caos fino all'espulsione.
-  - *Scheda:* perché la premessa caotica di *Trisolaris* non descrive la vera Alpha Centauri (nella realtà sul lungo periodo pesano più le maree galattiche e i passaggi stellari che il termine quadrupolare di A+B).
 - **Oscillazioni di Kozai–Lidov:** orbita esterna inclinata oltre $i_0 \gtrsim 39.23^\circ$ ($\cos^2 i_0 < 3/5$, limite di quadrupolo con orbita interna circolare) con scambio periodico tra eccentricità e inclinazione.
 - **Mappa del tempo di espulsione:** mappa frattale stile *flip time* che separa isole stabili da regioni di rapida espulsione.
 
