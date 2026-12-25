@@ -144,4 +144,12 @@ export const CELESTIAL = [
     open: true,
     draw: drawKozai,
   },
+  {
+    id: 'espulsione',
+    title: 'Tempo di espulsione',
+    formula: '(<i>x, y</i>) ↦ <i>t</i>',
+    blurb: 'Tutti i triangoli in un colpo: quanto dura ciascuno.',
+    open: true,
+    draw: () => 'assets/covers/espulsione.png',
+  },
 ];

@@ -49,9 +49,6 @@ Avvertenze di implementazione:
 
 ---
 
-### 3. Problema dei 3 Corpi (3BP) & Meccanica Celeste
-- **Mappa del tempo di espulsione:** mappa frattale stile *flip time* che separa isole stabili da regioni di rapida espulsione.
-
 ### 4. Trottole Matematiche & Meccanica Classica
 - **Trottola di Eulero (caso libero, $I_1 < I_2 < I_3$) & Effetto Dzhanibekov:**
   - Corpo rigido a T (o parallelepipedo) in rotazione libera retto dalle equazioni di Eulero $I_1\dot\omega_1 = (I_2 - I_3)\omega_2\omega_3$ (cicliche), con **integrali primi** $H = \frac{1}{2}\sum M_i^2/I_i = E$ e $\|\mathbf{M}\|^2 = c^2$ (Casimir su $\mathfrak{so}(3)^*$).
