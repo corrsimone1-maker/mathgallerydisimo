@@ -14,7 +14,7 @@ const SHEET = {
     'Numerica: integratore logaritmico con composizione di Yoshida. Confrontando con un calcolo più fine, i tempi sotto 5 coincidono entro il 10% in circa 19 casi su 20; sopra 20 spesso no. Nel caos un tempo lungo non è calcolabile con precisione: si può credere che sia lungo, non a quanto valga.',
   ],
   refs: [
-    'T. A. Agekian, Zh. P. Anosova, Sov. Astron. 11 (1968), 1006.',
+    'T. A. Agekian, Zh. P. Anosova, Astron. Zh. 44 (1967), 1261 (in russo).',
     'H. J. Lehto, S. Kotiranta, M. J. Valtonen, P. Heinämäki, S. Mikkola, A. D. Chernin, Mon. Not. R. Astron. Soc. 388 (2008), 965.',
     'M. J. Valtonen, H. Karttunen, The Three-Body Problem, Cambridge University Press, 2006.',
   ],
