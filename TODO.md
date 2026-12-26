@@ -128,6 +128,11 @@ Avvertenze di implementazione:
   - *Scheda:* il "trucco del colore" che dimostra in 10 secondi che il trifoglio non si può sciogliere senza tagliarlo.
 - **Curve *space-filling*:** costruzione iterativa di **Hilbert**, **Peano** e **Gosper** con slider sull'ordine.
   - *Scheda:* come una curva continua 1D riempie un quadrato 2D e perché si usa ancora nell'indicizzazione spaziale.
+- **Frattali costruiti per iterazione** (slider o tasto «un passo in più», dal segmento/triangolo di partenza fino al limite):
+  - **Triangolo di Sierpiński** (togli il triangolo centrale) + la stessa figura dal **gioco del caos** (punto che salta a metà strada verso un vertice scelto a caso).
+  - **Fiocco di neve di Koch** con perimetro $(4/3)^n \to \infty$ e area che converge a $8/5$ di quella iniziale.
+  - **Insieme di Cantor**, **tappeto di Sierpiński**, **felce di Barnsley**; contatore della dimensione ($\log 3/\log 2$, $\log 4/\log 3$, $\log 2/\log 3$, $\log 8/\log 3$).
+  - *Scheda:* sistemi di funzioni iterate, teorema di Hutchinson (l'attrattore è il punto fisso di una contrazione nella metrica di Hausdorff) e dimensione di autosomiglianza.
 
 ### 9. Galleria dei Grafi
 - **Editor / Analizzatore libero:** disegni nodi e archi e calcola matrice di adiacenza, sequenza dei gradi, bipartito/2-colorabile, $\chi(G)$ (per $n$ piccolo), euleriano, hamiltoniano (per $n$ piccolo), planare e spettro del Laplaciano.
@@ -215,6 +220,25 @@ Avvertenze di implementazione:
   - *Scheda:* dal bar più vicino alle mesh 3D e ai pattern naturali.
 - **Problema del Commesso Viaggiatore (TSP):** piazzi i punti e confronti *nearest neighbor*, 2-opt e *simulated annealing*.
   - *Scheda:* esplosione fattoriale dei percorsi e limiti dell'euristica greedy.
+
+### 15. Matematica e Musica
+- **Corda vibrante e armoniche:** pizzichi la corda, ascolti e vedi i modi $\sin(k\pi x/L)$ e lo spettro.
+- **Scale e temperamenti:** perché 12 quinte $(3/2)^{12}$ non chiudono 7 ottave (comma pitagorico), temperamento equabile $2^{1/12}$, frazioni continue di $\log_2 3$.
+- **Spettro in diretta:** Fourier di un suono (sintetizzato o dal microfono).
+- **Simmetrie:** trasposizione, inversione e retrogrado come azioni di gruppo; Tonnetz sul toro; ritmi euclidei.
+- **Si può sentire la forma di un tamburo?** (Kac 1966; controesempio di Gordon–Webb–Wolpert 1992).
+
+### 16. La citazione sul muro dell'ingresso
+- In home, una citazione che sembri **scritta sul muro dell'ingresso** del museo (incisa o dipinta, non un banner).
+- Candidata: Galileo, *Il Saggiatore* (1623), «[l'universo] è scritto in lingua matematica». In alternativa Hilbert, «Wir müssen wissen, wir werden wissen». Sceglie Simo.
+
+### 17. Matematica Computazionale
+- **Un'immagine è una matrice:** griglia di pixel modificabile col dito, con i numeri accanto; rotazioni, riflessioni e trasposta come operazioni sulla matrice; il colore come tre matrici.
+- **Filtri = convoluzioni:** sfocatura, nitidezza, bordi (Sobel), con il nucleo $3\times 3$ modificabile.
+- **Compressione con la SVD:** slider sul rango $k$ (Eckart–Young), numeri memorizzati $k(m+n+1)$ contro $mn$.
+- **Come funziona il JPEG:** blocchi $8\times 8$, trasformata coseno discreta, quantizzazione; confronto con le wavelet di Haar.
+- **Pochi colori:** dithering di Floyd–Steinberg e quantizzazione con $k$-means.
+- **Altre:** PageRank come autovettore, codici di Huffman.
 
 ## D. Idee non richieste (non implementare senza il suo ok)
 
