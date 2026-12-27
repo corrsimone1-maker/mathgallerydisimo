@@ -32,11 +32,6 @@ Il testo della sezione C è quello di Simo, lasciato com'è. In questi punti va 
 - **Curva di Gosper:** riempie l'«isola di Gosper», regione dal bordo frattale, non un quadrato.
 - **Superficie di Costa:** non è solo immersa, è propriamente embedded (senza autointersezioni).
 
-Avvertenze di implementazione:
-
-- Scia di von Kármán: *Stable Fluids* è molto dissipativo e il distacco dei vortici potrebbe non
-  comparire; valutare lattice Boltzmann (ipotesi da verificare).
-
 ## C. Nuove sale e attività (lista di Simo)
 
 ## Idee per Ampliare la Galleria Matematica
@@ -80,23 +75,9 @@ Avvertenze di implementazione:
 - **Dipolo oscillante (Hertz) & linee di campo / equipotenziali interattive:** trascini cariche col dito o osservi l'irradiazione dell'onda elettromagnetica.
   - *Scheda:* come nascono onde trasversali quando una carica accelera.
 
-#### Fluidi, Diffusione & Acustica
-- **Fluidi 2D (Navier–Stokes / *Stable Fluids*) & Scia di von Kármán:** iniezione col dito di fumo verde petrolio intorno a un cilindro + slider sul numero di Reynolds $Re$ (laminare → vortici alternati → turbolenza).
-  - *Scheda:* la rottura di simmetria che genera le scie di vortici dietro ostacoli e isole.
-- **Effetto Doppler & Cono di Mach:** trascini la sorgente d'onde col dito; superata $v/c = 1$ emerge il cono $\sin\theta = c/v$.
-  - *Scheda:* l'inviluppo costruttivo di fronti d'onda circolari e il boom sonico.
-- **Moto browniano (Einstein–Smoluchowski):** particella pesante urtata da sfere leggere + grafico live dello scarto quadratico medio $\langle r^2(t)\rangle$ convergente alla retta $4Dt$ in 2D.
-  - *Scheda:* la firma statistica che permise di misurare l'esistenza reale degli atomi.
-
 ### 6. Meccanica Statistica, Onde & Pattern
-- **Paradosso di Fermi–Pasta–Ulam–Tsingou (FPUT) — scheda dedicata:**
-  - Catena a estremi fissi affiancata al grafico live delle energie nei modi normali $E_k(t)$ con frequenze esatte $\omega_k = 2\sin\!\left(\frac{\pi k}{2(N+1)}\right)$ ($k = 1,\dots,N$), usando un **integratore simplettico** (*Velocity Verlet* o *Ruth–Forest*) per evitare derive numeriche di energia.
-  - Switch **$\alpha$-FPUT** (forza quadratica $r + \alpha r^2$) vs **$\beta$-FPUT** (cubica $r + \beta r^3$) + slider sull'energia iniziale $E$ (dalla ricorrenza quasi totale del modo 1 fino al collasso verso l'equipartizione oltre la soglia di stocasticità di Izrailev–Chirikov).
-  - *Scheda:* primo grande esperimento numerico (1955), lettura via limite continuo **KdV / solitoni** (Zabusky & Kruskal, 1965), perspective dei *$q$-breather* (Flach et al., 2005) e distinzione cruciale tra **metastabilità** e integrabilità.
 - **Diavoletto di Maxwell:** camera con particelle calde/fredde, porta selettiva manuale o automatica, contatori di entropia e bit memorizzati/cancellati.
   - *Scheda:* come il **principio di Landauer** ($\ge k_B T \ln 2$ per bit cancellato) salva il secondo principio della termodinamica.
-- **Solitoni di KdV:** collisione elastica tra due solitoni di altezze diverse con *sfasamento* residuo visibile.
-  - *Scheda:* perché due onde non lineari si attraversano senza distruggersi — il mistero di John Scott Russell (1834).
 - **Modello di Ising 2D:** slider temperatura attorno alla soglia critica di Onsager $T_c = \frac{2}{\ln(1+\sqrt{2})} \approx 2.269$ ($J = k_B = 1$).
   - *Scheda:* transizioni di fase al microscopio e cluster frattali esattamente a $T_c$.
 - **Modello di Kuramoto:** oscillatori accoppiati su $S^1$ + parametro d'ordine $r(t)$.

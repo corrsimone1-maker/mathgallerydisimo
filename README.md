@@ -3,7 +3,8 @@
 Un museo interattivo di forme matematiche. Sale aperte: **Sistemi dinamici** (mappa standard, gatto di Arnold, Hénon–Heiles, pendolo doppio, pendolo di Kapitza,
 attrattori strani),
 **Curve e superfici** (curve piane in Canvas 2D; superfici disegnate pixel per pixel con ray marching implicito in
-WebGL1) e **Biliardi** (cinque tavoli con la mappa di Birkhoff), **Meccanica celeste** (problema dei tre corpi). Sito statico, nessuna compilazione.
+WebGL1) e **Biliardi** (cinque tavoli con la mappa di Birkhoff), **Meccanica celeste** (problema dei tre corpi), **Meccanica statistica** (Fermi–Pasta–Ulam–Tsingou, solitoni
+di KdV, moto browniano) e **Fluidi e onde** (scia di von Kármán, Doppler e cono di Mach). Sito statico, nessuna compilazione.
 
 ## Provarlo in locale
 
@@ -31,6 +32,8 @@ Il sito sarà su `https://corrsimone1-maker.github.io/mathgallerydisimo/`.
 | `src/dynamics/lab.js` | ossatura comune delle opere dinamiche |
 | `src/celestial/` | tre corpi: integratore (`nbody.js`), vista comune (`orbit-lab.js`) e opere |
 | `src/dynamics/{henon,flip,kapitza,attractors}*.js` | matematica e viste delle quattro opere |
+| `src/statmech/` | catena FPUT, due solitoni e Zabusky–Kruskal, disco browniano nel gas: matematica e viste |
+| `src/fluids/` | Boltzmann su reticolo (D2Q9) e Doppler: matematica e viste |
 | `src/curves/` | curve piane: catalogo, tracciamento, vista e bitangenti |
 | `src/billiards/` | tavoli, urti in forma chiusa, mappa di Birkhoff e schede |
 | `src/ui/no-zoom.js` | blocca lo zoom della pagina |

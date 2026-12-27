@@ -2,7 +2,7 @@
  * Il registro del museo: ogni sala è una voce. Per aprire un nuovo padiglione basta
  * passare open a true, dargli una route e un modulo di vista (vedi CLAUDE.md).
  */
-import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai } from './covers.js';
+import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler } from './covers.js';
 
 export const HALLS = [
   {
@@ -33,12 +33,22 @@ export const HALLS = [
     cover: { draw: drawEight, live: 'orbit' },
   },
   {
-    id: 'termodinamica',
+    id: 'statistica',
     room: 'Sala IV',
     title: 'Meccanica statistica',
-    blurb: 'Il diavoletto di Maxwell: entropia, informazione e una porta che sceglie.',
-    open: false,
+    blurb: 'La ricorrenza di Fermi–Pasta–Ulam, i solitoni e gli atomi visti di riflesso.',
+    open: true,
+    route: '#/statistica',
     cover: { draw: drawChambers, live: 'chambers' },
+  },
+  {
+    id: 'fluidi',
+    room: 'Sala V',
+    title: 'Fluidi e onde',
+    blurb: 'Scie di vortici, sirene che passano e il cono del boom sonico.',
+    open: true,
+    route: '#/fluidi',
+    cover: { draw: () => 'assets/covers/scia.png' },
   },
 ];
 
@@ -151,5 +161,53 @@ export const CELESTIAL = [
     blurb: 'Tutti i triangoli in un colpo: quanto dura ciascuno.',
     open: true,
     draw: () => 'assets/covers/espulsione.png',
+  },
+];
+
+/** Le opere della sala di meccanica statistica. */
+export const STATISTICAL = [
+  {
+    id: 'fput',
+    title: 'Fermi–Pasta–Ulam',
+    formula: '<i>r</i> + α<i>r</i><sup>2</sup> + β<i>r</i><sup>3</sup>',
+    blurb: 'L’energia che doveva sparpagliarsi, e invece torna.',
+    open: true,
+    draw: drawFput,
+  },
+  {
+    id: 'solitoni',
+    title: 'Solitoni di KdV',
+    formula: '<i>u<sub>t</sub></i> + 6<i>uu<sub>x</sub></i> + <i>u<sub>xxx</sub></i> = 0',
+    blurb: 'Due onde si urtano e ne escono identiche, solo un po’ spostate.',
+    open: true,
+    draw: drawSolitons,
+  },
+  {
+    id: 'browniano',
+    title: 'Moto browniano',
+    formula: '⟨<i>r</i><sup>2</sup>⟩ → 4<i>Dt</i>',
+    blurb: 'Un granello spinto da urti che non si vedono.',
+    open: true,
+    draw: drawBrownian,
+  },
+];
+
+/** Le opere della sala dei fluidi. */
+export const FLUIDS = [
+  {
+    id: 'scia',
+    title: 'Scia di von Kármán',
+    formula: 'Re = <i>UD</i>/ν',
+    blurb: 'Dietro un ostacolo, vortici che si staccano a turno.',
+    open: true,
+    draw: () => 'assets/covers/scia.png',
+  },
+  {
+    id: 'doppler',
+    title: 'Doppler e cono di Mach',
+    formula: 'sin μ = <i>c</i>/<i>v</i>',
+    blurb: 'La sirena che cambia nota, e cosa succede oltre il muro del suono.',
+    open: true,
+    draw: drawDoppler,
   },
 ];

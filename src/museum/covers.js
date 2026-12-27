@@ -5,6 +5,7 @@ import { sectionState, nextCrossing } from '../dynamics/henon.js';
 import { ATTRACTORS, shape } from '../dynamics/attractors.js';
 import { omega, lagrangePoints } from '../celestial/restricted.js';
 import { figureEight, burrau, step as eightStep, EIGHT_PERIOD } from '../celestial/nbody.js';
+import { twoSoliton } from '../statmech/kdv.js';
 
 function surface(width, height) {
   const canvas = document.createElement('canvas');
@@ -335,6 +336,111 @@ export function drawKozai(width = 440, height = 500) {
   g.fillStyle = '#ffdd8c';
   g.beginPath();
   g.arc(0, 0, 9, 0, 2 * Math.PI);
+  g.fill();
+  return canvas.toDataURL('image/png');
+}
+
+/** La catena di FPUT: i primi modi normali, uno sopra l'altro. */
+export function drawFput(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const n = 31;
+  ['255,221,140', '140,196,238', '232,150,128', '183,211,154', '201,168,230'].forEach((color, k) => {
+    const y0 = height * (0.14 + 0.135 * k);
+    const at = (j) => [24 + (j / (n + 1)) * (width - 48), y0 - 26 * Math.sin((Math.PI * (k + 1) * j) / (n + 1))];
+    g.strokeStyle = `rgba(${color},0.55)`;
+    g.lineWidth = 1.4;
+    g.beginPath();
+    for (let j = 0; j <= n + 1; j++) g[j ? 'lineTo' : 'moveTo'](...at(j));
+    g.stroke();
+    g.fillStyle = `rgb(${color})`;
+    for (let j = 0; j <= n + 1; j++) {
+      g.beginPath();
+      g.arc(...at(j), 2.6, 0, 2 * Math.PI);
+      g.fill();
+    }
+  });
+  return canvas.toDataURL('image/png');
+}
+
+/** Il piano (x, t) di due solitoni che si urtano. */
+export function drawSolitons(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const [k1, k2] = [1.9, 1];
+  const small = surface(220, 250);
+  const sg = small.getContext('2d');
+  const image = sg.createImageData(220, 250);
+  const V = (k1 * k1 + k2 * k2) / 2;
+  for (let j = 0; j < 250; j++) {
+    const t = 7 * (1 - j / 125);
+    for (let i = 0; i < 220; i++) {
+      const x = 13 * (i / 110 - 1) + V * t;
+      const u = Math.min(1, twoSoliton(k1, k2, x, t) / ((k1 * k1) / 2)) ** 0.8;
+      image.data.set([8 + 226 * u, 11 + 204 * u, 22 + 144 * u, 255], 4 * (j * 220 + i));
+    }
+  }
+  sg.putImageData(image, 0, 0);
+  g.drawImage(small, 0, 0, width, height);
+  return canvas.toDataURL('image/png');
+}
+
+/** Un cammino casuale (con seme fisso) e il disco che lo percorre. */
+export function drawBrownian(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  let seed = 5;
+  const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const points = [[0, 0]];
+  for (let i = 0; i < 900; i++) {
+    const [x, y] = points[i];
+    const a = 2 * Math.PI * random();
+    points.push([x + Math.cos(a), y + Math.sin(a)]);
+  }
+  const xs = points.map((p) => p[0]);
+  const ys = points.map((p) => p[1]);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const k = Math.min((width - 90) / (x1 - x0), (height * 0.72) / (y1 - y0));
+  const at = ([x, y]) => [width / 2 + k * (x - (x0 + x1) / 2), height * 0.43 + k * (y - (y0 + y1) / 2)];
+  g.fillStyle = 'rgba(140,196,238,0.5)';
+  for (let i = 0; i < 260; i++) g.fillRect(random() * width, random() * height, 2, 2);
+  g.strokeStyle = 'rgba(255,221,140,0.75)';
+  g.lineWidth = 1.3;
+  g.beginPath();
+  points.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](...at(p)));
+  g.stroke();
+  g.fillStyle = '#c4a56b';
+  g.beginPath();
+  g.arc(...at(points.at(-1)), 16, 0, 2 * Math.PI);
+  g.fill();
+  return canvas.toDataURL('image/png');
+}
+
+/** Fronti d'onda di una sorgente supersonica e il suo cono di Mach. */
+export function drawDoppler(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const M = 1.7;
+  const [sx, sy] = [width * 0.82, height * 0.42];
+  g.lineWidth = 1.4;
+  for (let i = 1; i <= 9; i++) {
+    const r = 24 * i;
+    g.strokeStyle = `rgba(170,184,225,${0.85 - i * 0.07})`;
+    g.beginPath();
+    g.arc(sx - M * r, sy, r, 0, 2 * Math.PI);
+    g.stroke();
+  }
+  const mu = Math.asin(1 / M);
+  g.strokeStyle = 'rgba(255,221,140,0.9)';
+  g.beginPath();
+  for (const side of [1, -1]) {
+    g.moveTo(sx, sy);
+    g.lineTo(sx - width * Math.cos(mu), sy + side * width * Math.sin(mu));
+  }
+  g.stroke();
+  g.fillStyle = '#ffdd8c';
+  g.beginPath();
+  g.arc(sx, sy, 9, 0, 2 * Math.PI);
   g.fill();
   return canvas.toDataURL('image/png');
 }
