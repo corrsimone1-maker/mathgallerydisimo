@@ -2,7 +2,7 @@
  * Il registro del museo: ogni sala è una voce. Per aprire un nuovo padiglione basta
  * passare open a true, dargli una route e un modulo di vista (vedi CLAUDE.md).
  */
-import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler } from './covers.js';
+import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern } from './covers.js';
 
 export const HALLS = [
   {
@@ -49,6 +49,15 @@ export const HALLS = [
     open: true,
     route: '#/fluidi',
     cover: { draw: () => 'assets/covers/scia.png' },
+  },
+  {
+    id: 'frattali',
+    room: 'Sala VI',
+    title: 'Geometria e frattali',
+    blurb: 'Fiocchi di neve, triangoli bucati e una felce disegnata tirando a sorte.',
+    open: true,
+    route: '#/frattali',
+    cover: { draw: drawFractals },
   },
 ];
 
@@ -209,5 +218,25 @@ export const FLUIDS = [
     blurb: 'La sirena che cambia nota, e cosa succede oltre il muro del suono.',
     open: true,
     draw: drawDoppler,
+  },
+];
+
+/** Le opere della sala di geometria e frattali. */
+export const FRACTALS = [
+  {
+    id: 'passi',
+    title: 'Un passo alla volta',
+    formula: 'Koch · Sierpiński · Cantor',
+    blurb: 'La stessa mossa ripetuta, fino al limite.',
+    open: true,
+    draw: drawFractals,
+  },
+  {
+    id: 'caos',
+    title: 'Gioco del caos',
+    formula: '<i>x</i> ↦ <i>f<sub>i</sub></i>(<i>x</i>), <i>i</i> a caso',
+    blurb: 'Salti tirati a sorte che disegnano sempre la stessa figura.',
+    open: true,
+    draw: drawFern,
   },
 ];

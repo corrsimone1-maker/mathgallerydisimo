@@ -4,7 +4,7 @@
  */
 import { Coverflow } from './ui/coverflow.js';
 import { lockPageZoom } from './ui/no-zoom.js';
-import { HALLS, DYNAMICS, CELESTIAL, STATISTICAL, FLUIDS } from './museum/registry.js';
+import { HALLS, DYNAMICS, CELESTIAL, STATISTICAL, FLUIDS, FRACTALS } from './museum/registry.js';
 import { LiveCover } from './museum/live.js';
 import { Gate } from './museum/gate.js';
 import { StandardMapLab } from './dynamics/view.js';
@@ -24,6 +24,7 @@ import { SolitonLab } from './statmech/kdv-view.js';
 import { BrownianLab } from './statmech/brownian-view.js';
 import { WakeLab } from './fluids/wake-view.js';
 import { DopplerLab } from './fluids/doppler-view.js';
+import { StepsLab, ChaosLab } from './fractals/fractals-view.js';
 import { SURFACES, CATEGORIES, getSurface, defaultValues, argumentFor } from './surfaces/dataset.js';
 import { compileEquation } from './surfaces/parser.js';
 import { Renderer } from './surfaces/renderer.js';
@@ -55,7 +56,7 @@ const cat = new CatLab();
 const curves = new CurveLab();
 const billiards = new BilliardLab();
 /* le opere costruite sull'ossatura comune (dynamics/lab.js), per id della card */
-const works = { henon: new HenonLab(), doppio: new FlipLab(), kapitza: new KapitzaLab(), attrattori: new AttractorLab(), otto: new EightLab(), burrau: new BurrauLab(), lagrange: new LagrangeLab(), alfa: new AlphaLab(), kozai: new KozaiLab(), espulsione: new EjectionLab(), fput: new FputLab(), solitoni: new SolitonLab(), browniano: new BrownianLab(), scia: new WakeLab(), doppler: new DopplerLab() };
+const works = { henon: new HenonLab(), doppio: new FlipLab(), kapitza: new KapitzaLab(), attrattori: new AttractorLab(), otto: new EightLab(), burrau: new BurrauLab(), lagrange: new LagrangeLab(), alfa: new AlphaLab(), kozai: new KozaiLab(), espulsione: new EjectionLab(), fput: new FputLab(), solitoni: new SolitonLab(), browniano: new BrownianLab(), scia: new WakeLab(), doppler: new DopplerLab(), passi: new StepsLab(), caos: new ChaosLab() };
 $('version').textContent = `v${VERSION}`;
 bindShare($('share'));
 const live = new LiveCover(renderer);
@@ -217,6 +218,7 @@ const dynamicsFlow = workFlow('dynamics', 'dinamica', DYNAMICS);
 const celestialFlow = workFlow('celeste', 'celeste', CELESTIAL);
 const statisticalFlow = workFlow('statistica', 'statistica', STATISTICAL);
 const fluidFlow = workFlow('fluidi', 'fluidi', FLUIDS);
+const fractalFlow = workFlow('frattali', 'frattali', FRACTALS);
 
 /* ───────────── Livello 2: Superfici algebriche (le sezioni) ───────────── */
 
@@ -304,9 +306,9 @@ function showCategory(id) {
 
 /* ───────────── navigazione ───────────── */
 
-const flows = { lobby: lobbyFlow, hall: hallFlow, collection: collectionFlow, dynamics: dynamicsFlow, celeste: celestialFlow, statistica: statisticalFlow, fluidi: fluidFlow };
+const flows = { lobby: lobbyFlow, hall: hallFlow, collection: collectionFlow, dynamics: dynamicsFlow, celeste: celestialFlow, statistica: statisticalFlow, fluidi: fluidFlow, frattali: fractalFlow };
 /* le sale di sole opere: la vista ha lo stesso nome della sezione nell'indirizzo */
-const ROOMS = ['celeste', 'statistica', 'fluidi'];
+const ROOMS = ['celeste', 'statistica', 'fluidi', 'frattali'];
 
 /* dove porta «indietro» da una superficie: alla sua sezione */
 let studioParent = '#/superfici';
@@ -410,6 +412,7 @@ function route() {
     celeste: 'Meccanica celeste | Mathgallery',
     statistica: 'Meccanica statistica | Mathgallery',
     fluidi: 'Fluidi e onde | Mathgallery',
+    frattali: 'Geometria e frattali | Mathgallery',
   }[view];
   const flow = flows[view];
   flow.layout();

@@ -6,6 +6,7 @@ import { ATTRACTORS, shape } from '../dynamics/attractors.js';
 import { omega, lagrangePoints } from '../celestial/restricted.js';
 import { figureEight, burrau, step as eightStep, EIGHT_PERIOD } from '../celestial/nbody.js';
 import { twoSoliton } from '../statmech/kdv.js';
+import { HEIGHT, TRIANGLE, SIERPINSKI, words, koch, GAMES, choose, apply } from '../fractals/fractals.js';
 
 function surface(width, height) {
   const canvas = document.createElement('canvas');
@@ -442,5 +443,45 @@ export function drawDoppler(width = 440, height = 500) {
   g.beginPath();
   g.arc(sx, sy, 9, 0, 2 * Math.PI);
   g.fill();
+  return canvas.toDataURL('image/png');
+}
+
+/** Il fiocco di neve di Koch con dentro il triangolo di Sierpiński. */
+export function drawFractals(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const k = width * 0.74;
+  const at = ([x, y]) => [width / 2 + k * (x - 0.5), height * 0.43 - k * (y - HEIGHT / 3)];
+  g.beginPath();
+  koch(4).forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](...at(p)));
+  g.closePath();
+  g.strokeStyle = 'rgba(234,215,166,0.95)';
+  g.lineWidth = 1.4;
+  g.stroke();
+  /* triangolo ridotto attorno al baricentro, per non toccare il bordo */
+  const small = ([x, y]) => [0.5 + (x - 0.5) * 0.66, HEIGHT / 3 + (y - HEIGHT / 3) * 0.66];
+  g.fillStyle = 'rgba(170,184,225,0.85)';
+  for (const [a, b, c, d, e, f] of words(SIERPINSKI, 5)) {
+    g.beginPath();
+    TRIANGLE.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](...at(small([a * x + b * y + e, c * x + d * y + f]))));
+    g.fill();
+  }
+  return canvas.toDataURL('image/png');
+}
+
+/** La felce di Barnsley, disegnata col gioco del caos (semi fissi: sempre la stessa). */
+export function drawFern(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const game = GAMES.fern;
+  const k = (height * 0.86) / 10;
+  let seed = 3;
+  const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+  let p = [0, 0];
+  g.fillStyle = 'rgba(169,211,160,0.85)';
+  for (let n = 0; n < 26000; n++) {
+    p = apply(game.maps[choose(game, random())], p);
+    g.fillRect(width / 2 + k * (p[0] - 0.24), height * 0.93 - k * p[1], 1.2, 1.2);
+  }
   return canvas.toDataURL('image/png');
 }

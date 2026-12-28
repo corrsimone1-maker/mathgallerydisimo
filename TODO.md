@@ -109,11 +109,6 @@ Il testo della sezione C è quello di Simo, lasciato com'è. In questi punti va 
   - *Scheda:* il "trucco del colore" che dimostra in 10 secondi che il trifoglio non si può sciogliere senza tagliarlo.
 - **Curve *space-filling*:** costruzione iterativa di **Hilbert**, **Peano** e **Gosper** con slider sull'ordine.
   - *Scheda:* come una curva continua 1D riempie un quadrato 2D e perché si usa ancora nell'indicizzazione spaziale.
-- **Frattali costruiti per iterazione** (slider o tasto «un passo in più», dal segmento/triangolo di partenza fino al limite):
-  - **Triangolo di Sierpiński** (togli il triangolo centrale) + la stessa figura dal **gioco del caos** (punto che salta a metà strada verso un vertice scelto a caso).
-  - **Fiocco di neve di Koch** con perimetro $(4/3)^n \to \infty$ e area che converge a $8/5$ di quella iniziale.
-  - **Insieme di Cantor**, **tappeto di Sierpiński**, **felce di Barnsley**; contatore della dimensione ($\log 3/\log 2$, $\log 4/\log 3$, $\log 2/\log 3$, $\log 8/\log 3$).
-  - *Scheda:* sistemi di funzioni iterate, teorema di Hutchinson (l'attrattore è il punto fisso di una contrazione nella metrica di Hausdorff) e dimensione di autosomiglianza.
 
 ### 9. Galleria dei Grafi
 - **Editor / Analizzatore libero:** disegni nodi e archi e calcola matrice di adiacenza, sequenza dei gradi, bipartito/2-colorabile, $\chi(G)$ (per $n$ piccolo), euleriano, hamiltoniano (per $n$ piccolo), planare e spettro del Laplaciano.
