@@ -15,9 +15,20 @@
   <meta name="apple-mobile-web-app-title" content="Mathgallery">
   <link rel="preload" href="assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/main.css">
+  <script>if (!/^(#\/?)?$/.test(location.hash)) document.documentElement.classList.add('no-gate');</script>
   <script type="module" src="src/app.js"></script>
 </head>
 <body>
+  <section class="gate" id="gate" aria-label="Portone del museo">
+    <figure class="gate-quote" lang="en">
+      <blockquote><p>Mathematics is the art of giving the same name to different things.</p></blockquote>
+      <figcaption>Henri Poincaré</figcaption>
+    </figure>
+    <div class="gate-stage"><div class="gate-portal"></div></div>
+    <button type="button" class="button gate-button">Entra</button>
+    <div class="gate-light" aria-hidden="true"></div>
+  </section>
+
   <header class="masthead">
     <a class="brand" href="#/"><span class="brand-name">Mathgallery</span> <span class="brand-sub">di Simo</span></a>
     <a class="crumb" id="crumb" href="#/" hidden>Torna all’ingresso</a>

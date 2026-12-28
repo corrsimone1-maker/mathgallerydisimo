@@ -209,11 +209,7 @@ Il testo della sezione C è quello di Simo, lasciato com'è. In questi punti va 
 - **Simmetrie:** trasposizione, inversione e retrogrado come azioni di gruppo; Tonnetz sul toro; ritmi euclidei.
 - **Si può sentire la forma di un tamburo?** (Kac 1966; controesempio di Gordon–Webb–Wolpert 1992).
 
-### 16. La citazione sul muro dell'ingresso
-- In home, una citazione che sembri **scritta sul muro dell'ingresso** del museo (incisa o dipinta, non un banner).
-- Candidata: Galileo, *Il Saggiatore* (1623), «[l'universo] è scritto in lingua matematica». In alternativa Hilbert, «Wir müssen wissen, wir werden wissen». Sceglie Simo.
-
-### 17. Matematica Computazionale
+### 16. Matematica Computazionale
 - **Un'immagine è una matrice:** griglia di pixel modificabile col dito, con i numeri accanto; rotazioni, riflessioni e trasposta come operazioni sulla matrice; il colore come tre matrici.
 - **Filtri = convoluzioni:** sfocatura, nitidezza, bordi (Sobel), con il nucleo $3\times 3$ modificabile.
 - **Compressione con la SVD:** slider sul rango $k$ (Eckart–Young), numeri memorizzati $k(m+n+1)$ contro $mn$.

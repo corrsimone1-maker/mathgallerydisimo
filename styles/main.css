@@ -138,6 +138,54 @@ body[data-view='lobby'] .brand-sub::after { transform: scaleX(-1); }
   padding: 0 20px;
 }
 
+/* ───────────── il portone ───────────── */
+
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: calc(var(--safe-top) + 26px) calc(var(--safe-right) + 12px) calc(var(--safe-bottom) + 20px) calc(var(--safe-left) + 12px);
+  /* il muro: conci appena accennati, la luce dall'alto e il pavimento */
+  background:
+    linear-gradient(180deg, transparent 82%, rgba(196, 165, 107, 0.1) 82.2%, transparent),
+    radial-gradient(70% 45% at 50% 18%, rgba(96, 110, 165, 0.28), transparent 75%),
+    repeating-linear-gradient(180deg, transparent 0 57px, rgba(241, 234, 219, 0.035) 57px 58px),
+    linear-gradient(180deg, var(--ink-900), var(--ink-800) 60%, var(--ink-900));
+}
+.no-gate .gate { display: none; }
+
+/* la citazione, incisa nel muro */
+.gate-quote { text-align: center; max-width: 34rem; padding: 0 12px; }
+.gate-quote blockquote { font-family: var(--display); font-size: clamp(1.3rem, 0.95rem + 1.6vw, 2.1rem); line-height: 1.32; letter-spacing: 0.015em; color: var(--ivory); text-wrap: balance; text-shadow: 0 -1px 1px #000, 0 1px 0 rgba(241, 234, 219, 0.14); }
+.gate-quote blockquote p::before { content: '“'; }
+.gate-quote blockquote p::after { content: '”'; }
+.gate-quote figcaption { margin-top: 8px; font-style: italic; font-size: 1.02rem; color: var(--brass); display: flex; align-items: center; justify-content: center; gap: 12px; }
+.gate-quote figcaption::before, .gate-quote figcaption::after { content: ''; width: 34px; height: 1px; background: linear-gradient(90deg, transparent, var(--brass)); }
+.gate-quote figcaption::after { transform: scaleX(-1); }
+
+.gate-stage { flex: 1; min-height: 0; width: 100%; container-type: size; display: grid; place-items: center; margin: 10px 0 14px; }
+.gate-portal { position: relative; width: min(100cqw, 100cqh * 360 / 560, 560px); aspect-ratio: 360 / 560; cursor: pointer; transform-origin: 50% 67.86%; }
+.gate-stone { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gate-name { font-family: var(--display); font-size: 13px; letter-spacing: 2.6px; fill: var(--brass-hi); }
+
+/* il vano: in percentuale del disegno 360 × 560 */
+.gate-doors { position: absolute; left: 24.444%; width: 51.111%; top: 46.071%; height: 43.571%; overflow: hidden; perspective: 640px; }
+.gate-glow { position: absolute; inset: 0; opacity: 0.25; background: radial-gradient(75% 70% at 50% 62%, #fff6df, #ead7a6 45%, #7d6537 100%); }
+.gate-leaf { position: absolute; top: 0; bottom: 0; width: 50%; background: linear-gradient(100deg, #1b2341, #0e1327 55%, #171e38); }
+.gate-leaf svg { display: block; width: 100%; height: 100%; }
+/* la fessura fra i battenti lascia passare un filo di luce */
+.gate-leaf--left { left: 0; transform-origin: left center; border-right: 1px solid rgba(255, 236, 190, 0.75); }
+.gate-leaf--right { right: 0; transform-origin: right center; border-left: 1px solid rgba(255, 236, 190, 0.75); }
+
+.gate-button { flex-shrink: 0; padding-inline: 46px; }
+.gate-light { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(75% 60% at 50% 50%, #fff8e6, #f0dfb4 45%, #b99c62 100%); }
+
 /* ───────────── galleria per sbieco ───────────── */
 
 .flow {
@@ -568,7 +616,7 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border-radius
    più bassa dello schermo, e sotto resta una fascia vuota (WebKit 301108). 100vh è lo schermo intero. */
 @media (display-mode: standalone) {
   html, body { height: 100vh; }
-  .view, .studio { height: 100vh; }
+  .view, .studio, .gate { height: 100vh; }
 }
 
 /* telefoni in orizzontale */
@@ -594,6 +642,11 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border-radius
   .bill-stage { flex-direction: row; margin-block: 0 6px; }
   .duo-stage { flex-direction: row; margin-block: 0 6px; }
   .studio.is-typing #equation { height: 3.4em; }
+  .gate { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 16px; padding-top: 10px; padding-bottom: calc(var(--safe-bottom) + 10px); }
+  .gate-quote { grid-area: 2 / 1; justify-self: center; }
+  .gate-quote blockquote { font-size: 1.25rem; }
+  .gate-button { grid-area: 3 / 1; justify-self: center; margin-top: 18px; }
+  .gate-stage { grid-area: 1 / 2 / -1 / 3; height: 100%; margin: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

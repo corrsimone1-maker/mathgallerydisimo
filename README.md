@@ -27,7 +27,7 @@ Il sito sarà su `https://corrsimone1-maker.github.io/mathgallerydisimo/`.
 | `index.html`, `styles/main.css` | pagina e stile |
 | `src/app.js` | navigazione, gallerie, miniature |
 | `src/ui/coverflow.js` | galleria orizzontale in prospettiva |
-| `src/museum/` | registro delle sale, copertine, animazione all’ingresso |
+| `src/museum/` | il portone (con la tassellazione del disco di Poincaré), registro delle sale, copertine, animazione all’ingresso |
 | `src/dynamics/` | mappa standard e gatto di Arnold: matematica e viste |
 | `src/dynamics/lab.js` | ossatura comune delle opere dinamiche |
 | `src/celestial/` | tre corpi: integratore (`nbody.js`), vista comune (`orbit-lab.js`) e opere |

@@ -6,6 +6,7 @@ import { Coverflow } from './ui/coverflow.js';
 import { lockPageZoom } from './ui/no-zoom.js';
 import { HALLS, DYNAMICS, CELESTIAL, STATISTICAL, FLUIDS } from './museum/registry.js';
 import { LiveCover } from './museum/live.js';
+import { Gate } from './museum/gate.js';
 import { StandardMapLab } from './dynamics/view.js';
 import { CatLab } from './dynamics/cat-view.js';
 import { HenonLab } from './dynamics/henon-view.js';
@@ -58,6 +59,30 @@ const works = { henon: new HenonLab(), doppio: new FlipLab(), kapitza: new Kapit
 $('version').textContent = `v${VERSION}`;
 bindShare($('share'));
 const live = new LiveCover(renderer);
+
+/* ───────────── il portone ───────────── */
+
+/* mentre il portone è chiuso, quello che sta dietro non si tocca e non si muove */
+const behind = [document.querySelector('.masthead'), document.querySelector('main')];
+const setBehind = (inert) => behind.forEach((element) => (element.inert = inert));
+const gate = new Gate($('gate'), {
+  onEnter: () => clearTimeout(thumbnailTimer), // niente miniature durante il cammino
+  onReveal: () => {
+    setBehind(false);
+    for (const element of behind) {
+      element.animate([{ opacity: 0, transform: 'scale(1.09)' }, { opacity: 1, transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(0.2, 0.7, 0.1, 1)' });
+    }
+    if (document.body.dataset.view !== 'lobby') return;
+    live.start(lobbyFlow.items[lobbyFlow.index], HALLS[lobbyFlow.index].cover.live);
+    lobbyFlow.items[lobbyFlow.index]?.focus({ preventScroll: true });
+    scheduleThumbnails(1200);
+  },
+});
+function showGate() {
+  gate.show();
+  setBehind(true);
+  live.stop();
+}
 
 /* ───────────── miniature: un solo contesto WebGL, un disegno per volta ───────────── */
 
@@ -159,7 +184,7 @@ function arch(item) {
 }
 
 const animate = (item, element) => {
-  if (document.body.dataset.view === 'lobby') live.start(element, item.cover.live);
+  if (document.body.dataset.view === 'lobby' && !gate.open) live.start(element, item.cover.live);
 };
 const lobbyFlow = exhibitFlow('lobby', HALLS, { onSelect: animate });
 lobbyFlow.setItems(HALLS.map(arch), HALLS.findIndex((hall) => hall.id === 'superfici'));
@@ -389,7 +414,7 @@ function route() {
   const flow = flows[view];
   flow.layout();
   if (previous && previous !== view) flow.items[flow.index]?.focus({ preventScroll: true });
-  if (view === 'lobby') live.start(flow.items[flow.index], HALLS[flow.index].cover.live);
+  if (view === 'lobby' && !gate.open) live.start(flow.items[flow.index], HALLS[flow.index].cover.live);
   scheduleThumbnails(previous ? 40 : 250);
 }
 
@@ -401,7 +426,17 @@ function goUp(parent) {
 
 window.addEventListener('hashchange', (event) => {
   if (!history.state) history.replaceState({ from: new URL(event.oldURL).hash || '#/' }, '');
+  if (gate.open) {
+    gate.close();
+    setBehind(false);
+  }
   route();
+});
+/* all'ingresso, il nome del museo riporta davanti al portone */
+document.querySelector('.brand').addEventListener('click', (e) => {
+  if (document.body.dataset.view !== 'lobby') return;
+  e.preventDefault();
+  showGate();
 });
 $('studio-back').addEventListener('click', () => goUp(studioParent));
 $('lab-back').addEventListener('click', () => goUp('#/dinamica'));
@@ -441,7 +476,7 @@ document.addEventListener('keydown', (e) => {
 /* frecce e Invio funzionano anche senza aver prima cliccato sulla galleria */
 document.addEventListener('keydown', (e) => {
   const flow = flows[document.body.dataset.view];
-  if (!flow || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!flow || gate.open || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
     e.preventDefault();
     flow.next(e.key === 'ArrowLeft' ? -1 : 1);
@@ -453,4 +488,8 @@ document.addEventListener('keydown', (e) => {
 
 document.fonts?.ready.then(() => Object.values(flows).forEach((flow) => flow.layout()));
 
+/* il portone si vede quando si apre il museo dall'inizio, non dai collegamenti diretti */
+if (/^(#\/?)?$/.test(location.hash)) showGate();
+else gate.close();
+document.documentElement.classList.remove('no-gate');
 route();
