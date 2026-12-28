@@ -529,6 +529,12 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border-radius
 .panel--wide { flex: 1.4 1 0; }
 .panel--plot { cursor: default; }
 
+/* il nucleo 3 × 3 dei filtri */
+.kernel { display: grid; grid-template-columns: repeat(3, 3.4rem); gap: 5px; justify-content: center; }
+.kernel .chip { font-variant-numeric: tabular-nums; color: var(--ivory); }
+/* qui le scelte vanno a capo, perché si vedano tutte */
+#work-matrice .row, #work-filtri .row { flex-wrap: wrap; }
+
 /* ───────────── piede dell’ingresso ───────────── */
 
 .lobby-foot { flex-shrink: 0; width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 6px calc(var(--safe-right) + 20px) 0 calc(var(--safe-left) + 20px); }

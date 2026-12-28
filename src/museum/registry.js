@@ -2,7 +2,7 @@
  * Il registro del museo: ogni sala è una voce. Per aprire un nuovo padiglione basta
  * passare open a true, dargli una route e un modulo di vista (vedi CLAUDE.md).
  */
-import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern } from './covers.js';
+import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels } from './covers.js';
 
 export const HALLS = [
   {
@@ -58,6 +58,15 @@ export const HALLS = [
     open: true,
     route: '#/frattali',
     cover: { draw: drawFractals },
+  },
+  {
+    id: 'calcolo',
+    room: 'Sala VII',
+    title: 'Matematica computazionale',
+    blurb: 'Una foto è una matrice: filtrarla, comprimerla e scoprire cosa fa il JPEG.',
+    open: true,
+    route: '#/calcolo',
+    cover: { draw: drawPixels },
   },
 ];
 
@@ -239,4 +248,12 @@ export const FRACTALS = [
     open: true,
     draw: drawFern,
   },
+];
+
+/** Le opere della sala di matematica computazionale. */
+export const COMPUTING = [
+  { id: 'matrice', title: 'Un’immagine è una matrice', formula: '<i>A</i> = (<i>a<sub>ij</sub></i>)', blurb: 'Disegna col dito e guarda i numeri.', open: true, draw: drawPixels },
+  { id: 'filtri', title: 'Filtri', formula: '<i>b</i> = <i>k</i> ∗ <i>a</i>', blurb: 'Nove pesi per sfocare, affilare, trovare i contorni.', open: true, draw: () => 'assets/covers/filtri.png' },
+  { id: 'svd', title: 'Compressione con la SVD', formula: '<i>A</i> ≈ Σ σ<sub><i>r</i></sub> <i>u<sub>r</sub> v<sub>r</sub></i><sup>T</sup>', blurb: 'La stessa casa con pochi strati.', open: true, draw: () => 'assets/covers/svd.png' },
+  { id: 'jpeg', title: 'Come funziona il JPEG', formula: 'DCT · quantizzazione', blurb: 'Blocchi 8 × 8, onde e arrotondamenti.', open: true, draw: () => 'assets/covers/jpeg.png' },
 ];

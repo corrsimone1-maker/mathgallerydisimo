@@ -7,6 +7,7 @@ import { omega, lagrangePoints } from '../celestial/restricted.js';
 import { figureEight, burrau, step as eightStep, EIGHT_PERIOD } from '../celestial/nbody.js';
 import { twoSoliton } from '../statmech/kdv.js';
 import { HEIGHT, TRIANGLE, SIERPINSKI, words, koch, GAMES, choose, apply } from '../fractals/fractals.js';
+import { scene } from '../computing/image.js';
 
 function surface(width, height) {
   const canvas = document.createElement('canvas');
@@ -482,6 +483,30 @@ export function drawFern(width = 440, height = 500) {
   for (let n = 0; n < 26000; n++) {
     p = apply(game.maps[choose(game, random())], p);
     g.fillRect(width / 2 + k * (p[0] - 0.24), height * 0.93 - k * p[1], 1.2, 1.2);
+  }
+  return canvas.toDataURL('image/png');
+}
+
+/** La scena di prova a pixel grossi, con la griglia: in alto intera, in basso i numeri. */
+export function drawPixels(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const n = 14;
+  const data = scene(n);
+  const cell = (width * 0.78) / n;
+  const x0 = (width - cell * n) / 2;
+  const y0 = height * 0.43 - (cell * n) / 2;
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.font = `${cell * 0.38}px Georgia, serif`;
+  for (let k = 0; k < n * n; k++) {
+    const v = Math.round(data[k]);
+    const [x, y] = [x0 + (k % n) * cell, y0 + Math.floor(k / n) * cell];
+    g.fillStyle = `rgb(${v * 0.92},${v * 0.9},${v * 0.82 + 20})`;
+    g.fillRect(x + 0.8, y + 0.8, cell - 1.6, cell - 1.6);
+    if (k % n < n / 2) continue;
+    g.fillStyle = v > 130 ? '#0a0e1c' : '#f1eadb';
+    g.fillText(String(v), x + cell / 2, y + cell / 2);
   }
   return canvas.toDataURL('image/png');
 }

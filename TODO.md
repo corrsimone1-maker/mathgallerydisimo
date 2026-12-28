@@ -204,11 +204,7 @@ Il testo della sezione C è quello di Simo, lasciato com'è. In questi punti va 
 - **Simmetrie:** trasposizione, inversione e retrogrado come azioni di gruppo; Tonnetz sul toro; ritmi euclidei.
 - **Si può sentire la forma di un tamburo?** (Kac 1966; controesempio di Gordon–Webb–Wolpert 1992).
 
-### 16. Matematica Computazionale
-- **Un'immagine è una matrice:** griglia di pixel modificabile col dito, con i numeri accanto; rotazioni, riflessioni e trasposta come operazioni sulla matrice; il colore come tre matrici.
-- **Filtri = convoluzioni:** sfocatura, nitidezza, bordi (Sobel), con il nucleo $3\times 3$ modificabile.
-- **Compressione con la SVD:** slider sul rango $k$ (Eckart–Young), numeri memorizzati $k(m+n+1)$ contro $mn$.
-- **Come funziona il JPEG:** blocchi $8\times 8$, trasformata coseno discreta, quantizzazione; confronto con le wavelet di Haar.
+### 16. Matematica Computazionale (nella sala VII, restano)
 - **Pochi colori:** dithering di Floyd–Steinberg e quantizzazione con $k$-means.
 - **Altre:** PageRank come autovettore, codici di Huffman.
 
