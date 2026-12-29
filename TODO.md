@@ -92,8 +92,6 @@ Il testo della sezione C è quello di Simo, lasciato com'è. In questi punti va 
   - *Scheda:* come visualizzare $\mathbb{S}^3$ affettandola in cerchi mutuamente concatenati.
 - **Geodetiche sull'ellissoide (Jacobi):** punti ombelicali evidenziati e formazione di caustiche ellittiche/iperboliche.
   - *Scheda:* l'equivalente curvo del biliardo ellittico e il comportamento delle geodetiche vicino agli ombelichi.
-- **Mandelbrot ↔ Julia accoppiati:** tocchi/trascini su Mandelbrot e si rimodella all'istante il corrispondente Julia $z \mapsto z^2 + c$.
-  - *Scheda:* Mandelbrot come mappa di connessione degli insiemi di Julia (connesso vs polvere di Cantor).
 - **Teoria dei nodi:** nodi toroidali $(p,q)$, mosse di Reidemeister e **3-colorabilità di Fox** (trifoglio sì; nodo banale e figura otto no).
   - *Scheda:* il "trucco del colore" che dimostra in 10 secondi che il trifoglio non si può sciogliere senza tagliarlo.
 - **Curve *space-filling*:** costruzione iterativa di **Hilbert**, **Peano** e **Gosper** con slider sull'ordine.

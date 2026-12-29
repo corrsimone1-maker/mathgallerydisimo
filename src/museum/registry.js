@@ -273,6 +273,14 @@ export const FRACTALS = [
     open: true,
     draw: drawFern,
   },
+  {
+    id: 'julia',
+    title: 'Mandelbrot e Julia',
+    formula: '<i>z</i> ↦ <i>z</i><sup>2</sup> + <i>c</i>',
+    blurb: 'Trascina un punto e cambia un intero frattale.',
+    open: true,
+    draw: () => 'assets/covers/julia.png',
+  },
 ];
 
 /** Le opere della sala di matematica computazionale. */

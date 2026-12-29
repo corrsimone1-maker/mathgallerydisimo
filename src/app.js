@@ -29,6 +29,7 @@ import { GrayScottLab } from './patterns/gray-scott-view.js';
 import { PixelLab, FilterLab, SvdLab, JpegLab } from './computing/image-view.js';
 import { SchrodingerLab } from './quantum/schrodinger-view.js';
 import { EulerLab } from './tops/euler-view.js';
+import { JuliaLab } from './fractals/julia-view.js';
 import { SURFACES, CATEGORIES, getSurface, defaultValues, argumentFor } from './surfaces/dataset.js';
 import { compileEquation } from './surfaces/parser.js';
 import { Renderer } from './surfaces/renderer.js';
@@ -60,7 +61,7 @@ const cat = new CatLab();
 const curves = new CurveLab();
 const billiards = new BilliardLab();
 /* le opere costruite sull'ossatura comune (dynamics/lab.js), per id della card */
-const works = { henon: new HenonLab(), doppio: new FlipLab(), kapitza: new KapitzaLab(), attrattori: new AttractorLab(), otto: new EightLab(), burrau: new BurrauLab(), lagrange: new LagrangeLab(), alfa: new AlphaLab(), kozai: new KozaiLab(), espulsione: new EjectionLab(), fput: new FputLab(), solitoni: new SolitonLab(), browniano: new BrownianLab(), scia: new WakeLab(), doppler: new DopplerLab(), passi: new StepsLab(), caos: new ChaosLab(), matrice: new PixelLab(), filtri: new FilterLab(), svd: new SvdLab(), jpeg: new JpegLab(), reazione: new GrayScottLab(), schrodinger: new SchrodingerLab(), trottola: new EulerLab() };
+const works = { henon: new HenonLab(), doppio: new FlipLab(), kapitza: new KapitzaLab(), attrattori: new AttractorLab(), otto: new EightLab(), burrau: new BurrauLab(), lagrange: new LagrangeLab(), alfa: new AlphaLab(), kozai: new KozaiLab(), espulsione: new EjectionLab(), fput: new FputLab(), solitoni: new SolitonLab(), browniano: new BrownianLab(), scia: new WakeLab(), doppler: new DopplerLab(), passi: new StepsLab(), caos: new ChaosLab(), matrice: new PixelLab(), filtri: new FilterLab(), svd: new SvdLab(), jpeg: new JpegLab(), reazione: new GrayScottLab(), schrodinger: new SchrodingerLab(), trottola: new EulerLab(), julia: new JuliaLab() };
 $('version').textContent = `v${VERSION}`;
 bindShare($('share'));
 const live = new LiveCover(renderer);
