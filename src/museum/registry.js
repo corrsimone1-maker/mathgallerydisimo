@@ -137,6 +137,14 @@ export const DYNAMICS = [
     open: true,
     draw: drawLorenz,
   },
+  {
+    id: 'trottola',
+    title: 'Effetto Džanibekov',
+    formula: '<i>Ṁ</i> = <i>M</i> × ω',
+    blurb: 'La maniglia che si capovolge da sola.',
+    open: true,
+    draw: () => 'assets/covers/trottola.png',
+  },
 ];
 
 /** Le opere della sala di meccanica celeste. */

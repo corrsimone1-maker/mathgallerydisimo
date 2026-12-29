@@ -45,12 +45,6 @@ Il testo della sezione C è quello di Simo, lasciato com'è. In questi punti va 
 ---
 
 ### 4. Trottole Matematiche & Meccanica Classica
-- **Trottola di Eulero (caso libero, $I_1 < I_2 < I_3$) & Effetto Dzhanibekov:**
-  - Corpo rigido a T (o parallelepipedo) in rotazione libera retto dalle equazioni di Eulero $I_1\dot\omega_1 = (I_2 - I_3)\omega_2\omega_3$ (cicliche), con **integrali primi** $H = \frac{1}{2}\sum M_i^2/I_i = E$ e $\|\mathbf{M}\|^2 = c^2$ (Casimir su $\mathfrak{so}(3)^*$).
-  - **Doppia vista sincronizzata:**
-    1. **Sfera del momento angolare** $\|\mathbf{M}\| = c$ nel sistema solidale tagliata dall'ellissoide dell'energia: si vedono le *polhode*, i centri stabili su $I_1, I_3$, le selle su $I_2$ e le **4 separatrici eterocline** che causano il ribaltamento periodico di $\approx 180^\circ$ (teorema della racchetta da tennis / Dzhanibekov).
-    2. **Costruzione geometrica di Poinsot:** l'ellissoide d'inerzia $\boldsymbol{\omega}\cdot I\boldsymbol{\omega} = 2E$ che rotola senza strisciare sul piano invariabile $\boldsymbol{\omega}\cdot\mathbf{M}_{\text{sp}} = 2E$, tracciando *polhode* ed *herpolhode* (soluzioni analitiche in funzioni ellittiche di Jacobi $\mathrm{sn}, \mathrm{cn}, \mathrm{dn}$ e iperboliche sulle separatrici).
-  - *Scheda:* perché la geometria della sfera e dell'ellissoide rende inevitabile il "flip" spontaneo lungo l'asse intermedio — e come si risolve un sistema su $\mathfrak{so}(3)^*$.
 - **Trottola di Lagrange (pesante assialsimmetrica, $I_1 = I_2 \neq I_3$):**
   - Punto fisso sull'asse di simmetria, baricentro a distanza $\ell$, gravità $\mathbf{g} = -g\mathbf{e}_z$.
   - **Integrali primi:** energia totale $E$ e momenti coniugati agli angoli ciclici $p_\varphi = M_z = I_1\dot\varphi\sin^2\theta + p_\psi\cos\theta$ e $p_\psi = M_3 = I_3(\dot\psi + \dot\varphi\cos\theta)$.
