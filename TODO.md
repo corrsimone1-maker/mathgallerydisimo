@@ -82,9 +82,6 @@ Il testo della sezione C è quello di Simo, lasciato com'è. In questi punti va 
   - *Scheda:* transizioni di fase al microscopio e cluster frattali esattamente a $T_c$.
 - **Modello di Kuramoto:** oscillatori accoppiati su $S^1$ + parametro d'ordine $r(t)$.
   - *Scheda:* sincronizzazione spontanea di lucciole, metronomi e neuroni oltre l'accoppiamento critico.
-- **Reazione–diffusione di Gray–Scott** (pattern di Turing): simulazione interattiva al tocco.
-  - *Scheda:* come due sole sostanze che diffondono a velocità diverse producono macchie, coralli e labirinti.
-
 ### 7. Bolle di Sapone & Superfici Minime
 - **Laboratorio "Telaio → Film di sapone":**
   - Due anelli coassiali (raggio $R$, distanza $d = 2h$): transizione **Catenoide ↔ due dischi di Goldschmidt** (area inferiore ai dischi già per $d/R \gtrsim 1.055$; limite di esistenza della catenoide a $d/R \approx 1.3255$).

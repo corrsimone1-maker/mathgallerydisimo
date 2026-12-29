@@ -208,6 +208,14 @@ export const STATISTICAL = [
     open: true,
     draw: drawBrownian,
   },
+  {
+    id: 'reazione',
+    title: 'Reazione e diffusione',
+    formula: '<i>U</i> + 2<i>V</i> → 3<i>V</i>',
+    blurb: 'Coralli, cellule e labirinti che crescono sotto il dito.',
+    open: true,
+    draw: () => 'assets/covers/reazione.png',
+  },
 ];
 
 /** Le opere della sala dei fluidi. */

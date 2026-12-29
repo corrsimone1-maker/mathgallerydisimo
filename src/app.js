@@ -25,6 +25,7 @@ import { BrownianLab } from './statmech/brownian-view.js';
 import { WakeLab } from './fluids/wake-view.js';
 import { DopplerLab } from './fluids/doppler-view.js';
 import { StepsLab, ChaosLab } from './fractals/fractals-view.js';
+import { GrayScottLab } from './patterns/gray-scott-view.js';
 import { PixelLab, FilterLab, SvdLab, JpegLab } from './computing/image-view.js';
 import { SURFACES, CATEGORIES, getSurface, defaultValues, argumentFor } from './surfaces/dataset.js';
 import { compileEquation } from './surfaces/parser.js';
@@ -57,7 +58,7 @@ const cat = new CatLab();
 const curves = new CurveLab();
 const billiards = new BilliardLab();
 /* le opere costruite sull'ossatura comune (dynamics/lab.js), per id della card */
-const works = { henon: new HenonLab(), doppio: new FlipLab(), kapitza: new KapitzaLab(), attrattori: new AttractorLab(), otto: new EightLab(), burrau: new BurrauLab(), lagrange: new LagrangeLab(), alfa: new AlphaLab(), kozai: new KozaiLab(), espulsione: new EjectionLab(), fput: new FputLab(), solitoni: new SolitonLab(), browniano: new BrownianLab(), scia: new WakeLab(), doppler: new DopplerLab(), passi: new StepsLab(), caos: new ChaosLab(), matrice: new PixelLab(), filtri: new FilterLab(), svd: new SvdLab(), jpeg: new JpegLab() };
+const works = { henon: new HenonLab(), doppio: new FlipLab(), kapitza: new KapitzaLab(), attrattori: new AttractorLab(), otto: new EightLab(), burrau: new BurrauLab(), lagrange: new LagrangeLab(), alfa: new AlphaLab(), kozai: new KozaiLab(), espulsione: new EjectionLab(), fput: new FputLab(), solitoni: new SolitonLab(), browniano: new BrownianLab(), scia: new WakeLab(), doppler: new DopplerLab(), passi: new StepsLab(), caos: new ChaosLab(), matrice: new PixelLab(), filtri: new FilterLab(), svd: new SvdLab(), jpeg: new JpegLab(), reazione: new GrayScottLab() };
 $('version').textContent = `v${VERSION}`;
 bindShare($('share'));
 const live = new LiveCover(renderer);
