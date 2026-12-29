@@ -68,6 +68,15 @@ export const HALLS = [
     route: '#/calcolo',
     cover: { draw: drawPixels },
   },
+  {
+    id: 'quantistica',
+    room: 'Sala VIII',
+    title: 'Meccanica quantistica',
+    blurb: 'Un’onda che attraversa due fenditure e passa i muri.',
+    open: true,
+    route: '#/quantistica',
+    cover: { draw: () => 'assets/covers/schrodinger.png' },
+  },
 ];
 
 /** Le opere della sala dei sistemi dinamici: card rettangolari, come nella galleria delle superfici. */
@@ -264,4 +273,16 @@ export const COMPUTING = [
   { id: 'filtri', title: 'Filtri', formula: '<i>b</i> = <i>k</i> ∗ <i>a</i>', blurb: 'Nove pesi per sfocare, affilare, trovare i contorni.', open: true, draw: () => 'assets/covers/filtri.png' },
   { id: 'svd', title: 'Compressione con la SVD', formula: '<i>A</i> ≈ Σ σ<sub><i>r</i></sub> <i>u<sub>r</sub> v<sub>r</sub></i><sup>T</sup>', blurb: 'La stessa casa con pochi strati.', open: true, draw: () => 'assets/covers/svd.png' },
   { id: 'jpeg', title: 'Come funziona il JPEG', formula: 'DCT · quantizzazione', blurb: 'Blocchi 8 × 8, onde e arrotondamenti.', open: true, draw: () => 'assets/covers/jpeg.png' },
+];
+
+/** Le opere della sala «Meccanica quantistica». */
+export const QUANTUM = [
+  {
+    id: 'schrodinger',
+    title: 'Pacchetto d’onda',
+    formula: '<i>i ∂<sub>t</sub>ψ</i> = <i>Hψ</i>',
+    blurb: 'Tunnel e doppia fenditura, con muri disegnati da te.',
+    open: true,
+    draw: () => 'assets/covers/schrodinger.png',
+  },
 ];

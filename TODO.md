@@ -60,8 +60,6 @@ Il testo della sezione C è quello di Simo, lasciato com'è. In questi punti va 
 
 ### 5. Meccanica Quantistica, Elettromagnetismo, Relatività & Fluidi
 #### Quantistica & Onde
-- **Pacchetto d'onda di Schrödinger 2D:** risoluzione unitaria (*split-step* FFT o Crank–Nicolson, conserva $\|\psi\|^2 = 1$), luminosità su $|\psi|^2$ e tinta su $\arg(\psi)$; l'utente disegna barriere col dito per osservare **effetto tunnel** e **doppia fenditura**.
-  - *Scheda:* come interferenza di fase e unitarietà producono i pattern tipici della meccanica quantistica.
 - **Cicatrici quantistiche (*Quantum Scars*, Heller 1984) nello stadio di Bunimovich:** autofunzioni ad alta energia di $-\Delta\psi = E\psi$ precalcolate in Python e servite come texture leggere, sovrapposte alle orbite periodiche instabili classiche.
   - *Scheda:* il ponte diretto con la Sala Biliardi — perché alcune onde "ricordano" traiettorie classiche instabili invece di spalmarsi ovunque.
 - **Orbitali atomici dell'idrogeno $\psi_{n,l,m}$:** ray marching volumetrico di $|\psi_{n,l,m}(r,\theta,\varphi)|^2$ con fase codificata nel colore e selettori su $(n,l,m)$.

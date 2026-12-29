@@ -529,6 +529,9 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border-radius
 .panel--wide { flex: 1.4 1 0; }
 .panel--plot { cursor: default; }
 
+/* l'onda ha la precedenza sullo schermo di rivelazione */
+#work-schrodinger .panel--plot:not(.panel--wide) { flex: 0.55 1 0; }
+
 /* il nucleo 3 × 3 dei filtri */
 .kernel { display: grid; grid-template-columns: repeat(3, 3.4rem); gap: 5px; justify-content: center; }
 .kernel .chip { font-variant-numeric: tabular-nums; color: var(--ivory); }
