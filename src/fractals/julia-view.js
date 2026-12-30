@@ -1,6 +1,7 @@
 /** Mandelbrot e Julia affiancati: si trascina c a sinistra e a destra cambia l’insieme. */
 import { Lab, it } from '../dynamics/lab.js';
-import { createRaster, onDrag } from '../ui/raster.js';
+import { onDrag } from '../ui/raster.js';
+import { Painting } from '../ui/painting.js';
 import { escape, mandel, criticalOrbit, cardioid } from './julia.js';
 
 const SHEET = {
@@ -50,57 +51,6 @@ function paint(data, at, mu) {
   data[at + 2] = colour[2];
 }
 
-/* disegno progressivo: prima a blocchi di 4 pixel, poi di 2, poi pieno, senza bloccare la pagina */
-class Painting {
-  constructor(value) {
-    this.value = value;
-    this.queue = [];
-    this.shown = null;
-  }
-
-  restart(width, height, view) {
-    this.size = [width, height];
-    this.view = view;
-    this.queue = [4, 2, 1];
-    this.job = null;
-  }
-
-  /* passa ms millisecondi a calcolare; dà vero se c’è un’immagine nuova */
-  work(ms) {
-    const end = performance.now() + ms;
-    let fresh = false;
-    while (this.queue.length) {
-      const block = this.queue[0];
-      const [width, height] = this.size;
-      this.job ??= { raster: createRaster(Math.ceil(width / block), Math.ceil(height / block)), row: 0 };
-      const { raster } = this.job;
-      const { x, y, unit, iterations } = this.view;
-      while (this.job.row < raster.height) {
-        const j = this.job.row++;
-        const im = y - ((j + 0.5) * block - height / 2) * unit;
-        for (let i = 0; i < raster.width; i++) {
-          const re = x + ((i + 0.5) * block - width / 2) * unit;
-          paint(raster.data, 4 * (j * raster.width + i), this.value(re, im, iterations));
-        }
-        /* il primo passaggio si fa tutto in una volta: segue il dito senza strappi */
-        if (block < 4 && performance.now() > end) return fresh;
-      }
-      this.shown = { raster, block };
-      this.job = null;
-      this.queue.shift();
-      fresh = true;
-      if (performance.now() > end) break;
-    }
-    return fresh;
-  }
-
-  draw(g) {
-    if (!this.shown) return;
-    const { raster, block } = this.shown;
-    raster.draw(g, 0, 0, raster.width * block, raster.height * block, block > 1);
-  }
-}
-
 const HOME = { x: -0.65, y: 0, span: 2.7 };
 
 export class JuliaLab extends Lab {
@@ -129,8 +79,8 @@ export class JuliaLab extends Lab {
     this.theta = 2.2;
     this.orbit = false;
     this.turning = false;
-    this.mandelbrot = new Painting((re, im, n) => mandel(re, im, n));
-    this.julia = new Painting((re, im, n) => escape(re, im, this.c[0], this.c[1], n));
+    this.mandelbrot = new Painting((re, im, n) => mandel(re, im, n), paint);
+    this.julia = new Painting((re, im, n) => escape(re, im, this.c[0], this.c[1], n), paint);
     onDrag(this.map.canvas, ([px, py]) => {
       this.turning = false;
       const { x, y, unit } = this.mapView();

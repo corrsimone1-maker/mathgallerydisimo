@@ -21,10 +21,6 @@ che, da guardare, non dicono niente.
 Criterio per ogni voce di questa sezione: si parte da una domanda comprensibile a chiunque, l'animazione la
 racconta da sola con poche parole, si tocca qualcosa; formule e riferimenti stanno nella scheda.
 
-- **Il frattale delle radici:** gli zeri di Σₖ₌₀ᴺ ±xᵏ (polinomi di Littlewood) al crescere di N, con zoom sulle
-  zone frattali e, toccando un punto, il «drago» del sistema di funzioni iterate che gli somiglia.
-  - *Rif.:* J. C. Baez, J. D. Christensen, S. Derbyshire, *The Beauty of Roots*, Notices AMS, ottobre 2023
-    (arXiv:2310.00326); A. M. Odlyzko, B. Poonen, L'Enseignement Math. 39 (1993) (coefficienti 0 e 1).
 - **Ipotesi di Riemann, vista:** far capire *perché* conta. Si parte dalla scala dei numeri primi e si aggiungono
   uno a uno gli zeri di ζ, che la ricostruiscono come armoniche (formula esplicita); poi che cosa cambia se uno
   zero stesse fuori dalla retta Re s = 1/2 (errore più grande).

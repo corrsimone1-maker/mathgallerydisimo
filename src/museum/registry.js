@@ -351,4 +351,12 @@ export const IDEAS = [
     open: true,
     draw: () => 'assets/covers/azione.png',
   },
+  {
+    id: 'radici',
+    title: 'Il frattale delle radici',
+    formula: '±1 ± <i>x</i> ± <i>x</i><sup>2</sup> ± … = 0',
+    blurb: 'Equazioni con soli +1 e −1: le soluzioni disegnano merletti.',
+    open: true,
+    draw: () => 'assets/covers/radici.png',
+  },
 ];
