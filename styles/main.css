@@ -536,8 +536,8 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border-radius
 .kernel { display: grid; grid-template-columns: repeat(3, 3.4rem); gap: 5px; justify-content: center; }
 .kernel .chip { font-variant-numeric: tabular-nums; color: var(--ivory); }
 /* qui le scelte vanno a capo, perché si vedano tutte */
-#work-matrice .row, #work-filtri .row, #work-julia .row, #work-hopf .row, #work-epicicli .row, #work-azione .row, #work-radici .row { flex-wrap: wrap; }
-#work-azione .panel--plot:not(.panel--wide), #work-radici .panel--plot:not(.panel--wide) { flex: 0.6 1 0; }
+#work-matrice .row, #work-filtri .row, #work-julia .row, #work-hopf .row, #work-epicicli .row, #work-azione .row, #work-radici .row, #work-collega .row { flex-wrap: wrap; }
+#work-azione .panel--plot:not(.panel--wide), #work-radici .panel--plot:not(.panel--wide), #work-collega .panel--plot:not(.panel--wide) { flex: 0.6 1 0; }
 #work-epicicli .panel--plot:not(.panel--wide) { flex: 0.42 1 0; }
 
 /* ───────────── piede dell’ingresso ───────────── */

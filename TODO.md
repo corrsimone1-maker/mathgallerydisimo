@@ -26,13 +26,6 @@ racconta da sola con poche parole, si tocca qualcosa; formule e riferimenti stan
   zero stesse fuori dalla retta Re s = 1/2 (errore più grande).
   - *Precisione:* l'ipotesi equivale a π(x) = Li(x) + O(√x log x) (H. von Koch, Acta Math. 24, 1901). È una
     congettura aperta; lo scenario con uno zero fuori retta va presentato come ipotetico.
-- **Collega A–A, B–B, C–C:** gioco di collegare le coppie senza incroci. Sembra impossibile: si deforma il piano
-  finché bastano segmenti dritti, li si traccia, si torna al piano di partenza. Si mostrano i due piani (uno
-  curvo, l'altro no), la mappa e la transizione animata fra i due.
-  - *Precisione:* per punti interni si può sempre (i diffeomorfismi di una superficie connessa sono
-    n-transitivi). Se i punti stanno sul bordo di un disco e le coppie si alternano (A B A B) è impossibile
-    (teorema di Jordan): vale la pena mostrarlo come controesempio.
-
 ### Matematica dell'universo (chieste da Simo, idee proposte da Claude)
 
 Si parla dell'universo per mostrare matematica, **anche quella che nessuno conosce ancora**. Ogni scheda dice

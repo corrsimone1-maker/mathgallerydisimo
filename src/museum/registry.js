@@ -359,4 +359,12 @@ export const IDEAS = [
     open: true,
     draw: () => 'assets/covers/radici.png',
   },
+  {
+    id: 'collega',
+    title: 'Collega A–A, B–B, C–C',
+    formula: 'φ⁻¹(segmenti)',
+    blurb: 'Tre linee che non si toccano: sembra impossibile, finché non stiri il piano',
+    open: true,
+    draw: () => 'assets/covers/collega.png',
+  },
 ];
