@@ -21,12 +21,6 @@ che, da guardare, non dicono niente.
 Criterio per ogni voce di questa sezione: si parte da una domanda comprensibile a chiunque, l'animazione la
 racconta da sola con poche parole, si tocca qualcosa; formule e riferimenti stanno nella scheda.
 
-- **Principio di minima azione:** non «tutte le traiettorie fra due punti», ma traiettorie particolari e
-  riconoscibili (per esempio un pallone che va a canestro): quelle immaginate accanto a quella vera, con un
-  indicatore visivo che mostra che la natura sceglie la migliore.
-  - *Precisione:* si minimizza l'**azione** ∫(T − V) dt, non l'energia, a estremi **e tempo di volo** fissati; in
-    generale è solo stazionaria. Con gravità uniforme la parabola è il minimo globale:
-    S[q + η] = S[q] + ∫ m|η̇|²/2 dt per η nulla agli estremi.
 - **Il frattale delle radici:** gli zeri di Σₖ₌₀ᴺ ±xᵏ (polinomi di Littlewood) al crescere di N, con zoom sulle
   zone frattali e, toccando un punto, il «drago» del sistema di funzioni iterate che gli somiglia.
   - *Rif.:* J. C. Baez, J. D. Christensen, S. Derbyshire, *The Beauty of Roots*, Notices AMS, ottobre 2023

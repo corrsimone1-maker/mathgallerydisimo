@@ -86,6 +86,15 @@ export const HALLS = [
     route: '#/fourier',
     cover: { draw: () => 'assets/covers/epicicli.png' },
   },
+  {
+    id: 'idee',
+    room: 'Sala X',
+    title: 'Grandi idee',
+    blurb: 'Domande che capiscono tutti, risposte che si guardano.',
+    open: true,
+    route: '#/idee',
+    cover: { draw: () => 'assets/covers/azione.png' },
+  },
 ];
 
 /** Le opere della sala dei sistemi dinamici: card rettangolari, come nella galleria delle superfici. */
@@ -329,5 +338,17 @@ export const FOURIER = [
     blurb: 'Disegna una curva: la rifanno dei cerchi.',
     open: true,
     draw: () => 'assets/covers/epicicli.png',
+  },
+];
+
+/** Le opere della sala «Grandi idee». */
+export const IDEAS = [
+  {
+    id: 'azione',
+    title: 'La strada che la natura sceglie',
+    formula: '<i>S</i> = ∫ (<i>T</i> − <i>V</i>) d<i>t</i>',
+    blurb: 'Un tiro a canestro e il principio di minima azione.',
+    open: true,
+    draw: () => 'assets/covers/azione.png',
   },
 ];
