@@ -77,6 +77,15 @@ export const HALLS = [
     route: '#/quantistica',
     cover: { draw: () => 'assets/covers/schrodinger.png' },
   },
+  {
+    id: 'fourier',
+    room: 'Sala IX',
+    title: 'Analisi di Fourier',
+    blurb: 'Una curva qualunque, ricostruita da cerchi che girano.',
+    open: true,
+    route: '#/fourier',
+    cover: { draw: () => 'assets/covers/epicicli.png' },
+  },
 ];
 
 /** Le opere della sala dei sistemi dinamici: card rettangolari, come nella galleria delle superfici. */
@@ -308,5 +317,17 @@ export const QUANTUM = [
     blurb: 'Tunnel e doppia fenditura, con muri disegnati da te.',
     open: true,
     draw: () => 'assets/covers/schrodinger.png',
+  },
+];
+
+/** Le opere della sala «Analisi di Fourier». */
+export const FOURIER = [
+  {
+    id: 'epicicli',
+    title: 'Epicicli di Fourier',
+    formula: '<i>z</i>(<i>t</i>) = Σ <i>c<sub>k</sub></i> e<sup>2π<i>ikt</i></sup>',
+    blurb: 'Disegna una curva: la rifanno dei cerchi.',
+    open: true,
+    draw: () => 'assets/covers/epicicli.png',
   },
 ];

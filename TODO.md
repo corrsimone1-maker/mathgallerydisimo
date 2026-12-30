@@ -167,8 +167,6 @@ Il testo della sezione C è quello di Simo, lasciato com'è. In questi punti va 
   - *Scheda:* perdita di memoria e legami con algoritmi di ranking e simulazioni fisiche.
 
 ### 13. Analisi, Fourier & Curve Classiche
-- **Epicicli di Fourier interattivi:** disegni una curva chiusa e la catena di cerchi la ricostruisce con slider sulle armoniche.
-  - *Scheda:* scomposizione di un moto periodico in rotazioni uniformi.
 - **Brachistocrona vs Tautocrona:** gara simultanea su retta, parabola, arco di cerchio e cicloide.
   - *Scheda:* perché la curva più veloce non è la più breve e la dimostrazione ottica di Bernoulli (legge di Snell).
 - **Figure di Lissajous:** rapporti razionali (orbite chiuse) vs irrazionali (orbite dense su $\mathbb{T}^2$).
