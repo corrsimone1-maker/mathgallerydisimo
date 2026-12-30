@@ -45,6 +45,32 @@ racconta da sola con poche parole, si tocca qualcosa; formule e riferimenti stan
     n-transitivi). Se i punti stanno sul bordo di un disco e le coppie si alternano (A B A B) è impossibile
     (teorema di Jordan): vale la pena mostrarlo come controesempio.
 
+### Matematica dell'universo (chieste da Simo, idee proposte da Claude)
+
+Si parla dell'universo per mostrare matematica, **anche quella che nessuno conosce ancora**. Ogni scheda dice
+chiaramente che cosa è dimostrato, che cosa è osservato e che cosa è aperto.
+
+- **Che forma ha l'universo?** Si vola dentro un 3-toro e si vedono le proprie copie in tutte le direzioni,
+  poi altre forme. *Aperto:* la topologia dell'universo non è nota.
+  - *Rif.:* Y. Akrami et al. (COMPACT), Phys. Rev. Lett. 132 (2024), 171501 (arXiv:2210.11426).
+- **La ragnatela cosmica:** punti lanciati in linea retta che si addensano in filamenti e nodi
+  (approssimazione di Zel'dovich); le pieghe sono singolarità di mappe lagrangiane.
+  - *Rif.:* Ya. B. Zel'dovich, A&A 5 (1970), 84; V. I. Arnold, S. F. Shandarin, Ya. B. Zel'dovich,
+    Geophys. Astrophys. Fluid Dyn. 20 (1982), 111.
+- **Il buco nero che piega la luce:** si trascina col dito un buco nero davanti al cielo stellato (anello di
+  Einstein, ombra, disco di accrescimento). *Aperto:* che cosa succede alla singolarità.
+  - *Rif.:* J.-P. Luminet, A&A 75 (1979), 228.
+- **Espansione senza centro:** su una griglia che si dilata, da qualunque punto tutti gli altri si
+  allontanano (v = H d). *Aperto:* il valore di H₀ misurato in modi diversi non torna; indizi (DESI, 2025),
+  non ancora una scoperta, che l'energia oscura vari nel tempo.
+- **Il Sistema Solare resterà così?** Tanti futuri quasi identici di Mercurio che si separano. *Aperto in senso
+  probabilistico;* legame con il teorema di Arnold (KAM), che non copre il sistema reale.
+  - *Rif.:* J. Laskar, M. Gastineau, Nature 459 (2009), 817.
+- **La rosa di Venere:** il segmento Terra–Venere, tracciato nel tempo, disegna un fiore a cinque petali
+  (8 anni terrestri ≈ 13 di Venere; quasi, non esattamente).
+- **C'è sempre un punto della Terra senza vento** (teorema della palla pelosa) e **due punti antipodali con
+  la stessa temperatura e pressione** (Borsuk–Ulam), da toccare su un globo.
+
 ## A. Modifiche richieste all'app (priorità)
 
 - **Tutto più elegante e premium**: la direzione scelta è «Notte» (quella online). Restano
