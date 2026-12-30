@@ -1,11 +1,18 @@
 # Mathgallery di Simo
 
-Un museo interattivo di forme matematiche. Sale aperte: **Sistemi dinamici** (mappa standard, gatto di Arnold, Hénon–Heiles, pendolo doppio, pendolo di Kapitza,
-attrattori strani),
-**Curve e superfici** (curve piane in Canvas 2D; superfici disegnate pixel per pixel con ray marching implicito in
-WebGL1) e **Biliardi** (cinque tavoli con la mappa di Birkhoff), **Meccanica celeste** (problema dei tre corpi), **Meccanica statistica** (Fermi–Pasta–Ulam–Tsingou, solitoni
-di KdV, moto browniano), **Fluidi e onde** (scia di von Kármán, Doppler e cono di Mach), **Geometria e frattali** (Koch,
-Sierpiński, Cantor, gioco del caos), più **Matematica computazionale** (immagini come matrici, filtri, SVD, JPEG). Sito statico, nessuna compilazione.
+Un museo interattivo di forme matematiche. Sito statico, nessuna compilazione. Sale aperte:
+
+- **Sistemi dinamici**: mappa standard, gatto di Arnold, Hénon–Heiles, pendolo doppio, pendolo di Kapitza, attrattori strani,
+  trottola di Eulero (effetto Džanibekov e costruzione di Poinsot);
+- **Curve e superfici**: curve piane in Canvas 2D, superfici disegnate pixel per pixel con ray marching implicito in WebGL1;
+- **Biliardi**: cinque tavoli con la mappa di Birkhoff;
+- **Meccanica celeste**: problema dei tre corpi;
+- **Meccanica statistica**: Fermi–Pasta–Ulam–Tsingou, solitoni di KdV, moto browniano, reazione–diffusione di Gray–Scott;
+- **Fluidi e onde**: scia di von Kármán, Doppler e cono di Mach;
+- **Geometria e frattali**: Koch, Sierpiński, Cantor, gioco del caos, Mandelbrot e Julia, fibrazione di Hopf;
+- **Matematica computazionale**: immagini come matrici, filtri, SVD, JPEG;
+- **Meccanica quantistica**: pacchetto d’onda di Schrödinger in due dimensioni;
+- **Analisi di Fourier**: epicicli che ricostruiscono un disegno.
 
 ## Provarlo in locale
 
@@ -35,7 +42,12 @@ Il sito sarà su `https://corrsimone1-maker.github.io/mathgallerydisimo/`.
 | `src/dynamics/{henon,flip,kapitza,attractors}*.js` | matematica e viste delle quattro opere |
 | `src/statmech/` | catena FPUT, due solitoni e Zabusky–Kruskal, disco browniano nel gas: matematica e viste |
 | `src/fluids/` | Boltzmann su reticolo (D2Q9) e Doppler: matematica e viste |
-| `src/fractals/` | sistemi di funzioni iterate, Koch, Cantor e gioco del caos |
+| `src/fractals/` | funzioni iterate, gioco del caos, Mandelbrot e Julia, fibrazione di Hopf |
+| `src/tops/` | trottola di Eulero: equazioni, quaternioni, polodie |
+| `src/patterns/` | reazione–diffusione di Gray–Scott |
+| `src/quantum/` | Schrödinger 2D con split-step e FFT |
+| `src/fourier/` | coefficienti di Fourier ed epicicli |
+| `src/ui/raster.js` | campi scalari su canvas e trascinamento |
 | `src/computing/` | immagini come matrici: filtri, SVD, DCT e Haar |
 | `src/curves/` | curve piane: catalogo, tracciamento, vista e bitangenti |
 | `src/billiards/` | tavoli, urti in forma chiusa, mappa di Birkhoff e schede |
