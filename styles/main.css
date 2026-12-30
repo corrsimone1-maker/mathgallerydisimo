@@ -176,15 +176,15 @@ body[data-view='lobby'] .brand-sub::after { transform: scaleX(-1); }
 
 /* il vano: in percentuale del disegno 360 × 560 */
 .gate-doors { position: absolute; left: 24.444%; width: 51.111%; top: 46.071%; height: 43.571%; overflow: hidden; perspective: 640px; }
-.gate-glow { position: absolute; inset: 0; opacity: 0.25; background: radial-gradient(75% 70% at 50% 62%, #fff6df, #ead7a6 45%, #7d6537 100%); }
+.gate-beyond { position: absolute; inset: 0; width: 100%; height: 100%; }
 .gate-leaf { position: absolute; top: 0; bottom: 0; width: 50%; background: linear-gradient(100deg, #1b2341, #0e1327 55%, #171e38); }
 .gate-leaf svg { display: block; width: 100%; height: 100%; }
-/* la fessura fra i battenti lascia passare un filo di luce */
-.gate-leaf--left { left: 0; transform-origin: left center; border-right: 1px solid rgba(255, 236, 190, 0.75); }
-.gate-leaf--right { right: 0; transform-origin: right center; border-left: 1px solid rgba(255, 236, 190, 0.75); }
+/* fra i battenti, un filo d'ottone */
+.gate-leaf--left { left: 0; transform-origin: left center; border-right: 1px solid rgba(196, 165, 107, 0.45); }
+.gate-leaf--right { right: 0; transform-origin: right center; border-left: 1px solid rgba(196, 165, 107, 0.45); }
 
 .gate-button { flex-shrink: 0; padding-inline: 46px; }
-.gate-light { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(75% 60% at 50% 50%, #fff8e6, #f0dfb4 45%, #b99c62 100%); }
+.gate-passage { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
 
 /* ───────────── galleria per sbieco ───────────── */
 

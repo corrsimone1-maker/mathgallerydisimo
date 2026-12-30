@@ -1,9 +1,10 @@
 /**
  * Il portone del museo: un portale a carena con il disco di Poincaré nella lunetta e la
- * citazione sul muro. «Entra» apre i due battenti, si cammina nella luce e il buio si
- * dissolve sulle sale.
+ * citazione sul muro. «Entra» apre i due battenti, si attraversa una fuga di archi fino al
+ * disco in fondo, e il buio si dissolve sulle sale.
  */
 import { tiling, geodesic } from './tiling.js';
+import { drawPassage, walked } from './passage.js';
 
 const CX = 180;
 const SPRING = 232; // imposta dell'arco, nelle coordinate del disegno (360 × 560)
@@ -68,7 +69,7 @@ function stonework() {
     <defs>
       <linearGradient id="gate-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#222b4a"/><stop offset="1" stop-color="#10162b"/></linearGradient>
       <linearGradient id="gate-shaft" x1="0" x2="1"><stop offset="0" stop-color="#4b4032"/><stop offset=".45" stop-color="#b99c62"/><stop offset="1" stop-color="#3a3228"/></linearGradient>
-      <radialGradient id="gate-lamp"><stop offset="0" stop-color="#f6dca0" stop-opacity=".4"/><stop offset="1" stop-color="#f6dca0" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gate-lamp"><stop offset="0" stop-color="#d8c89c" stop-opacity=".14"/><stop offset="1" stop-color="#d8c89c" stop-opacity="0"/></radialGradient>
     </defs>
     ${lamp(18)}${lamp(342)}
     <path d="${arch(142, 204)} Z" fill="url(#gate-wall)" stroke="#c4a56b" stroke-width="1.4"/>
@@ -113,6 +114,7 @@ function leaf(side) {
 }
 
 const EASE_DOOR = 'cubic-bezier(0.45, 0, 0.2, 1)';
+const WALK = { from: 300, length: 3300 }; // il cammino sotto gli archi, in millisecondi
 
 export class Gate {
   constructor(root, { onEnter, onReveal } = {}) {
@@ -124,6 +126,10 @@ export class Gate {
     this.entering = false;
     this.portal = root.querySelector('.gate-portal');
     this.button = root.querySelector('.gate-button');
+    this.passage = root.querySelector('.gate-passage');
+    addEventListener('resize', () => {
+      if (this.open && !this.entering) this.paintDoorway(0);
+    });
     this.button.addEventListener('click', (e) => {
       e.stopPropagation();
       this.enter();
@@ -149,18 +155,51 @@ export class Gate {
   build() {
     if (this.portal.firstElementChild) return;
     this.portal.innerHTML = `${stonework()}
-      <div class="gate-doors"><div class="gate-glow"></div>${leaf('left')}${leaf('right')}</div>`;
+      <div class="gate-doors"><canvas class="gate-beyond" aria-hidden="true"></canvas>${leaf('left')}${leaf('right')}</div>`;
   }
 
   show() {
     this.build();
     this.reset();
     this.root.hidden = false;
+    this.paintDoorway(0);
+  }
+
+  /* la galleria vista attraverso il vano, alla risoluzione del portone fermo */
+  paintDoorway(z, sharp = 1) {
+    const canvas = this.portal.querySelector('.gate-beyond');
+    /* quando ci si avvicina il vano viene ingrandito: serve un disegno più fitto */
+    const ratio = Math.min(Math.min(devicePixelRatio || 1, 2) * sharp, 1100 / (canvas.offsetWidth || 1));
+    const width = Math.round(canvas.offsetWidth * ratio);
+    const height = Math.round(canvas.offsetHeight * ratio);
+    if (!width || !height) return;
+    if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height });
+    drawPassage(canvas.getContext('2d'), width, height, width / 2, z, ratio);
+  }
+
+  /* il cammino: nel vano all'inizio, poi a tutto schermo con la stessa prospettiva */
+  walkThrough(unit) {
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    const canvas = this.passage;
+    canvas.width = Math.round(this.root.clientWidth * ratio);
+    canvas.height = Math.round(this.root.clientHeight * ratio);
+    const context = canvas.getContext('2d');
+    const start = performance.now();
+    const frame = (now) => {
+      if (!this.entering) return;
+      const elapsed = now - start;
+      const z = walked((elapsed - WALK.from) / WALK.length);
+      if (elapsed < 2800) this.paintDoorway(z, elapsed > 800 ? 3 : 1);
+      if (elapsed > 2100) drawPassage(context, canvas.width, canvas.height, unit * ratio, z, ratio);
+      if (elapsed < WALK.from + WALK.length + 1000) this.frame = requestAnimationFrame(frame);
+    };
+    this.frame = requestAnimationFrame(frame);
   }
 
   reset() {
     this.timers.splice(0).forEach(clearTimeout);
     this.animations.splice(0).forEach((a) => a.cancel());
+    cancelAnimationFrame(this.frame);
     this.entering = false;
     this.revealed = false;
   }
@@ -213,26 +252,24 @@ export class Gate {
         easing: EASE_DOOR,
       });
     }
-    this.play($('.gate-glow'), [{ opacity: 0.25 }, { opacity: 1 }], { duration: 1200, delay: 250 });
-
-    /* il cammino: ci si avvicina al vano finché riempie lo schermo, con il dondolio dei passi */
+    /* ci si avvicina al vano finché riempie lo schermo, senza scosse */
     const box = this.portal.getBoundingClientRect();
     const dx = innerWidth / 2 - (box.left + box.width / 2);
     const dy = innerHeight / 2 - (box.top + (box.height * (DOOR.top + DOOR.height / 2)) / 560);
     const scale = 1.15 * Math.max(innerWidth / ((box.width * 2 * DOOR.half) / 360), innerHeight / ((box.height * DOOR.height) / 560));
-    const walk = Array.from({ length: 25 }, (_, i) => {
+    const approach = Array.from({ length: 25 }, (_, i) => {
       const t = i / 24;
       const e = t * t * (3 - 2 * t);
-      const bob = 6 * Math.sin(t * Math.PI * 6) * (1 - t);
-      return { transform: `translate(${fix(dx * e)}px, ${fix(dy * e + bob)}px) scale(${fix(scale ** e)})` };
+      return { transform: `translate(${fix(dx * e)}px, ${fix(dy * e)}px) scale(${fix(scale ** e)})` };
     });
-    this.play(this.portal, walk, { duration: 2100, delay: 750 });
+    this.play(this.portal, approach, { duration: 1500, delay: 700 });
 
-    this.play($('.gate-light'), [{ opacity: 0 }, { opacity: 1 }], { duration: 950, delay: 1800, easing: 'ease-in' });
-    this.after(2800, () => {
+    this.play(this.passage, [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 2200, easing: 'ease-in-out' });
+    this.walkThrough((scale * box.width * DOOR.half) / 360);
+    this.after(3500, () => {
       this.reveal();
-      this.play(this.root, [{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease-out' });
+      this.play(this.root, [{ opacity: 1 }, { opacity: 0 }], { duration: 1000, easing: 'ease-in-out' });
     });
-    this.after(3720, () => this.close());
+    this.after(4520, () => this.close());
   }
 }

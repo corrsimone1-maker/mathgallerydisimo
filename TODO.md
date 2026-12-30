@@ -21,8 +21,6 @@ che, da guardare, non dicono niente.
 Criterio per ogni voce di questa sezione: si parte da una domanda comprensibile a chiunque, l'animazione la
 racconta da sola con poche parole, si tocca qualcosa; formule e riferimenti stanno nella scheda.
 
-- **Ingresso più premium:** l'animazione attuale non gli piace, con tutta quella luce gialla. Restano il portone
-  di forma particolare, la citazione di Poincaré, la dissolvenza e la sensazione di entrare.
 - **Principio di minima azione:** non «tutte le traiettorie fra due punti», ma traiettorie particolari e
   riconoscibili (per esempio un pallone che va a canestro): quelle immaginate accanto a quella vera, con un
   indicatore visivo che mostra che la natura sceglie la migliore.
