@@ -367,4 +367,12 @@ export const IDEAS = [
     open: true,
     draw: () => 'assets/covers/collega.png',
   },
+  {
+    id: 'riemann',
+    title: 'La musica dei primi',
+    formula: 'ψ(x) = x − Σ x^ρ/ρ − …',
+    blurb: 'La scala dei numeri primi ricostruita con le onde degli zeri di ζ: l’ipotesi di Riemann, vista',
+    open: true,
+    draw: () => 'assets/covers/riemann.png',
+  },
 ];

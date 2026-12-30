@@ -21,11 +21,6 @@ che, da guardare, non dicono niente.
 Criterio per ogni voce di questa sezione: si parte da una domanda comprensibile a chiunque, l'animazione la
 racconta da sola con poche parole, si tocca qualcosa; formule e riferimenti stanno nella scheda.
 
-- **Ipotesi di Riemann, vista:** far capire *perché* conta. Si parte dalla scala dei numeri primi e si aggiungono
-  uno a uno gli zeri di ζ, che la ricostruiscono come armoniche (formula esplicita); poi che cosa cambia se uno
-  zero stesse fuori dalla retta Re s = 1/2 (errore più grande).
-  - *Precisione:* l'ipotesi equivale a π(x) = Li(x) + O(√x log x) (H. von Koch, Acta Math. 24, 1901). È una
-    congettura aperta; lo scenario con uno zero fuori retta va presentato come ipotetico.
 ### Matematica dell'universo (chieste da Simo, idee proposte da Claude)
 
 Si parla dell'universo per mostrare matematica, **anche quella che nessuno conosce ancora**. Ogni scheda dice
