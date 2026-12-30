@@ -281,6 +281,14 @@ export const FRACTALS = [
     open: true,
     draw: () => 'assets/covers/julia.png',
   },
+  {
+    id: 'hopf',
+    title: 'Fibrazione di Hopf',
+    formula: 'S<sup>1</sup> → S<sup>3</sup> → S<sup>2</sup>',
+    blurb: 'La sfera a quattro dimensioni fatta di anelli intrecciati.',
+    open: true,
+    draw: () => 'assets/covers/hopf.png',
+  },
 ];
 
 /** Le opere della sala di matematica computazionale. */

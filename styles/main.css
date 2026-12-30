@@ -536,7 +536,7 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border-radius
 .kernel { display: grid; grid-template-columns: repeat(3, 3.4rem); gap: 5px; justify-content: center; }
 .kernel .chip { font-variant-numeric: tabular-nums; color: var(--ivory); }
 /* qui le scelte vanno a capo, perché si vedano tutte */
-#work-matrice .row, #work-filtri .row, #work-julia .row { flex-wrap: wrap; }
+#work-matrice .row, #work-filtri .row, #work-julia .row, #work-hopf .row { flex-wrap: wrap; }
 
 /* ───────────── piede dell’ingresso ───────────── */
 

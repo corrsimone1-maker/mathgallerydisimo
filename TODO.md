@@ -88,8 +88,6 @@ Il testo della sezione C è quello di Simo, lasciato com'è. In questi punti va 
   - *Scheda:* curvatura media $H = 0$, significato geometrico dei punti a sella, isometria locale di Bonnet e legami con strutture naturali/metamateriali.
 
 ### 8. Geometria, Topologia & Frattali
-- **Fibrazione di Hopf** ($\mathbb{S}^3 \to \mathbb{R}^3$ via proiezione stereografica): cerchi concatenati organizzati su tori annidati.
-  - *Scheda:* come visualizzare $\mathbb{S}^3$ affettandola in cerchi mutuamente concatenati.
 - **Geodetiche sull'ellissoide (Jacobi):** punti ombelicali evidenziati e formazione di caustiche ellittiche/iperboliche.
   - *Scheda:* l'equivalente curvo del biliardo ellittico e il comportamento delle geodetiche vicino agli ombelichi.
 - **Teoria dei nodi:** nodi toroidali $(p,q)$, mosse di Reidemeister e **3-colorabilità di Fox** (trifoglio sì; nodo banale e figura otto no).
