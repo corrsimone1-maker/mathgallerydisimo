@@ -5,10 +5,45 @@ Questo è l'unico elenco di ciò che manca. **Chi implementa cancella da qui.**
 ## Come si usa
 
 1. Quando Simo chiede di implementare nuove feature, si parte da questo file.
-2. Se non dice quali, prima la sezione A, poi i blocchi della sezione C; si dichiara prima cosa si farà.
+2. Se non dice quali, **prima la sezione 0**, poi la A, poi i blocchi della sezione C; si dichiara prima cosa si
+   farà. Le voci delle altre sezioni restano in lista: vengono dopo, non si scartano.
 3. Una voce si cancella solo quando è implementata **e verificata** (test e prova nel browser).
    Se è fatta a metà, la si riscrive lasciando solo ciò che manca.
 4. Le nuove richieste di Simo si aggiungono qui.
+
+## 0. Prossime implementazioni (priorità, chiesta il 30/12/2026)
+
+**Che cosa vuole Simo.** Oltre a raccontare ciò che fa, il museo deve mostrare cose fighe di matematica che
+capisca anche chi ne sa poca (per esempio i suoi studenti del tutorato): animazioni belle e parlanti, come nei
+video e reel di divulgazione. Gli epicicli di Fourier sono l'esempio di ciò che gli piace. Meno simulazioni
+che, da guardare, non dicono niente.
+
+Criterio per ogni voce di questa sezione: si parte da una domanda comprensibile a chiunque, l'animazione la
+racconta da sola con poche parole, si tocca qualcosa; formule e riferimenti stanno nella scheda.
+
+- **Ingresso più premium:** l'animazione attuale non gli piace, con tutta quella luce gialla. Restano il portone
+  di forma particolare, la citazione di Poincaré, la dissolvenza e la sensazione di entrare.
+- **Principio di minima azione:** non «tutte le traiettorie fra due punti», ma traiettorie particolari e
+  riconoscibili (per esempio un pallone che va a canestro): quelle immaginate accanto a quella vera, con un
+  indicatore visivo che mostra che la natura sceglie la migliore.
+  - *Precisione:* si minimizza l'**azione** ∫(T − V) dt, non l'energia, a estremi **e tempo di volo** fissati; in
+    generale è solo stazionaria. Con gravità uniforme la parabola è il minimo globale:
+    S[q + η] = S[q] + ∫ m|η̇|²/2 dt per η nulla agli estremi.
+- **Il frattale delle radici:** gli zeri di Σₖ₌₀ᴺ ±xᵏ (polinomi di Littlewood) al crescere di N, con zoom sulle
+  zone frattali e, toccando un punto, il «drago» del sistema di funzioni iterate che gli somiglia.
+  - *Rif.:* J. C. Baez, J. D. Christensen, S. Derbyshire, *The Beauty of Roots*, Notices AMS, ottobre 2023
+    (arXiv:2310.00326); A. M. Odlyzko, B. Poonen, L'Enseignement Math. 39 (1993) (coefficienti 0 e 1).
+- **Ipotesi di Riemann, vista:** far capire *perché* conta. Si parte dalla scala dei numeri primi e si aggiungono
+  uno a uno gli zeri di ζ, che la ricostruiscono come armoniche (formula esplicita); poi che cosa cambia se uno
+  zero stesse fuori dalla retta Re s = 1/2 (errore più grande).
+  - *Precisione:* l'ipotesi equivale a π(x) = Li(x) + O(√x log x) (H. von Koch, Acta Math. 24, 1901). È una
+    congettura aperta; lo scenario con uno zero fuori retta va presentato come ipotetico.
+- **Collega A–A, B–B, C–C:** gioco di collegare le coppie senza incroci. Sembra impossibile: si deforma il piano
+  finché bastano segmenti dritti, li si traccia, si torna al piano di partenza. Si mostrano i due piani (uno
+  curvo, l'altro no), la mappa e la transizione animata fra i due.
+  - *Precisione:* per punti interni si può sempre (i diffeomorfismi di una superficie connessa sono
+    n-transitivi). Se i punti stanno sul bordo di un disco e le coppie si alternano (A B A B) è impossibile
+    (teorema di Jordan): vale la pena mostrarlo come controesempio.
 
 ## A. Modifiche richieste all'app (priorità)
 
