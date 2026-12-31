@@ -4,7 +4,7 @@
  */
 import { Coverflow } from './ui/coverflow.js';
 import { lockPageZoom } from './ui/no-zoom.js';
-import { HALLS, DYNAMICS, CELESTIAL, STATISTICAL, FLUIDS, FRACTALS, COMPUTING, QUANTUM, FOURIER, IDEAS } from './museum/registry.js';
+import { HALLS, DYNAMICS, CELESTIAL, STATISTICAL, FLUIDS, FRACTALS, COMPUTING, QUANTUM, FOURIER, IDEAS, UNIVERSE } from './museum/registry.js';
 import { LiveCover } from './museum/live.js';
 import { Gate } from './museum/gate.js';
 import { StandardMapLab } from './dynamics/view.js';
@@ -36,6 +36,7 @@ import { ActionLab } from './ideas/action-view.js';
 import { RootsLab } from './ideas/littlewood-view.js';
 import { ConnectLab } from './ideas/connect-view.js';
 import { RiemannLab } from './ideas/riemann-view.js';
+import { BlackHoleLab } from './universe/blackhole-view.js';
 import { SURFACES, CATEGORIES, getSurface, defaultValues, argumentFor } from './surfaces/dataset.js';
 import { compileEquation } from './surfaces/parser.js';
 import { Renderer } from './surfaces/renderer.js';
@@ -67,7 +68,7 @@ const cat = new CatLab();
 const curves = new CurveLab();
 const billiards = new BilliardLab();
 /* le opere costruite sull'ossatura comune (dynamics/lab.js), per id della card */
-const works = { henon: new HenonLab(), doppio: new FlipLab(), kapitza: new KapitzaLab(), attrattori: new AttractorLab(), otto: new EightLab(), burrau: new BurrauLab(), lagrange: new LagrangeLab(), alfa: new AlphaLab(), kozai: new KozaiLab(), espulsione: new EjectionLab(), fput: new FputLab(), solitoni: new SolitonLab(), browniano: new BrownianLab(), scia: new WakeLab(), doppler: new DopplerLab(), passi: new StepsLab(), caos: new ChaosLab(), matrice: new PixelLab(), filtri: new FilterLab(), svd: new SvdLab(), jpeg: new JpegLab(), reazione: new GrayScottLab(), schrodinger: new SchrodingerLab(), trottola: new EulerLab(), julia: new JuliaLab(), hopf: new HopfLab(), epicicli: new EpicyclesLab(), azione: new ActionLab(), radici: new RootsLab(), collega: new ConnectLab(), riemann: new RiemannLab() };
+const works = { henon: new HenonLab(), doppio: new FlipLab(), kapitza: new KapitzaLab(), attrattori: new AttractorLab(), otto: new EightLab(), burrau: new BurrauLab(), lagrange: new LagrangeLab(), alfa: new AlphaLab(), kozai: new KozaiLab(), espulsione: new EjectionLab(), fput: new FputLab(), solitoni: new SolitonLab(), browniano: new BrownianLab(), scia: new WakeLab(), doppler: new DopplerLab(), passi: new StepsLab(), caos: new ChaosLab(), matrice: new PixelLab(), filtri: new FilterLab(), svd: new SvdLab(), jpeg: new JpegLab(), reazione: new GrayScottLab(), schrodinger: new SchrodingerLab(), trottola: new EulerLab(), julia: new JuliaLab(), hopf: new HopfLab(), epicicli: new EpicyclesLab(), azione: new ActionLab(), radici: new RootsLab(), collega: new ConnectLab(), riemann: new RiemannLab(), buconero: new BlackHoleLab() };
 $('version').textContent = `v${VERSION}`;
 bindShare($('share'));
 const live = new LiveCover(renderer);
@@ -234,6 +235,7 @@ const computingFlow = workFlow('calcolo', 'calcolo', COMPUTING);
 const quantisticaFlow = workFlow('quantistica', 'quantistica', QUANTUM);
 const fourierFlow = workFlow('fourier', 'fourier', FOURIER);
 const ideeFlow = workFlow('idee', 'idee', IDEAS);
+const universoFlow = workFlow('universo', 'universo', UNIVERSE);
 
 /* ───────────── Livello 2: Superfici algebriche (le sezioni) ───────────── */
 
@@ -321,9 +323,9 @@ function showCategory(id) {
 
 /* ───────────── navigazione ───────────── */
 
-const flows = { lobby: lobbyFlow, hall: hallFlow, collection: collectionFlow, dynamics: dynamicsFlow, celeste: celestialFlow, statistica: statisticalFlow, fluidi: fluidFlow, frattali: fractalFlow, calcolo: computingFlow, quantistica: quantisticaFlow, fourier: fourierFlow, idee: ideeFlow };
+const flows = { lobby: lobbyFlow, hall: hallFlow, collection: collectionFlow, dynamics: dynamicsFlow, celeste: celestialFlow, statistica: statisticalFlow, fluidi: fluidFlow, frattali: fractalFlow, calcolo: computingFlow, quantistica: quantisticaFlow, fourier: fourierFlow, idee: ideeFlow, universo: universoFlow };
 /* le sale di sole opere: la vista ha lo stesso nome della sezione nell'indirizzo */
-const ROOMS = ['celeste', 'statistica', 'fluidi', 'frattali', 'calcolo', 'quantistica', 'fourier', 'idee'];
+const ROOMS = ['celeste', 'statistica', 'fluidi', 'frattali', 'calcolo', 'quantistica', 'fourier', 'idee', 'universo'];
 
 /* dove porta «indietro» da una superficie: alla sua sezione */
 let studioParent = '#/superfici';
@@ -429,6 +431,7 @@ function route() {
     fluidi: 'Fluidi e onde | Mathgallery',
     frattali: 'Geometria e frattali | Mathgallery',
     calcolo: 'Matematica computazionale | Mathgallery',
+    universo: 'L’universo | Mathgallery',
     idee: 'Grandi idee | Mathgallery',
     fourier: 'Analisi di Fourier | Mathgallery',
     quantistica: 'Meccanica quantistica | Mathgallery',

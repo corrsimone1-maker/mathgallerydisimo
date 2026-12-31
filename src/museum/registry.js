@@ -95,6 +95,15 @@ export const HALLS = [
     route: '#/idee',
     cover: { draw: () => 'assets/covers/azione.png' },
   },
+  {
+    id: 'universo',
+    room: 'Sala XI',
+    title: 'L’universo',
+    blurb: 'Matematica guardando il cielo: quella che si sa e quella che manca.',
+    open: true,
+    route: '#/universo',
+    cover: { draw: () => 'assets/covers/buconero.png' },
+  },
 ];
 
 /** Le opere della sala dei sistemi dinamici: card rettangolari, come nella galleria delle superfici. */
@@ -374,5 +383,17 @@ export const IDEAS = [
     blurb: 'La scala dei numeri primi ricostruita con le onde degli zeri di ζ: l’ipotesi di Riemann, vista',
     open: true,
     draw: () => 'assets/covers/riemann.png',
+  },
+];
+
+/** Le opere della sala «L’universo». */
+export const UNIVERSE = [
+  {
+    id: 'buconero',
+    title: 'Il buco nero',
+    formula: 'u″ + u = 3Mu²',
+    blurb: 'Accendi la gravità e guarda la luce piegarsi: l’anello si solleva sopra l’ombra',
+    open: true,
+    draw: () => 'assets/covers/buconero.png',
   },
 ];

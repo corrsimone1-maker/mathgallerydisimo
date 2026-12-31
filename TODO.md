@@ -33,9 +33,6 @@ chiaramente che cosa è dimostrato, che cosa è osservato e che cosa è aperto.
   (approssimazione di Zel'dovich); le pieghe sono singolarità di mappe lagrangiane.
   - *Rif.:* Ya. B. Zel'dovich, A&A 5 (1970), 84; V. I. Arnold, S. F. Shandarin, Ya. B. Zel'dovich,
     Geophys. Astrophys. Fluid Dyn. 20 (1982), 111.
-- **Il buco nero che piega la luce:** si trascina col dito un buco nero davanti al cielo stellato (anello di
-  Einstein, ombra, disco di accrescimento). *Aperto:* che cosa succede alla singolarità.
-  - *Rif.:* J.-P. Luminet, A&A 75 (1979), 228.
 - **Espansione senza centro:** su una griglia che si dilata, da qualunque punto tutti gli altri si
   allontanano (v = H d). *Aperto:* il valore di H₀ misurato in modi diversi non torna; indizi (DESI, 2025),
   non ancora una scoperta, che l'energia oscura vari nel tempo.
