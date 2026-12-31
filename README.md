@@ -12,7 +12,10 @@ Un museo interattivo di forme matematiche. Sito statico, nessuna compilazione. S
 - **Geometria e frattali**: Koch, Sierpiński, Cantor, gioco del caos, Mandelbrot e Julia, fibrazione di Hopf;
 - **Matematica computazionale**: immagini come matrici, filtri, SVD, JPEG;
 - **Meccanica quantistica**: pacchetto d’onda di Schrödinger in due dimensioni;
-- **Analisi di Fourier**: epicicli che ricostruiscono un disegno.
+- **Analisi di Fourier**: epicicli che ricostruiscono un disegno;
+- **Grandi idee**: minima azione, il frattale delle radici di ±1, collegare A–A, B–B, C–C stirando il piano,
+  la scala dei primi ricostruita dagli zeri di ζ;
+- **L’universo**: la luce attorno a un buco nero, la ragnatela cosmica.
 
 ## Provarlo in locale
 
@@ -35,7 +38,7 @@ Il sito sarà su `https://corrsimone1-maker.github.io/mathgallerydisimo/`.
 | `index.html`, `styles/main.css` | pagina e stile |
 | `src/app.js` | navigazione, gallerie, miniature |
 | `src/ui/coverflow.js` | galleria orizzontale in prospettiva |
-| `src/museum/` | il portone (con la tassellazione del disco di Poincaré), registro delle sale, copertine, animazione all’ingresso |
+| `src/museum/` | il portone (con la tassellazione del disco di Poincaré), registro delle sale, copertine, animazione all’ingresso (`passage.js`) |
 | `src/dynamics/` | mappa standard e gatto di Arnold: matematica e viste |
 | `src/dynamics/lab.js` | ossatura comune delle opere dinamiche |
 | `src/celestial/` | tre corpi: integratore (`nbody.js`), vista comune (`orbit-lab.js`) e opere |
@@ -47,7 +50,10 @@ Il sito sarà su `https://corrsimone1-maker.github.io/mathgallerydisimo/`.
 | `src/patterns/` | reazione–diffusione di Gray–Scott |
 | `src/quantum/` | Schrödinger 2D con split-step e FFT |
 | `src/fourier/` | coefficienti di Fourier ed epicicli |
+| `src/ideas/` | grandi idee: minima azione, radici di Littlewood, deformazioni del piano, zeri di ζ |
+| `src/universe/` | geodetiche di Schwarzschild e cielo, approssimazione di Zel’dovich |
 | `src/ui/raster.js` | campi scalari su canvas e trascinamento |
+| `src/ui/painting.js` | immagini che si affinano a blocchi mentre si calcolano |
 | `src/computing/` | immagini come matrici: filtri, SVD, DCT e Haar |
 | `src/curves/` | curve piane: catalogo, tracciamento, vista e bitangenti |
 | `src/billiards/` | tavoli, urti in forma chiusa, mappa di Birkhoff e schede |
