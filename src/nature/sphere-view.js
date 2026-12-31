@@ -72,11 +72,12 @@ export class SphereLab extends Lab {
     } else if (i === 3) {
       this.readout.textContent = 'La ciambella si pettina senza problemi: il vento gira ovunque e non si ferma mai.';
     } else {
-      this.zeros = calm(this.field);
+      /* lo zero del ciuffo unico è degenere: Newton non lo tratta bene, ed è noto in forma esatta */
+      this.zeros = i === 2 ? [{ x: [0, 0, -1], index: 2 }] : calm(this.field);
       const up = this.zeros.filter((z) => z.index > 0).length;
       const down = this.zeros.length - up;
       this.readout.textContent = i === 2
-        ? 'Un solo punto di calma, sul retro: un doppio vortice che conta 2. Meno di così non si può.'
+        ? 'Un solo punto di calma, al polo sud: ha indice 2 da solo. Meno di un punto non si può.'
         : `Punti di calma: ${up} in oro (+1)${down ? ` e ${down} selle in azzurro (−1)` : ''}. Somma: ${up - down}.${i === 0 ? ' Premi ancora: il conto torna sempre.' : ''}`;
       if (this.zeros.length) this.face(this.zeros[0].x);
     }

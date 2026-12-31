@@ -672,3 +672,4 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border-radius
 .wrap-rows .chip[hidden], .wrap-rows .slider[hidden] { display: none; }
 .studio.stack .duo-stage { flex-direction: column; }
 .panel--chart { flex: 0.55 1 0; }
+@media (orientation: landscape) and (max-height: 559px) { .studio.stack .duo-stage { flex-direction: row; } }

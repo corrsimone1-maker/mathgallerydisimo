@@ -12,7 +12,7 @@ const SHEET = {
     '<em>La regola</em> (Newton, Raphson, Simpson): <i>z</i> ↦ <i>z</i> − <i>p</i>(<i>z</i>)/<i>p</i>′(<i>z</i>). Vicino a una radice semplice la convergenza è quadratica: le cifre giuste circa raddoppiano a ogni passo.',
     '<em>Il confine.</em> La mappa è razionale sulla sfera di Riemann. Il bordo del bacino di ciascuna radice è lo stesso insieme, l’insieme di Julia: per questo un punto del confine fra due colori tocca anche il terzo.',
     '<em>Non sempre funziona.</em> Per certi polinomi esistono intere zone da cui il metodo non arriva mai a una radice, perché cade su un ciclo attrattivo: <i>z</i><sup>3</sup> − 2<i>z</i> + 2, partendo da 0, salta per sempre fra 0 e 1.',
-    '<em>Una risposta.</em> Hubbard, Schleicher e Sutherland hanno costruito un insieme finito di punti di partenza, dipendente solo dal grado, da cui si trovano di sicuro <b>tutte</b> le radici.',
+    '<em>Una risposta.</em> Hubbard, Schleicher e Sutherland hanno costruito un insieme finito di punti di partenza, dipendente solo dal grado (per radici nel disco unitario), da cui si trovano di sicuro <b>tutte</b> le radici.',
   ],
   refs: [
     'A. Cayley, <i>The Newton–Fourier imaginary problem</i>, Amer. J. Math. 2 (1879), 97.',
@@ -69,7 +69,7 @@ export class NewtonLab extends Lab {
     this.roots = regular(n);
     this.counts.forEach((b, i) => b.setAttribute('aria-pressed', String(i + 3 === n)));
     this.home();
-    this.readout.textContent = 'Sopra: tocca la curva per scegliere da dove partire. Sotto: trascina i pallini, o tocca un punto qualunque.';
+    this.readout.textContent = 'Sulla curva: tocca per scegliere da dove partire. Nel piano: trascina i pallini, o tocca un punto qualunque.';
   }
 
   home() {

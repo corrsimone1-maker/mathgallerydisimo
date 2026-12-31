@@ -99,8 +99,8 @@ export class HypercubeLab extends Lab {
     } else {
       out.textContent = it(v);
       this.readout.textContent = this.mode === 'cross'
-        ? 'Sopra: il piatto vede un poligono che cambia. Sotto: noi vediamo un solido che cambia. È la stessa storia, una dimensione più su.'
-        : 'Sopra: il piatto vede un cerchio che nasce e muore. Sotto: noi vediamo una palla che nasce, cresce e svanisce.';
+        ? 'Il piatto vede un poligono che cambia, noi un solido che cambia. È la stessa storia, una dimensione più su.'
+        : 'Il piatto vede un cerchio che nasce e muore, noi una palla che nasce, cresce e svanisce.';
     }
     this.dirty = true;
   }

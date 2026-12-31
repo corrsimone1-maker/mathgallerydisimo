@@ -6,7 +6,7 @@ import { world, evolve, parse, place, population, PATTERNS } from './life.js';
 const SHEET = {
   title: 'Tre regole',
   challenge: 'Ogni casella è viva o morta. Una morta con <b>esattamente 3</b> vicine vive nasce; una viva con <b>2 o 3</b> vicine sopravvive; tutte le altre muoiono. Disegna qualche cellula col dito e prova a indovinare che cosa ne sarà.',
-  idea: 'Quasi mai si indovina. Cinque cellule messe bene continuano a cambiare per più di mille generazioni. Certe figure camminano (gli <b>alianti</b>), altre ne sparano senza fine (il <b>cannone</b>). Con alianti che si scontrano si costruiscono porte logiche, e quindi un calcolatore.',
+  idea: 'Quasi mai si indovina. Cinque cellule messe bene sul piano infinito continuano a cambiare per più di mille generazioni. Certe figure camminano (gli <b>alianti</b>), altre ne sparano senza fine (il <b>cannone</b>). Con alianti che si scontrano si costruiscono porte logiche, e quindi un calcolatore.',
   hood: [
     '<em>La domanda del premio.</em> Conway offrì 50 dollari a chi trovasse una figura che cresce senza limite: la vinse il gruppo di Gosper nel 1970 con il cannone di alianti.',
     '<em>Indecidibilità.</em> Il gioco della vita è Turing-completo, perciò non esiste un algoritmo che, data una figura qualunque, decida se prima o poi si estingue: è il problema della fermata in un altro vestito.',

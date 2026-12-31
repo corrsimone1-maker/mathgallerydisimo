@@ -11,7 +11,7 @@ const SHEET = {
     '<em>Le soglie.</em> Periodo 2 da <i>r</i> = 3, periodo 4 da 1 + √6 ≈ 3,449, accumulo dei raddoppi a <i>r</i><sub>∞</sub> ≈ 3,5699, nascita del periodo 3 a 1 + √8 ≈ 3,828.',
     '<em>Feigenbaum.</em> Le distanze fra un raddoppio e il successivo si riducono ogni volta di un fattore che tende a δ ≈ 4,669. Lo stesso numero compare in tutta una classe di mappe con un solo massimo quadratico: è <b>universale</b>.',
     '<em>Periodo tre implica caos</em> (Li e Yorke 1975): per una mappa continua di un intervallo, se c’è un’orbita di periodo 3 ce ne sono di ogni periodo. È un caso del teorema di Sharkovskii.',
-    '<em>Mandelbrot.</em> Con il cambio di variabile <i>z</i> = <i>r</i>(½ − <i>x</i>) la mappa diventa <i>z</i><sup>2</sup> + <i>c</i>, con <i>c</i> = (<i>r</i>/2)(1 − <i>r</i>/2): questo diagramma è la fetta reale dell’insieme di Mandelbrot.',
+    '<em>Mandelbrot.</em> Con il cambio di variabile <i>z</i> = <i>r</i>(½ − <i>x</i>) la mappa diventa <i>z</i><sup>2</sup> + <i>c</i>, con <i>c</i> = (<i>r</i>/2)(1 − <i>r</i>/2): questo diagramma racconta che cosa succede lungo l’asse reale dell’insieme di Mandelbrot.',
   ],
   refs: [
     'R. M. May, Nature 261 (1976), 459.',

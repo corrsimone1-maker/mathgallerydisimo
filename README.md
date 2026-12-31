@@ -17,6 +17,10 @@ Un museo interattivo di forme matematiche. Sito statico, nessuna compilazione. S
   la scala dei primi ricostruita dagli zeri di ζ;
 - **L’universo**: la luce attorno a un buco nero, la ragnatela cosmica.
 
+Distribuite fra le sale, le opere «da raccontare»: il girasole e l’angolo aureo, i fiori in coordinate polari e
+di Venere, il frattale di Newton, la mappa logistica, l’ipercubo, la palla pelosa, il gioco della vita,
+l’incendio (percolazione), il contagio, l’interferenza.
+
 ## Provarlo in locale
 
 ```bash
@@ -50,6 +54,7 @@ Il sito sarà su `https://corrsimone1-maker.github.io/mathgallerydisimo/`.
 | `src/patterns/` | reazione–diffusione di Gray–Scott |
 | `src/quantum/` | Schrödinger 2D con split-step e FFT |
 | `src/fourier/` | coefficienti di Fourier ed epicicli |
+| `src/nature/` | girasole, rose, Newton, mappa logistica, ipercubo, sfera, vita, incendio, onde, contagio: matematica e viste |
 | `src/ideas/` | grandi idee: minima azione, radici di Littlewood, deformazioni del piano, zeri di ζ |
 | `src/universe/` | geodetiche di Schwarzschild e cielo, approssimazione di Zel’dovich |
 | `src/ui/raster.js` | campi scalari su canvas e trascinamento |
