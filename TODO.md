@@ -40,6 +40,61 @@ chiaramente che cosa è dimostrato, che cosa è osservato e che cosa è aperto.
 - **C'è sempre un punto della Terra senza vento** (teorema della palla pelosa) e **due punti antipodali con
   la stessa temperatura e pressione** (Borsuk–Ulam), da toccare su un globo.
 
+### Nuove idee di Simo (31/12/2026)
+
+Stesso criterio: una domanda da bar, l'animazione che risponde, qualcosa da toccare. Dove il tema c'era già,
+qui sotto c'è il modo nuovo di raccontarlo (le voci tecniche delle sezioni C restano come «sotto il cofano»).
+
+- **Il girasole** (filotassi, angolo aureo, Fibonacci, spirali): «di quanto deve girare la pianta prima del
+  seme successivo?». Si muove l'angolo, i semi si ammassano in raggi; a 137,5° si incastrano; si accendono le
+  spirali e si contano (numeri di Fibonacci). *Rif.:* H. Vogel, Math. Biosci. 44 (1979), 179;
+  S. Douady, Y. Couder, Phys. Rev. Lett. 68 (1992), 2098.
+- **Fiori con una formula** (coordinate polari, curva di rose): una lancetta che gira e intanto si allunga e si
+  accorcia disegna il fiore, r = cos(kθ); quanti petali? Con k = n/d, e le rose di Maurer. Collegare alla rosa
+  di Venere. *Rif.:* P. M. Maurer, Amer. Math. Monthly 94 (1987), 631.
+- **Un mondo dove c'è più spazio** (geometria iperbolica): si cammina trascinando il disco di Poincaré (la
+  tassellazione del portone diventa esplorabile); triangoli con somma degli angoli < 180°; cerchi la cui
+  lunghezza cresce esponenzialmente.
+- **Tappezzare il piano** (tassellazioni): disegni un segno e si ripete secondo uno dei 17 gruppi di simmetria
+  del piano; poi Penrose e il «cappello», la tessera che tassella solo in modo aperiodico.
+  *Rif.:* D. Smith, J. S. Myers, C. S. Kaplan, C. Goodman-Strauss, Combinatorial Theory 4(1) (2024).
+- **Dove ti portano le tangenti?** (frattale di Newton): prima il metodo sulla retta reale, passo per passo;
+  poi il piano colorato secondo la radice raggiunta; si trascinano le radici.
+  *Rif.:* J. Hubbard, D. Schleicher, S. Sutherland, Invent. Math. 146 (2001), 1.
+- **I conigli che impazziscono** (diagramma di biforcazione): una popolazione anno per anno, si alza la
+  fertilità: equilibrio, poi 2, 4, 8 valori, poi caos; il diagramma si disegna da solo; zoom e costante di
+  Feigenbaum; legame con Mandelbrot. *Rif.:* R. May, Nature 261 (1976), 459.
+- **Due sassi nello stagno** (interferenza): onde da due sorgenti che si sommano; le linee di quiete; si
+  spostano le sorgenti; il passaggio a luce e suono (cuffie antirumore).
+- **Di più sui fluidi:** vortici puntiformi che danzano (sistema hamiltoniano; «leapfrogging» di due coppie),
+  instabilità di Kelvin–Helmholtz (le nuvole a onda), Rayleigh–Taylor (l'inchiostro che cade nell'acqua);
+  nella scheda il problema aperto di Navier–Stokes. *Rif.:* H. Aref, J. Math. Phys. 48 (2007), 065401.
+- **PDE:** «perché non si può *s*-mescolare il caffè?»: il calore liscia tutto e non torna indietro
+  (problema mal posto), l'onda invece conserva e si può far tornare; stessa condizione iniziale, due destini,
+  disegnata col dito.
+- **Game of Life:** si disegnano cellule col dito; alianti, cannoni, una macchina che calcola. «Quattro righe di
+  regole: che cosa può succedere?» Indecidibilità nella scheda.
+- **L'incendio nel bosco** (percolazione): si sceglie quanto è fitto il bosco e si accende un lato: il fuoco
+  arriva dall'altra parte? Sotto ≈ 0,5927 quasi mai, sopra quasi sempre.
+- **Perché il leopardo ha le macchie?** (reazione–diffusione): la sala IV ha già Gray–Scott; qui la domanda è
+  biologica: stessa equazione su pancia (macchie) e coda sottile (strisce). *Rif.:* A. M. Turing, Phil. Trans.
+  R. Soc. B 237 (1952), 37; S. Kondo, R. Asai, Nature 376 (1995), 765.
+- **Il contagio in una stanza** (modelli di malattie, SIR): puntini che si incontrano e la curva che sale;
+  R₀, distanziamento, vaccini, soglia 1 − 1/R₀. *Rif.:* W. O. Kermack, A. G. McKendrick, Proc. R. Soc. A 115
+  (1927), 700.
+- **Pettinare il mondo** (teorema della palla pelosa): si pettina una sfera col dito, resta sempre un ciuffo;
+  lo stesso per il vento sul globo; la ciambella invece si pettina.
+- **Perché l'aereo per New York passa così a nord?** (geodetiche): globo da ruotare, rotta «dritta sulla
+  carta» contro arco di cerchio massimo; poi la formica sul cono e sul toro; poi l'ellissoide di Jacobi.
+- **Il suono di un buco nero** (analisi e geometria): l'imbuto di Flamm; due buchi neri si fondono e il
+  risultato «rintocca» (modi quasi-normali); nella scheda la stabilità: Schwarzschild (Dafermos, Holzegel,
+  Rodnianski, Taylor, arXiv:2104.08222) e Kerr lentamente rotante (Giorgi, Klainerman, Szeftel,
+  arXiv:2205.14808); il caso generale di Kerr è aperto.
+- **La quarta dimensione:** dal quadrato al cubo all'ipercubo trascinando; l'ipercubo che ruota; una
+  ipersfera e un ipercubo che attraversano il nostro spazio a fette, come in Flatlandia.
+- **Musica, raccontata così:** «perché i tasti del piano sono 12?»: impili quinte su una spirale, non si chiude
+  mai (comma pitagorico, con l'audio); si sente la differenza. Il resto è nel blocco 15.
+
 ## A. Modifiche richieste all'app (priorità)
 
 - **Tutto più elegante e premium**: la direzione scelta è «Notte» (quella online). Restano
