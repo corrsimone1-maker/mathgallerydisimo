@@ -12,7 +12,12 @@ import { GOLDEN, seed } from '../nature/sunflower.js';
 import { solve, regular } from '../nature/newton.js';
 import { attractor } from '../nature/logistic.js';
 import { cube, rotate } from '../nature/hypercube.js';
-import { oneTuft, fibonacciSphere } from '../nature/sphere.js';
+import { oneTuft, fibonacciSphere, random } from '../nature/sphere.js';
+import { world, evolve, parse, place, PATTERNS } from '../nature/life.js';
+import { forest, burn } from '../nature/fire.js';
+import { phasor } from '../nature/waves.js';
+import { town, advance, counts, SICK } from '../nature/epidemic.js';
+import { maurer } from '../nature/roses.js';
 
 function surface(width, height) {
   const canvas = document.createElement('canvas');
@@ -616,5 +621,84 @@ export function drawHairyBall(width = 440, height = 500) {
       x = next;
     }
   }
+  return canvas.toDataURL('image/png');
+}
+
+const source = (seed) => {
+  const next = random(seed);
+  return () => (next() + 1) / 2;
+};
+
+/** Il cannone di alianti dopo qualche giro. */
+export function drawLife(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const w = place(world(60, 68), parse(PATTERNS['Cannone di alianti']), 8, 12);
+  for (let i = 0; i < 138; i++) evolve(w);
+  const cell = width / 50;
+  g.fillStyle = '#ead7a6';
+  w.cells.forEach((c, i) => c && g.fillRect(((i % w.width) - 4) * cell, (Math.floor(i / w.width) - 6) * cell + 40, cell - 1.5, cell - 1.5));
+  return canvas.toDataURL('image/png');
+}
+
+/** Un incendio a metà strada. */
+export function drawFire(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const f = forest(50, 56, 0.64, source(8));
+  const { time, turns } = burn(f);
+  const cell = width / 50;
+  f.trees.forEach((tree, i) => {
+    if (!tree) return;
+    const age = time[i] < 0 ? -1 : turns * 0.5 - time[i];
+    g.fillStyle = age < 0 ? '#3f6e52' : age < 5 ? '#ffd873' : age < 14 ? '#e0662f' : '#7a2f24';
+    g.fillRect((i % 50) * cell, Math.floor(i / 50) * cell, cell - 1, cell - 1);
+  });
+  return canvas.toDataURL('image/png');
+}
+
+/** Due sorgenti in fase. */
+export function drawWaves(width = 220, height = 250) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const image = g.createImageData(width, height);
+  const sources = [{ x: width * 0.36, y: height * 0.62, phase: 0 }, { x: width * 0.64, y: height * 0.62, phase: 0 }];
+  for (let j = 0; j < height; j++) {
+    for (let i = 0; i < width; i++) {
+      const u = Math.max(-1, Math.min(1, phasor(i, j, sources, 20)[0] / 1.3));
+      const end = u > 0 ? [240, 220, 165] : [52, 120, 190];
+      const o = 4 * (j * width + i);
+      [12, 20, 40].forEach((base, c) => (image.data[o + c] = base + (end[c] - base) * Math.abs(u)));
+      image.data[o + 3] = 255;
+    }
+  }
+  g.putImageData(image, 0, 0);
+  return canvas.toDataURL('image/png');
+}
+
+/** La stanza nel mezzo del contagio. */
+export function drawEpidemic(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const t = town({ height: height / width }, source(5));
+  for (let i = 0; i < 400 && counts(t)[SICK] < 90; i++) advance(t, 0.033);
+  for (const p of t.people) {
+    g.fillStyle = ['#7ea6d8', '#ff7a59', '#77798a', '#7fc8a0'][p.state];
+    g.beginPath();
+    g.arc(p.x * (width - 20) + 10, p.y * (width - 20) + 10, p.state === SICK ? 7 : 5, 0, 2 * Math.PI);
+    g.fill();
+  }
+  return canvas.toDataURL('image/png');
+}
+
+/** Una rosa di Maurer. */
+export function drawMaurer(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  g.strokeStyle = 'rgba(234,215,166,0.65)';
+  g.lineWidth = 1;
+  g.beginPath();
+  for (const [x, y] of maurer(6, 71)) g.lineTo(width / 2 + x * width * 0.45, height / 2 - y * width * 0.45);
+  g.stroke();
   return canvas.toDataURL('image/png');
 }

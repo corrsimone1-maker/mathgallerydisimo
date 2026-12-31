@@ -2,7 +2,7 @@
  * Il registro del museo: ogni sala è una voce. Per aprire un nuovo padiglione basta
  * passare open a true, dargli una route e un modulo di vista (vedi CLAUDE.md).
  */
-import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels, drawSunflower, drawNewton, drawLogistic, drawHypercube, drawHairyBall } from './covers.js';
+import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels, drawSunflower, drawNewton, drawLogistic, drawHypercube, drawHairyBall, drawLife, drawFire, drawWaves, drawEpidemic, drawMaurer } from './covers.js';
 
 export const HALLS = [
   {
@@ -237,6 +237,22 @@ export const CELESTIAL = [
 /** Le opere della sala di meccanica statistica. */
 export const STATISTICAL = [
   {
+    id: 'incendio',
+    title: 'L’incendio nel bosco',
+    formula: '<i>p<sub>c</sub></i> ≈ 0,5927',
+    blurb: 'Un albero in più, e il fuoco attraversa tutto.',
+    open: true,
+    draw: drawFire,
+  },
+  {
+    id: 'contagio',
+    title: 'Il contagio',
+    formula: '<i>R</i> &gt; 1 oppure &lt; 1',
+    blurb: 'Appiattire la curva, e quanti vaccini servono.',
+    open: true,
+    draw: drawEpidemic,
+  },
+  {
     id: 'fput',
     title: 'Fermi–Pasta–Ulam',
     formula: '<i>r</i> + α<i>r</i><sup>2</sup> + β<i>r</i><sup>3</sup>',
@@ -272,6 +288,14 @@ export const STATISTICAL = [
 
 /** Le opere della sala dei fluidi. */
 export const FLUIDS = [
+  {
+    id: 'stagno',
+    title: 'Due sassi nello stagno',
+    formula: '<i>u</i> = <i>u</i><sub>1</sub> + <i>u</i><sub>2</sub>',
+    blurb: 'Onda più onda, e in certi punti non si muove niente.',
+    open: true,
+    draw: drawWaves,
+  },
   {
     id: 'scia',
     title: 'Scia di von Kármán',
@@ -352,6 +376,7 @@ export const FRACTALS = [
 
 /** Le opere della sala di matematica computazionale. */
 export const COMPUTING = [
+  { id: 'vita', title: 'Il gioco della vita', formula: 'tre regole', blurb: 'Disegna cellule e guarda cosa combinano.', open: true, draw: drawLife },
   { id: 'matrice', title: 'Un’immagine è una matrice', formula: '<i>A</i> = (<i>a<sub>ij</sub></i>)', blurb: 'Disegna col dito e guarda i numeri.', open: true, draw: drawPixels },
   { id: 'filtri', title: 'Filtri', formula: '<i>b</i> = <i>k</i> ∗ <i>a</i>', blurb: 'Nove pesi per sfocare, affilare, trovare i contorni.', open: true, draw: () => 'assets/covers/filtri.png' },
   { id: 'svd', title: 'Compressione con la SVD', formula: '<i>A</i> ≈ Σ σ<sub><i>r</i></sub> <i>u<sub>r</sub> v<sub>r</sub></i><sup>T</sup>', blurb: 'La stessa casa con pochi strati.', open: true, draw: () => 'assets/covers/svd.png' },
@@ -384,6 +409,14 @@ export const FOURIER = [
 
 /** Le opere della sala «Grandi idee». */
 export const IDEAS = [
+  {
+    id: 'rose',
+    title: 'Fiori con una formula',
+    formula: '<i>r</i> = cos(<i>kθ</i>)',
+    blurb: 'Petali in coordinate polari, e il fiore che disegna Venere.',
+    open: true,
+    draw: drawMaurer,
+  },
   {
     id: 'girasole',
     title: 'Il girasole',

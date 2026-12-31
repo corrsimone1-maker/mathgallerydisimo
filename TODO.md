@@ -35,41 +35,27 @@ chiaramente che cosa è dimostrato, che cosa è osservato e che cosa è aperto.
 - **Il Sistema Solare resterà così?** Tanti futuri quasi identici di Mercurio che si separano. *Aperto in senso
   probabilistico;* legame con il teorema di Arnold (KAM), che non copre il sistema reale.
   - *Rif.:* J. Laskar, M. Gastineau, Nature 459 (2009), 817.
-- **La rosa di Venere:** il segmento Terra–Venere, tracciato nel tempo, disegna un fiore a cinque petali
-  (8 anni terrestri ≈ 13 di Venere; quasi, non esattamente).
 
 ### Nuove idee di Simo (31/12/2026)
 
 Stesso criterio: una domanda da bar, l'animazione che risponde, qualcosa da toccare. Dove il tema c'era già,
 qui sotto c'è il modo nuovo di raccontarlo (le voci tecniche delle sezioni C restano come «sotto il cofano»).
 
-- **Fiori con una formula** (coordinate polari, curva di rose): una lancetta che gira e intanto si allunga e si
-  accorcia disegna il fiore, r = cos(kθ); quanti petali? Con k = n/d, e le rose di Maurer. Collegare alla rosa
-  di Venere. *Rif.:* P. M. Maurer, Amer. Math. Monthly 94 (1987), 631.
 - **Un mondo dove c'è più spazio** (geometria iperbolica): si cammina trascinando il disco di Poincaré (la
   tassellazione del portone diventa esplorabile); triangoli con somma degli angoli < 180°; cerchi la cui
   lunghezza cresce esponenzialmente.
 - **Tappezzare il piano** (tassellazioni): disegni un segno e si ripete secondo uno dei 17 gruppi di simmetria
   del piano; poi Penrose e il «cappello», la tessera che tassella solo in modo aperiodico.
   *Rif.:* D. Smith, J. S. Myers, C. S. Kaplan, C. Goodman-Strauss, Combinatorial Theory 4(1) (2024).
-- **Due sassi nello stagno** (interferenza): onde da due sorgenti che si sommano; le linee di quiete; si
-  spostano le sorgenti; il passaggio a luce e suono (cuffie antirumore).
 - **Di più sui fluidi:** vortici puntiformi che danzano (sistema hamiltoniano; «leapfrogging» di due coppie),
   instabilità di Kelvin–Helmholtz (le nuvole a onda), Rayleigh–Taylor (l'inchiostro che cade nell'acqua);
   nella scheda il problema aperto di Navier–Stokes. *Rif.:* H. Aref, J. Math. Phys. 48 (2007), 065401.
 - **PDE:** «perché non si può *s*-mescolare il caffè?»: il calore liscia tutto e non torna indietro
   (problema mal posto), l'onda invece conserva e si può far tornare; stessa condizione iniziale, due destini,
   disegnata col dito.
-- **Game of Life:** si disegnano cellule col dito; alianti, cannoni, una macchina che calcola. «Quattro righe di
-  regole: che cosa può succedere?» Indecidibilità nella scheda.
-- **L'incendio nel bosco** (percolazione): si sceglie quanto è fitto il bosco e si accende un lato: il fuoco
-  arriva dall'altra parte? Sotto ≈ 0,5927 quasi mai, sopra quasi sempre.
 - **Perché il leopardo ha le macchie?** (reazione–diffusione): la sala IV ha già Gray–Scott; qui la domanda è
   biologica: stessa equazione su pancia (macchie) e coda sottile (strisce). *Rif.:* A. M. Turing, Phil. Trans.
   R. Soc. B 237 (1952), 37; S. Kondo, R. Asai, Nature 376 (1995), 765.
-- **Il contagio in una stanza** (modelli di malattie, SIR): puntini che si incontrano e la curva che sale;
-  R₀, distanziamento, vaccini, soglia 1 − 1/R₀. *Rif.:* W. O. Kermack, A. G. McKendrick, Proc. R. Soc. A 115
-  (1927), 700.
 - **Perché l'aereo per New York passa così a nord?** (geodetiche): globo da ruotare, rotta «dritta sulla
   carta» contro arco di cerchio massimo; poi la formica sul cono e sul toro; poi l'ellissoide di Jacobi.
 - **Il suono di un buco nero** (analisi e geometria): l'imbuto di Flamm; due buchi neri si fondono e il
@@ -228,8 +214,7 @@ Il testo della sezione C è quello di Simo, lasciato com'è. In questi punti va 
   - *Scheda:* il **Teorema del Limite Centrale** in azione.
 - **Passeggiate aleatorie di Pólya (1D / 2D / 3D):** ricorrenza in $d=1,2$ (ritorno con prob. $1$) e transienza in $d=3$ (prob. di ritorno $\approx 0.3405$).
   - *Scheda:* il detto di Kakutani ("un ubriaco torna sempre a casa, un uccello ubriaco può perdersi per sempre").
-- **Percolazione su griglia 2D:** di legame ($p_c = 1/2$ esatta) e di sito ($p_c \approx 0.5927$).
-  - *Scheda:* la nascita improvvisa del cluster gigante attorno alla soglia critica.
+- **Percolazione di legame** ($p_c = 1/2$ esatta) accanto a quella di sito, che c'è già («L'incendio nel bosco»).
 - **Paradosso di Bertrand:** confronto visivo dei 3 metodi di scelta della corda casuale ($1/3$, $1/2$, $1/4$).
   - *Scheda:* perché "a caso" nel continuo richiede di fissare la misura di probabilità.
 - **Catene di Markov:** evoluzione verso la distribuzione stazionaria $\pi$, *mixing time* e stati assorbenti.
