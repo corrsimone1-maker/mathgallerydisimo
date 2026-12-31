@@ -54,9 +54,6 @@ qui sotto c'è il modo nuovo di raccontarlo (le voci tecniche delle sezioni C re
 - **Tappezzare il piano** (tassellazioni): disegni un segno e si ripete secondo uno dei 17 gruppi di simmetria
   del piano; poi Penrose e il «cappello», la tessera che tassella solo in modo aperiodico.
   *Rif.:* D. Smith, J. S. Myers, C. S. Kaplan, C. Goodman-Strauss, Combinatorial Theory 4(1) (2024).
-- **Dove ti portano le tangenti?** (frattale di Newton): prima il metodo sulla retta reale, passo per passo;
-  poi il piano colorato secondo la radice raggiunta; si trascinano le radici.
-  *Rif.:* J. Hubbard, D. Schleicher, S. Sutherland, Invent. Math. 146 (2001), 1.
 - **I conigli che impazziscono** (diagramma di biforcazione): una popolazione anno per anno, si alza la
   fertilità: equilibrio, poi 2, 4, 8 valori, poi caos; il diagramma si disegna da solo; zoom e costante di
   Feigenbaum; legame con Mandelbrot. *Rif.:* R. May, Nature 261 (1976), 459.

@@ -9,6 +9,7 @@ import { twoSoliton } from '../statmech/kdv.js';
 import { HEIGHT, TRIANGLE, SIERPINSKI, words, koch, GAMES, choose, apply } from '../fractals/fractals.js';
 import { scene } from '../computing/image.js';
 import { GOLDEN, seed } from '../nature/sunflower.js';
+import { solve, regular } from '../nature/newton.js';
 
 function surface(width, height) {
   const canvas = document.createElement('canvas');
@@ -525,5 +526,25 @@ export function drawSunflower(width = 440, height = 500) {
     g.arc(width / 2 + x * k, height / 2 - y * k, k * (0.62 + 0.16 * u), 0, 2 * Math.PI);
     g.fill();
   }
+  return canvas.toDataURL('image/png');
+}
+
+/** I bacini del metodo di Newton per z³ = 1. */
+export function drawNewton(width = 220, height = 250) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const image = g.createImageData(width, height);
+  const colours = [[226, 184, 102], [79, 134, 198], [190, 96, 104]];
+  const roots = regular(3);
+  for (let j = 0; j < height; j++) {
+    for (let i = 0; i < width; i++) {
+      const { root, steps } = solve([((i - width / 2) * 3) / width, ((height / 2 - j) * 3) / width], roots);
+      const shade = root < 0 ? 0 : Math.max(0.22, 1 - steps / 22);
+      const o = 4 * (j * width + i);
+      for (let c = 0; c < 3; c++) image.data[o + c] = 10 + ((colours[root]?.[c] ?? 10) - 10) * shade;
+      image.data[o + 3] = 255;
+    }
+  }
+  g.putImageData(image, 0, 0);
   return canvas.toDataURL('image/png');
 }

@@ -2,7 +2,7 @@
  * Il registro del museo: ogni sala è una voce. Per aprire un nuovo padiglione basta
  * passare open a true, dargli una route e un modulo di vista (vedi CLAUDE.md).
  */
-import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels, drawSunflower } from './covers.js';
+import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels, drawSunflower, drawNewton } from './covers.js';
 
 export const HALLS = [
   {
@@ -284,6 +284,14 @@ export const FLUIDS = [
 
 /** Le opere della sala di geometria e frattali. */
 export const FRACTALS = [
+  {
+    id: 'newton',
+    title: 'Dove portano le tangenti',
+    formula: '<i>z</i> ↦ <i>z</i> − <i>p</i>/<i>p</i>′',
+    blurb: 'Un modo per risolvere le equazioni che, dove è incerto, disegna un merletto.',
+    open: true,
+    draw: drawNewton,
+  },
   {
     id: 'passi',
     title: 'Un passo alla volta',
