@@ -45,10 +45,6 @@ chiaramente che cosa è dimostrato, che cosa è osservato e che cosa è aperto.
 Stesso criterio: una domanda da bar, l'animazione che risponde, qualcosa da toccare. Dove il tema c'era già,
 qui sotto c'è il modo nuovo di raccontarlo (le voci tecniche delle sezioni C restano come «sotto il cofano»).
 
-- **Il girasole** (filotassi, angolo aureo, Fibonacci, spirali): «di quanto deve girare la pianta prima del
-  seme successivo?». Si muove l'angolo, i semi si ammassano in raggi; a 137,5° si incastrano; si accendono le
-  spirali e si contano (numeri di Fibonacci). *Rif.:* H. Vogel, Math. Biosci. 44 (1979), 179;
-  S. Douady, Y. Couder, Phys. Rev. Lett. 68 (1992), 2098.
 - **Fiori con una formula** (coordinate polari, curva di rose): una lancetta che gira e intanto si allunga e si
   accorcia disegna il fiore, r = cos(kθ); quanti petali? Con k = n/d, e le rose di Maurer. Collegare alla rosa
   di Venere. *Rif.:* P. M. Maurer, Amer. Math. Monthly 94 (1987), 631.

@@ -8,6 +8,7 @@ import { figureEight, burrau, step as eightStep, EIGHT_PERIOD } from '../celesti
 import { twoSoliton } from '../statmech/kdv.js';
 import { HEIGHT, TRIANGLE, SIERPINSKI, words, koch, GAMES, choose, apply } from '../fractals/fractals.js';
 import { scene } from '../computing/image.js';
+import { GOLDEN, seed } from '../nature/sunflower.js';
 
 function surface(width, height) {
   const canvas = document.createElement('canvas');
@@ -507,6 +508,22 @@ export function drawPixels(width = 440, height = 500) {
     if (k % n < n / 2) continue;
     g.fillStyle = v > 130 ? '#0a0e1c' : '#f1eadb';
     g.fillText(String(v), x + cell / 2, y + cell / 2);
+  }
+  return canvas.toDataURL('image/png');
+}
+
+/** Il girasole: 420 semi all’angolo aureo. */
+export function drawSunflower(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const k = (width / 2 - 26) / Math.sqrt(420);
+  for (let n = 1; n <= 420; n++) {
+    const [x, y] = seed(n, GOLDEN);
+    const u = n / 420;
+    g.fillStyle = `hsl(${34 + 16 * u}, ${62 + 16 * u}%, ${38 + 36 * u}%)`;
+    g.beginPath();
+    g.arc(width / 2 + x * k, height / 2 - y * k, k * (0.62 + 0.16 * u), 0, 2 * Math.PI);
+    g.fill();
   }
   return canvas.toDataURL('image/png');
 }

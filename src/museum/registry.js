@@ -2,7 +2,7 @@
  * Il registro del museo: ogni sala è una voce. Per aprire un nuovo padiglione basta
  * passare open a true, dargli una route e un modulo di vista (vedi CLAUDE.md).
  */
-import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels } from './covers.js';
+import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels, drawSunflower } from './covers.js';
 
 export const HALLS = [
   {
@@ -352,6 +352,14 @@ export const FOURIER = [
 
 /** Le opere della sala «Grandi idee». */
 export const IDEAS = [
+  {
+    id: 'girasole',
+    title: 'Il girasole',
+    formula: '137,5° · 8, 13, 21, 34…',
+    blurb: 'Di quanto deve girare una pianta fra un seme e l’altro?',
+    open: true,
+    draw: drawSunflower,
+  },
   {
     id: 'azione',
     title: 'La strada che la natura sceglie',

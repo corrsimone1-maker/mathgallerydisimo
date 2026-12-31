@@ -665,3 +665,9 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border-radius
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .plus-body { transform: rotateX(12deg) rotateY(-24deg); }
 }
+
+/* opere con molte scelte: i pulsanti vanno a capo; il grafico di servizio resta basso */
+.wrap-rows .row { flex-wrap: wrap; }
+.panel--slim { flex: 0.34 1 0; }
+.wrap-rows .chip[hidden], .wrap-rows .slider[hidden] { display: none; }
+.studio.stack .duo-stage { flex-direction: column; }
