@@ -11,6 +11,7 @@ import { scene } from '../computing/image.js';
 import { GOLDEN, seed } from '../nature/sunflower.js';
 import { solve, regular } from '../nature/newton.js';
 import { attractor } from '../nature/logistic.js';
+import { cube, rotate } from '../nature/hypercube.js';
 
 function surface(width, height) {
   const canvas = document.createElement('canvas');
@@ -558,6 +559,30 @@ export function drawLogistic(width = 440, height = 500) {
   for (let i = 20; i < width - 20; i++) {
     const r = 2.8 + (1.2 * (i - 20)) / (width - 40);
     for (const x of attractor(r, 260)) g.fillRect(i, height - 40 - x * (height - 80), 1, 1);
+  }
+  return canvas.toDataURL('image/png');
+}
+
+/** Un ipercubo in prospettiva: il cubo dentro il cubo. */
+export function drawHypercube(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const { vertices, edges } = cube(4);
+  const points = vertices.map((v) => {
+    const w = v[3];
+    let p = v.slice(0, 3).map((c) => (c * 3.2) / (3.2 - w));
+    p = rotate(rotate(p, 0, 2, 0.55), 1, 2, 0.32);
+    const k = (width * 0.155 * 6) / (6 - p[2]);
+    return [width / 2 + p[0] * k, height / 2 - p[1] * k, w];
+  });
+  g.lineWidth = 2.4;
+  for (const [a, b] of edges) {
+    const w = points[a][2] + points[b][2];
+    g.strokeStyle = w > 0 ? '#ead7a6' : w < 0 ? '#6eb4eb' : 'rgba(200,205,215,0.55)';
+    g.beginPath();
+    g.moveTo(points[a][0], points[a][1]);
+    g.lineTo(points[b][0], points[b][1]);
+    g.stroke();
   }
   return canvas.toDataURL('image/png');
 }

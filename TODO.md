@@ -80,8 +80,6 @@ qui sotto c'è il modo nuovo di raccontarlo (le voci tecniche delle sezioni C re
   risultato «rintocca» (modi quasi-normali); nella scheda la stabilità: Schwarzschild (Dafermos, Holzegel,
   Rodnianski, Taylor, arXiv:2104.08222) e Kerr lentamente rotante (Giorgi, Klainerman, Szeftel,
   arXiv:2205.14808); il caso generale di Kerr è aperto.
-- **La quarta dimensione:** dal quadrato al cubo all'ipercubo trascinando; l'ipercubo che ruota; una
-  ipersfera e un ipercubo che attraversano il nostro spazio a fette, come in Flatlandia.
 - **Musica, raccontata così:** «perché i tasti del piano sono 12?»: impili quinte su una spirale, non si chiude
   mai (comma pitagorico, con l'audio); si sente la differenza. Il resto è nel blocco 15.
 
