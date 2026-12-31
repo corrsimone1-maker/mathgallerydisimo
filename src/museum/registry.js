@@ -2,7 +2,7 @@
  * Il registro del museo: ogni sala è una voce. Per aprire un nuovo padiglione basta
  * passare open a true, dargli una route e un modulo di vista (vedi CLAUDE.md).
  */
-import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels, drawSunflower, drawNewton, drawLogistic, drawHypercube } from './covers.js';
+import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels, drawSunflower, drawNewton, drawLogistic, drawHypercube, drawHairyBall } from './covers.js';
 
 export const HALLS = [
   {
@@ -292,6 +292,14 @@ export const FLUIDS = [
 
 /** Le opere della sala di geometria e frattali. */
 export const FRACTALS = [
+  {
+    id: 'pettine',
+    title: 'Pettinare il mondo',
+    formula: 'Σ indici = 2',
+    blurb: 'Sulla Terra c’è sempre un posto senza vento. E due antipodi con lo stesso tempo.',
+    open: true,
+    draw: drawHairyBall,
+  },
   {
     id: 'ipercubo',
     title: 'La quarta dimensione',

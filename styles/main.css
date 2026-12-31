@@ -671,3 +671,4 @@ input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border-radius
 .panel--slim { flex: 0.34 1 0; }
 .wrap-rows .chip[hidden], .wrap-rows .slider[hidden] { display: none; }
 .studio.stack .duo-stage { flex-direction: column; }
+.panel--chart { flex: 0.55 1 0; }

@@ -37,8 +37,6 @@ chiaramente che cosa è dimostrato, che cosa è osservato e che cosa è aperto.
   - *Rif.:* J. Laskar, M. Gastineau, Nature 459 (2009), 817.
 - **La rosa di Venere:** il segmento Terra–Venere, tracciato nel tempo, disegna un fiore a cinque petali
   (8 anni terrestri ≈ 13 di Venere; quasi, non esattamente).
-- **C'è sempre un punto della Terra senza vento** (teorema della palla pelosa) e **due punti antipodali con
-  la stessa temperatura e pressione** (Borsuk–Ulam), da toccare su un globo.
 
 ### Nuove idee di Simo (31/12/2026)
 
@@ -72,8 +70,6 @@ qui sotto c'è il modo nuovo di raccontarlo (le voci tecniche delle sezioni C re
 - **Il contagio in una stanza** (modelli di malattie, SIR): puntini che si incontrano e la curva che sale;
   R₀, distanziamento, vaccini, soglia 1 − 1/R₀. *Rif.:* W. O. Kermack, A. G. McKendrick, Proc. R. Soc. A 115
   (1927), 700.
-- **Pettinare il mondo** (teorema della palla pelosa): si pettina una sfera col dito, resta sempre un ciuffo;
-  lo stesso per il vento sul globo; la ciambella invece si pettina.
 - **Perché l'aereo per New York passa così a nord?** (geodetiche): globo da ruotare, rotta «dritta sulla
   carta» contro arco di cerchio massimo; poi la formica sul cono e sul toro; poi l'ellissoide di Jacobi.
 - **Il suono di un buco nero** (analisi e geometria): l'imbuto di Flamm; due buchi neri si fondono e il

@@ -12,6 +12,7 @@ import { GOLDEN, seed } from '../nature/sunflower.js';
 import { solve, regular } from '../nature/newton.js';
 import { attractor } from '../nature/logistic.js';
 import { cube, rotate } from '../nature/hypercube.js';
+import { oneTuft, fibonacciSphere } from '../nature/sphere.js';
 
 function surface(width, height) {
   const canvas = document.createElement('canvas');
@@ -583,6 +584,37 @@ export function drawHypercube(width = 440, height = 500) {
     g.moveTo(points[a][0], points[a][1]);
     g.lineTo(points[b][0], points[b][1]);
     g.stroke();
+  }
+  return canvas.toDataURL('image/png');
+}
+
+/** Una sfera pettinata con un solo ciuffo. */
+export function drawHairyBall(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const R = width * 0.42;
+  g.lineCap = 'round';
+  g.lineWidth = 1.5;
+  /* si guarda dal polo sud, dove sta il ciuffo, un po’ inclinato */
+  const view = ([x, y, z]) => [y, x * 0.87 + z * 0.5, -z * 0.87 + x * 0.5];
+  for (let x of fibonacciSphere(1100)) {
+    for (let i = 0; i < 9; i++) {
+      const v = oneTuft(x);
+      const speed = Math.hypot(...v);
+      const p = x.map((c, j) => c + (speed ? (0.012 * v[j]) / Math.sqrt(speed) : 0));
+      const n = Math.hypot(...p);
+      const next = p.map((c) => c / n);
+      const [a, b, depth] = view(x);
+      const [c, d] = view(next);
+      if (depth > 0) {
+        g.strokeStyle = `rgba(241,234,219,${(0.15 + 0.7 * depth) * ((i + 1) / 9)})`;
+        g.beginPath();
+        g.moveTo(width / 2 + a * R, height / 2 - b * R);
+        g.lineTo(width / 2 + c * R, height / 2 - d * R);
+        g.stroke();
+      }
+      x = next;
+    }
   }
   return canvas.toDataURL('image/png');
 }
