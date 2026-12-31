@@ -29,10 +29,6 @@ chiaramente che cosa è dimostrato, che cosa è osservato e che cosa è aperto.
 - **Che forma ha l'universo?** Si vola dentro un 3-toro e si vedono le proprie copie in tutte le direzioni,
   poi altre forme. *Aperto:* la topologia dell'universo non è nota.
   - *Rif.:* Y. Akrami et al. (COMPACT), Phys. Rev. Lett. 132 (2024), 171501 (arXiv:2210.11426).
-- **La ragnatela cosmica:** punti lanciati in linea retta che si addensano in filamenti e nodi
-  (approssimazione di Zel'dovich); le pieghe sono singolarità di mappe lagrangiane.
-  - *Rif.:* Ya. B. Zel'dovich, A&A 5 (1970), 84; V. I. Arnold, S. F. Shandarin, Ya. B. Zel'dovich,
-    Geophys. Astrophys. Fluid Dyn. 20 (1982), 111.
 - **Espansione senza centro:** su una griglia che si dilata, da qualunque punto tutti gli altri si
   allontanano (v = H d). *Aperto:* il valore di H₀ misurato in modi diversi non torna; indizi (DESI, 2025),
   non ancora una scoperta, che l'energia oscura vari nel tempo.

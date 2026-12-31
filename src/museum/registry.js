@@ -396,4 +396,12 @@ export const UNIVERSE = [
     open: true,
     draw: () => 'assets/covers/buconero.png',
   },
+  {
+    id: 'ragnatela',
+    title: 'La ragnatela cosmica',
+    formula: 'x = q + D ψ(q)',
+    blurb: 'Materia quasi uniforme che, andando dritta, diventa filamenti e nodi',
+    open: true,
+    draw: () => 'assets/covers/ragnatela.png',
+  },
 ];
