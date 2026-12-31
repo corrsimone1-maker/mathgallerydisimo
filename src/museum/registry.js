@@ -2,7 +2,7 @@
  * Il registro del museo: ogni sala è una voce. Per aprire un nuovo padiglione basta
  * passare open a true, dargli una route e un modulo di vista (vedi CLAUDE.md).
  */
-import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels, drawSunflower, drawNewton } from './covers.js';
+import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels, drawSunflower, drawNewton, drawLogistic } from './covers.js';
 
 export const HALLS = [
   {
@@ -108,6 +108,14 @@ export const HALLS = [
 
 /** Le opere della sala dei sistemi dinamici: card rettangolari, come nella galleria delle superfici. */
 export const DYNAMICS = [
+  {
+    id: 'conigli',
+    title: 'I conigli che impazziscono',
+    formula: '<i>x</i>′ = <i>r x</i> (1 − <i>x</i>)',
+    blurb: 'Una regola di una riga, e a un certo punto il futuro diventa imprevedibile.',
+    open: true,
+    draw: drawLogistic,
+  },
   {
     id: 'standard',
     title: 'Mappa standard',

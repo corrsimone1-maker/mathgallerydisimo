@@ -54,9 +54,6 @@ qui sotto c'è il modo nuovo di raccontarlo (le voci tecniche delle sezioni C re
 - **Tappezzare il piano** (tassellazioni): disegni un segno e si ripete secondo uno dei 17 gruppi di simmetria
   del piano; poi Penrose e il «cappello», la tessera che tassella solo in modo aperiodico.
   *Rif.:* D. Smith, J. S. Myers, C. S. Kaplan, C. Goodman-Strauss, Combinatorial Theory 4(1) (2024).
-- **I conigli che impazziscono** (diagramma di biforcazione): una popolazione anno per anno, si alza la
-  fertilità: equilibrio, poi 2, 4, 8 valori, poi caos; il diagramma si disegna da solo; zoom e costante di
-  Feigenbaum; legame con Mandelbrot. *Rif.:* R. May, Nature 261 (1976), 459.
 - **Due sassi nello stagno** (interferenza): onde da due sorgenti che si sommano; le linee di quiete; si
   spostano le sorgenti; il passaggio a luce e suono (cuffie antirumore).
 - **Di più sui fluidi:** vortici puntiformi che danzano (sistema hamiltoniano; «leapfrogging» di due coppie),

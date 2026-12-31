@@ -10,6 +10,7 @@ import { HEIGHT, TRIANGLE, SIERPINSKI, words, koch, GAMES, choose, apply } from 
 import { scene } from '../computing/image.js';
 import { GOLDEN, seed } from '../nature/sunflower.js';
 import { solve, regular } from '../nature/newton.js';
+import { attractor } from '../nature/logistic.js';
 
 function surface(width, height) {
   const canvas = document.createElement('canvas');
@@ -546,5 +547,17 @@ export function drawNewton(width = 220, height = 250) {
     }
   }
   g.putImageData(image, 0, 0);
+  return canvas.toDataURL('image/png');
+}
+
+/** Il diagramma di biforcazione della mappa logistica. */
+export function drawLogistic(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  g.fillStyle = 'rgba(234,215,166,0.4)';
+  for (let i = 20; i < width - 20; i++) {
+    const r = 2.8 + (1.2 * (i - 20)) / (width - 40);
+    for (const x of attractor(r, 260)) g.fillRect(i, height - 40 - x * (height - 80), 1, 1);
+  }
   return canvas.toDataURL('image/png');
 }
