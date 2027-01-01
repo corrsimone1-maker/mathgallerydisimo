@@ -20,6 +20,8 @@ import { town, advance, counts, SICK } from '../nature/epidemic.js';
 import { maurer } from '../nature/roses.js';
 import { coefficients, synthesize, heat } from '../nature/heatwave.js';
 import { advance as swirl } from '../nature/vortices.js';
+import { LAND } from '../nature/land.js';
+import { vector, greatCircle, rhumb } from '../nature/geodesics.js';
 
 function surface(width, height) {
   const canvas = document.createElement('canvas');
@@ -746,5 +748,43 @@ export function drawVortices(width = 440, height = 500) {
     g.fillStyle = left[i] ? '#78cdb4' : '#ead7a6';
     g.fillRect(width / 2 + x * u - 1.5, height / 2 - y * u - 1.5, 3, 3);
   });
+  return canvas.toDataURL('image/png');
+}
+
+/** Il globo con le due rotte da Roma a New York. */
+export function drawRoute(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const R = width * 0.43;
+  const [lat, lon] = [(46 * Math.PI) / 180, (-32 * Math.PI) / 180];
+  const basis = [
+    [-Math.sin(lon), Math.cos(lon), 0],
+    [-Math.sin(lat) * Math.cos(lon), -Math.sin(lat) * Math.sin(lon), Math.cos(lat)],
+    [Math.cos(lat) * Math.cos(lon), Math.cos(lat) * Math.sin(lon), Math.sin(lat)],
+  ];
+  const line = (points, colour, w) => {
+    g.strokeStyle = colour;
+    g.lineWidth = w;
+    g.beginPath();
+    let down = false;
+    for (const point of points) {
+      const p = vector(point);
+      const [x, y, z] = basis.map((e) => p[0] * e[0] + p[1] * e[1] + p[2] * e[2]);
+      if (z < 0) down = false;
+      else {
+        g[down ? 'lineTo' : 'moveTo'](width / 2 + R * x, height / 2 - R * y);
+        down = true;
+      }
+    }
+    g.stroke();
+  };
+  g.fillStyle = '#10203c';
+  g.beginPath();
+  g.arc(width / 2, height / 2, R, 0, 2 * Math.PI);
+  g.fill();
+  for (const ring of LAND) line(Array.from({ length: ring.length / 2 }, (_, i) => [ring[2 * i + 1] / 10, ring[2 * i] / 10]), 'rgba(150,205,170,0.9)', 2);
+  const [rome, york] = [[41.9, 12.5], [40.71, -74.01]];
+  line(rhumb(rome, york, 80), '#ff7a59', 5);
+  line(greatCircle(rome, york, 80), '#f0cf7a', 5);
   return canvas.toDataURL('image/png');
 }

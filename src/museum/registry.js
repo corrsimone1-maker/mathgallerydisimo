@@ -2,7 +2,7 @@
  * Il registro del museo: ogni sala è una voce. Per aprire un nuovo padiglione basta
  * passare open a true, dargli una route e un modulo di vista (vedi CLAUDE.md).
  */
-import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels, drawSunflower, drawNewton, drawLogistic, drawHypercube, drawHairyBall, drawLife, drawFire, drawWaves, drawEpidemic, drawMaurer, drawHeatWave, drawVortices } from './covers.js';
+import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels, drawSunflower, drawNewton, drawLogistic, drawHypercube, drawHairyBall, drawLife, drawFire, drawWaves, drawEpidemic, drawMaurer, drawHeatWave, drawVortices, drawRoute } from './covers.js';
 
 export const HALLS = [
   {
@@ -472,6 +472,14 @@ export const IDEAS = [
     blurb: 'La scala dei numeri primi ricostruita con le onde degli zeri di ζ: l’ipotesi di Riemann, vista',
     open: true,
     draw: () => 'assets/covers/riemann.png',
+  },
+  {
+    id: 'rotta',
+    title: 'La rotta per New York',
+    formula: '<i>ds</i><sup>2</sup> = <i>dφ</i><sup>2</sup> + cos<sup>2</sup><i>φ</i> <i>dλ</i><sup>2</sup>',
+    blurb: 'Perché l’aereo va verso nord: la strada più breve non è quella dritta sulla carta.',
+    open: true,
+    draw: drawRoute,
   },
 ];
 
