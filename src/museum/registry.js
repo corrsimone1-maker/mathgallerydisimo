@@ -2,7 +2,7 @@
  * Il registro del museo: ogni sala è una voce. Per aprire un nuovo padiglione basta
  * passare open a true, dargli una route e un modulo di vista (vedi CLAUDE.md).
  */
-import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels, drawSunflower, drawNewton, drawLogistic, drawHypercube, drawHairyBall, drawLife, drawFire, drawWaves, drawEpidemic, drawMaurer, drawHeatWave, drawVortices, drawRoute, drawHyperbolic, drawFifths, drawWallpaper } from './covers.js';
+import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels, drawSunflower, drawNewton, drawLogistic, drawHypercube, drawHairyBall, drawLife, drawFire, drawWaves, drawEpidemic, drawMaurer, drawHeatWave, drawVortices, drawRoute, drawHyperbolic, drawFifths, drawWallpaper, drawLeopard } from './covers.js';
 
 export const HALLS = [
   {
@@ -504,6 +504,14 @@ export const IDEAS = [
     blurb: 'La spirale delle quinte non si chiude mai. Si vede, e si sente.',
     open: true,
     draw: drawFifths,
+  },
+  {
+    id: 'leopardo',
+    title: 'Le macchie del leopardo',
+    formula: '<i>u<sub>t</sub></i> = Δ<i>u</i> + γ<i>f</i>(<i>u</i>, <i>v</i>)',
+    blurb: 'Macchie sul dorso, anelli in punta alla coda: la stessa equazione, pelli diverse.',
+    open: true,
+    draw: drawLeopard,
   },
 ];
 

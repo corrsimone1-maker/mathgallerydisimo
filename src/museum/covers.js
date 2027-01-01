@@ -25,6 +25,7 @@ import { vector, greatCircle, rhumb } from '../nature/geodesics.js';
 import { IDENTITY, tiling, paint as paintDisc, translation } from '../nature/hyperbolic.js';
 import { FIFTH } from '../nature/fifths.js';
 import { GROUPS, act, toPlane, toLattice } from '../nature/wallpaper.js';
+import { createPelt } from '../nature/leopard.js';
 
 function surface(width, height) {
   const canvas = document.createElement('canvas');
@@ -861,5 +862,27 @@ export function drawWallpaper(width = 440, height = 500) {
     }
     g.stroke();
   }
+  return canvas.toDataURL('image/png');
+}
+
+/** Un pezzo di pelliccia: macchie di Turing. */
+export function drawLeopard(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const N = 48;
+  const pelt = createPelt({ N, L: N, circumference: () => N, gamma: 0.7, seed: 11 });
+  pelt.step(3500);
+  const tile = surface(N, N);
+  const image = tile.getContext('2d').createImageData(N, N);
+  pelt.u.forEach((value, i) => {
+    const m = Math.max(0, Math.min(1, (value - 1.1) / 0.4));
+    image.data.set([222 - 172 * m, 170 - 140 * m, 90 - 75 * m, 255], 4 * i);
+  });
+  tile.getContext('2d').putImageData(image, 0, 0);
+  const side = width * 0.84;
+  g.beginPath();
+  g.arc(width / 2, height / 2, side / 2, 0, 2 * Math.PI);
+  g.clip();
+  g.drawImage(tile, (width - side) / 2, (height - side) / 2, side, side);
   return canvas.toDataURL('image/png');
 }

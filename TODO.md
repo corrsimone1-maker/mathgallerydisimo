@@ -45,9 +45,6 @@ qui sotto c'è il modo nuovo di raccontarlo (le voci tecniche delle sezioni C re
   solo in modo aperiodico.
   *Rif.:* D. Smith, J. S. Myers, C. S. Kaplan, C. Goodman-Strauss, Combinatorial Theory 4(1) (2024).
 - **Rayleigh–Taylor** (l'inchiostro che cade nell'acqua), accanto ai vortici nella sala dei fluidi.
-- **Perché il leopardo ha le macchie?** (reazione–diffusione): la sala IV ha già Gray–Scott; qui la domanda è
-  biologica: stessa equazione su pancia (macchie) e coda sottile (strisce). *Rif.:* A. M. Turing, Phil. Trans.
-  R. Soc. B 237 (1952), 37; S. Kondo, R. Asai, Nature 376 (1995), 765.
 - **La formica sulle superfici** (geodetiche, dopo la sala della rotta): cono e toro, con Clairaut; poi l'ellissoide di
   Jacobi.
 - **Il suono di un buco nero** (analisi e geometria): l'imbuto di Flamm; due buchi neri si fondono e il
