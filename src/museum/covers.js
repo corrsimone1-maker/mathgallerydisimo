@@ -24,6 +24,7 @@ import { LAND } from '../nature/land.js';
 import { vector, greatCircle, rhumb } from '../nature/geodesics.js';
 import { IDENTITY, tiling, paint as paintDisc, translation } from '../nature/hyperbolic.js';
 import { FIFTH } from '../nature/fifths.js';
+import { GROUPS, act, toPlane, toLattice } from '../nature/wallpaper.js';
 
 function surface(width, height) {
   const canvas = document.createElement('canvas');
@@ -829,6 +830,36 @@ export function drawFifths(width = 440, height = 500) {
     g.beginPath();
     g.arc(...at(k), k === 0 || k === 12 ? 11 : 7, 0, 2 * Math.PI);
     g.fill();
+  }
+  return canvas.toDataURL('image/png');
+}
+
+/** Un ricciolo ripetuto secondo p6m. */
+export function drawWallpaper(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const { basis, ops } = GROUPS.find((group) => group.name === 'p6m');
+  const unit = width / 2.1;
+  const curl = Array.from({ length: 30 }, (_, i) => {
+    const t = i / 29;
+    const r = 0.05 + 0.18 * t;
+    return toLattice(basis, [0.27 + r * Math.cos(5 * t), 0.08 + r * Math.sin(5 * t)]);
+  });
+  g.lineWidth = 2.4;
+  for (const op of ops) {
+    const image = curl.map((p) => act(op, p));
+    const shift = [0, 1].map((k) => Math.floor(image[0][k]));
+    g.strokeStyle = op[0] * op[4] - op[1] * op[3] > 0 ? '#f0cf7a' : '#ff8f66';
+    g.beginPath();
+    for (let m = -3; m <= 3; m++) {
+      for (let n = -3; n <= 3; n++) {
+        image.forEach((p, i) => {
+          const [x, y] = toPlane(basis, [p[0] - shift[0] + m, p[1] - shift[1] + n]);
+          g[i ? 'lineTo' : 'moveTo'](width / 2 + x * unit, height / 2 + y * unit);
+        });
+      }
+    }
+    g.stroke();
   }
   return canvas.toDataURL('image/png');
 }

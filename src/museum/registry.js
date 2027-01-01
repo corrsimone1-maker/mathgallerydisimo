@@ -2,7 +2,7 @@
  * Il registro del museo: ogni sala è una voce. Per aprire un nuovo padiglione basta
  * passare open a true, dargli una route e un modulo di vista (vedi CLAUDE.md).
  */
-import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels, drawSunflower, drawNewton, drawLogistic, drawHypercube, drawHairyBall, drawLife, drawFire, drawWaves, drawEpidemic, drawMaurer, drawHeatWave, drawVortices, drawRoute, drawHyperbolic, drawFifths } from './covers.js';
+import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels, drawSunflower, drawNewton, drawLogistic, drawHypercube, drawHairyBall, drawLife, drawFire, drawWaves, drawEpidemic, drawMaurer, drawHeatWave, drawVortices, drawRoute, drawHyperbolic, drawFifths, drawWallpaper } from './covers.js';
 
 export const HALLS = [
   {
@@ -395,6 +395,14 @@ export const FRACTALS = [
     blurb: 'Il disco di Poincaré: si cammina fra infinite piastrelle a sette lati.',
     open: true,
     draw: drawHyperbolic,
+  },
+  {
+    id: 'parati',
+    title: 'Carta da parati',
+    formula: '17 gruppi',
+    blurb: 'Disegni un segno e si ripete: i modi possibili sono esattamente diciassette.',
+    open: true,
+    draw: drawWallpaper,
   },
 ];
 

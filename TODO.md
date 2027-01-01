@@ -41,8 +41,8 @@ chiaramente che cosa è dimostrato, che cosa è osservato e che cosa è aperto.
 Stesso criterio: una domanda da bar, l'animazione che risponde, qualcosa da toccare. Dove il tema c'era già,
 qui sotto c'è il modo nuovo di raccontarlo (le voci tecniche delle sezioni C restano come «sotto il cofano»).
 
-- **Tappezzare il piano** (tassellazioni): disegni un segno e si ripete secondo uno dei 17 gruppi di simmetria
-  del piano; poi Penrose e il «cappello», la tessera che tassella solo in modo aperiodico.
+- **Tassellare senza ripetersi** (dopo la sala «Carta da parati»): Penrose e il «cappello», la tessera che tassella
+  solo in modo aperiodico.
   *Rif.:* D. Smith, J. S. Myers, C. S. Kaplan, C. Goodman-Strauss, Combinatorial Theory 4(1) (2024).
 - **Rayleigh–Taylor** (l'inchiostro che cade nell'acqua), accanto ai vortici nella sala dei fluidi.
 - **Perché il leopardo ha le macchie?** (reazione–diffusione): la sala IV ha già Gray–Scott; qui la domanda è
