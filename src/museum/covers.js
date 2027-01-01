@@ -23,6 +23,7 @@ import { advance as swirl } from '../nature/vortices.js';
 import { LAND } from '../nature/land.js';
 import { vector, greatCircle, rhumb } from '../nature/geodesics.js';
 import { IDENTITY, tiling, paint as paintDisc, translation } from '../nature/hyperbolic.js';
+import { FIFTH } from '../nature/fifths.js';
 
 function surface(width, height) {
   const canvas = document.createElement('canvas');
@@ -805,5 +806,29 @@ export function drawHyperbolic(width = 440, height = 500) {
   g.beginPath();
   g.arc(width / 2, height / 2, size / 2, 0, 2 * Math.PI);
   g.stroke();
+  return canvas.toDataURL('image/png');
+}
+
+/** La spirale delle quinte. */
+export function drawFifths(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const R = width * 0.44;
+  const at = (k) => {
+    const a = 2 * Math.PI * k * FIFTH - Math.PI / 2;
+    const r = R * (0.25 + 0.75 * (k / 12));
+    return [width / 2 + r * Math.cos(a), height / 2 + r * Math.sin(a)];
+  };
+  g.strokeStyle = '#ff9a6e';
+  g.lineWidth = 3;
+  g.beginPath();
+  for (let i = 0; i <= 12 * 24; i++) g[i ? 'lineTo' : 'moveTo'](...at(i / 24));
+  g.stroke();
+  for (let k = 0; k <= 12; k++) {
+    g.fillStyle = k === 0 || k === 12 ? '#f1eadb' : '#f0cf7a';
+    g.beginPath();
+    g.arc(...at(k), k === 0 || k === 12 ? 11 : 7, 0, 2 * Math.PI);
+    g.fill();
+  }
   return canvas.toDataURL('image/png');
 }

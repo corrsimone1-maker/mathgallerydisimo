@@ -2,7 +2,7 @@
  * Il registro del museo: ogni sala è una voce. Per aprire un nuovo padiglione basta
  * passare open a true, dargli una route e un modulo di vista (vedi CLAUDE.md).
  */
-import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels, drawSunflower, drawNewton, drawLogistic, drawHypercube, drawHairyBall, drawLife, drawFire, drawWaves, drawEpidemic, drawMaurer, drawHeatWave, drawVortices, drawRoute, drawHyperbolic } from './covers.js';
+import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels, drawSunflower, drawNewton, drawLogistic, drawHypercube, drawHairyBall, drawLife, drawFire, drawWaves, drawEpidemic, drawMaurer, drawHeatWave, drawVortices, drawRoute, drawHyperbolic, drawFifths } from './covers.js';
 
 export const HALLS = [
   {
@@ -488,6 +488,14 @@ export const IDEAS = [
     blurb: 'Perché l’aereo va verso nord: la strada più breve non è quella dritta sulla carta.',
     open: true,
     draw: drawRoute,
+  },
+  {
+    id: 'dodici',
+    title: 'Perché dodici tasti?',
+    formula: '(3/2)<sup>12</sup> ≈ 2<sup>7</sup>',
+    blurb: 'La spirale delle quinte non si chiude mai. Si vede, e si sente.',
+    open: true,
+    draw: drawFifths,
   },
 ];
 
