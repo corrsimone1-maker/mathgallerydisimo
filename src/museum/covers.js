@@ -22,6 +22,7 @@ import { coefficients, synthesize, heat } from '../nature/heatwave.js';
 import { advance as swirl } from '../nature/vortices.js';
 import { LAND } from '../nature/land.js';
 import { vector, greatCircle, rhumb } from '../nature/geodesics.js';
+import { IDENTITY, tiling, paint as paintDisc, translation } from '../nature/hyperbolic.js';
 
 function surface(width, height) {
   const canvas = document.createElement('canvas');
@@ -786,5 +787,23 @@ export function drawRoute(width = 440, height = 500) {
   const [rome, york] = [[41.9, 12.5], [40.71, -74.01]];
   line(rhumb(rome, york, 80), '#ff7a59', 5);
   line(greatCircle(rome, york, 80), '#f0cf7a', 5);
+  return canvas.toDataURL('image/png');
+}
+
+/** La tassellazione {7, 3} nel disco di Poincaré. */
+export function drawHyperbolic(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const size = Math.round(width * 0.92);
+  const disc = surface(size, size);
+  const image = disc.getContext('2d').createImageData(size, size);
+  paintDisc(image.data, size, tiling(7, 3), { ...IDENTITY, ...translation([0.12, 0.08]) });
+  disc.getContext('2d').putImageData(image, 0, 0);
+  g.drawImage(disc, (width - size) / 2, (height - size) / 2);
+  g.strokeStyle = '#ead7a6';
+  g.lineWidth = 2;
+  g.beginPath();
+  g.arc(width / 2, height / 2, size / 2, 0, 2 * Math.PI);
+  g.stroke();
   return canvas.toDataURL('image/png');
 }

@@ -51,6 +51,7 @@ import { RosesLab } from './nature/roses-view.js';
 import { HeatWaveLab } from './nature/heatwave-view.js';
 import { VortexLab } from './nature/vortices-view.js';
 import { GeodesicLab } from './nature/geodesics-view.js';
+import { HyperbolicLab } from './nature/hyperbolic-view.js';
 import { SURFACES, CATEGORIES, getSurface, defaultValues, argumentFor } from './surfaces/dataset.js';
 import { compileEquation } from './surfaces/parser.js';
 import { Renderer } from './surfaces/renderer.js';
@@ -82,7 +83,7 @@ const cat = new CatLab();
 const curves = new CurveLab();
 const billiards = new BilliardLab();
 /* le opere costruite sull'ossatura comune (dynamics/lab.js), per id della card */
-const works = { henon: new HenonLab(), doppio: new FlipLab(), kapitza: new KapitzaLab(), attrattori: new AttractorLab(), otto: new EightLab(), burrau: new BurrauLab(), lagrange: new LagrangeLab(), alfa: new AlphaLab(), kozai: new KozaiLab(), espulsione: new EjectionLab(), fput: new FputLab(), solitoni: new SolitonLab(), browniano: new BrownianLab(), scia: new WakeLab(), doppler: new DopplerLab(), passi: new StepsLab(), caos: new ChaosLab(), matrice: new PixelLab(), filtri: new FilterLab(), svd: new SvdLab(), jpeg: new JpegLab(), reazione: new GrayScottLab(), schrodinger: new SchrodingerLab(), trottola: new EulerLab(), julia: new JuliaLab(), hopf: new HopfLab(), epicicli: new EpicyclesLab(), azione: new ActionLab(), radici: new RootsLab(), collega: new ConnectLab(), riemann: new RiemannLab(), buconero: new BlackHoleLab(), ragnatela: new WebLab(), girasole: new SunflowerLab(), newton: new NewtonLab(), conigli: new LogisticLab(), ipercubo: new HypercubeLab(), pettine: new SphereLab(), vita: new LifeLab(), incendio: new FireLab(), stagno: new WavesLab(), contagio: new EpidemicLab(), rose: new RosesLab(), destini: new HeatWaveLab(), vortici: new VortexLab(), rotta: new GeodesicLab() };
+const works = { henon: new HenonLab(), doppio: new FlipLab(), kapitza: new KapitzaLab(), attrattori: new AttractorLab(), otto: new EightLab(), burrau: new BurrauLab(), lagrange: new LagrangeLab(), alfa: new AlphaLab(), kozai: new KozaiLab(), espulsione: new EjectionLab(), fput: new FputLab(), solitoni: new SolitonLab(), browniano: new BrownianLab(), scia: new WakeLab(), doppler: new DopplerLab(), passi: new StepsLab(), caos: new ChaosLab(), matrice: new PixelLab(), filtri: new FilterLab(), svd: new SvdLab(), jpeg: new JpegLab(), reazione: new GrayScottLab(), schrodinger: new SchrodingerLab(), trottola: new EulerLab(), julia: new JuliaLab(), hopf: new HopfLab(), epicicli: new EpicyclesLab(), azione: new ActionLab(), radici: new RootsLab(), collega: new ConnectLab(), riemann: new RiemannLab(), buconero: new BlackHoleLab(), ragnatela: new WebLab(), girasole: new SunflowerLab(), newton: new NewtonLab(), conigli: new LogisticLab(), ipercubo: new HypercubeLab(), pettine: new SphereLab(), vita: new LifeLab(), incendio: new FireLab(), stagno: new WavesLab(), contagio: new EpidemicLab(), rose: new RosesLab(), destini: new HeatWaveLab(), vortici: new VortexLab(), rotta: new GeodesicLab(), iperbolico: new HyperbolicLab() };
 $('version').textContent = `v${VERSION}`;
 bindShare($('share'));
 const live = new LiveCover(renderer);

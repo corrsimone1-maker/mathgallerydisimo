@@ -54,7 +54,7 @@ Il sito sarà su `https://corrsimone1-maker.github.io/mathgallerydisimo/`.
 | `src/patterns/` | reazione–diffusione di Gray–Scott |
 | `src/quantum/` | Schrödinger 2D con split-step e FFT |
 | `src/fourier/` | coefficienti di Fourier ed epicicli |
-| `src/nature/` | girasole, rose, Newton, mappa logistica, ipercubo, sfera, vita, incendio, onde, contagio, vortici, calore, geodetiche: matematica e viste |
+| `src/nature/` | girasole, rose, Newton, mappa logistica, ipercubo, sfera, vita, incendio, onde, contagio, vortici, calore, geodetiche, piano iperbolico: matematica e viste |
 | `src/ideas/` | grandi idee: minima azione, radici di Littlewood, deformazioni del piano, zeri di ζ |
 | `src/universe/` | geodetiche di Schwarzschild e cielo, approssimazione di Zel’dovich |
 | `src/ui/raster.js` | campi scalari su canvas e trascinamento |

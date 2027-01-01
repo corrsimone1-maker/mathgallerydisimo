@@ -2,7 +2,7 @@
  * Il registro del museo: ogni sala è una voce. Per aprire un nuovo padiglione basta
  * passare open a true, dargli una route e un modulo di vista (vedi CLAUDE.md).
  */
-import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels, drawSunflower, drawNewton, drawLogistic, drawHypercube, drawHairyBall, drawLife, drawFire, drawWaves, drawEpidemic, drawMaurer, drawHeatWave, drawVortices, drawRoute } from './covers.js';
+import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels, drawSunflower, drawNewton, drawLogistic, drawHypercube, drawHairyBall, drawLife, drawFire, drawWaves, drawEpidemic, drawMaurer, drawHeatWave, drawVortices, drawRoute, drawHyperbolic } from './covers.js';
 
 export const HALLS = [
   {
@@ -387,6 +387,14 @@ export const FRACTALS = [
     blurb: 'La sfera a quattro dimensioni fatta di anelli intrecciati.',
     open: true,
     draw: () => 'assets/covers/hopf.png',
+  },
+  {
+    id: 'iperbolico',
+    title: 'Più spazio',
+    formula: '<i>ds</i> = 2|<i>dz</i>| / (1 − |<i>z</i>|<sup>2</sup>)',
+    blurb: 'Il disco di Poincaré: si cammina fra infinite piastrelle a sette lati.',
+    open: true,
+    draw: drawHyperbolic,
   },
 ];
 
