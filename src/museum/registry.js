@@ -2,7 +2,7 @@
  * Il registro del museo: ogni sala è una voce. Per aprire un nuovo padiglione basta
  * passare open a true, dargli una route e un modulo di vista (vedi CLAUDE.md).
  */
-import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels, drawSunflower, drawNewton, drawLogistic, drawHypercube, drawHairyBall, drawLife, drawFire, drawWaves, drawEpidemic, drawMaurer } from './covers.js';
+import { drawStandardMap, drawChambers, drawStadium, drawCatMap, drawKapitza, drawHenon, drawLorenz, drawEight, drawBurrau, drawLagrange, drawAlpha, drawKozai, drawFput, drawSolitons, drawBrownian, drawDoppler, drawFractals, drawFern, drawPixels, drawSunflower, drawNewton, drawLogistic, drawHypercube, drawHairyBall, drawLife, drawFire, drawWaves, drawEpidemic, drawMaurer, drawHeatWave, drawVortices } from './covers.js';
 
 export const HALLS = [
   {
@@ -295,6 +295,22 @@ export const FLUIDS = [
     blurb: 'Onda più onda, e in certi punti non si muove niente.',
     open: true,
     draw: drawWaves,
+  },
+  {
+    id: 'vortici',
+    title: 'La danza dei vortici',
+    formula: 'Γ<sub>k</sub> <i>ż<sub>k</sub></i> = <i>J</i> ∇<sub>k</sub><i>H</i>',
+    blurb: 'Gorghi che si rincorrono, si scavalcano e mescolano l’inchiostro.',
+    open: true,
+    draw: drawVortices,
+  },
+  {
+    id: 'destini',
+    title: 'Calore e onde',
+    formula: '<i>u<sub>t</sub></i> = <i>u<sub>xx</sub></i> · <i>u<sub>tt</sub></i> = <i>u<sub>xx</sub></i>',
+    blurb: 'Lo stesso disegno, due destini: uno si può riavvolgere, l’altro no.',
+    open: true,
+    draw: drawHeatWave,
   },
   {
     id: 'scia',

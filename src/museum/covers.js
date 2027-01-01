@@ -18,6 +18,8 @@ import { forest, burn } from '../nature/fire.js';
 import { phasor } from '../nature/waves.js';
 import { town, advance, counts, SICK } from '../nature/epidemic.js';
 import { maurer } from '../nature/roses.js';
+import { coefficients, synthesize, heat } from '../nature/heatwave.js';
+import { advance as swirl } from '../nature/vortices.js';
 
 function surface(width, height) {
   const canvas = document.createElement('canvas');
@@ -700,5 +702,49 @@ export function drawMaurer(width = 440, height = 500) {
   g.beginPath();
   for (const [x, y] of maurer(6, 71)) g.lineTo(width / 2 + x * width * 0.45, height / 2 - y * width * 0.45);
   g.stroke();
+  return canvas.toDataURL('image/png');
+}
+
+/** Lo stesso gradino, dopo un po’ di calore e dopo un po’ di onde. */
+export function drawHeatWave(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const N = 63;
+  const start = Array.from({ length: N }, (_, i) => (i > 34 && i < 50 ? 1 : 0));
+  const b = coefficients(start);
+  const curve = (values, y, colour) => {
+    g.strokeStyle = colour;
+    g.lineWidth = 3;
+    g.beginPath();
+    g.moveTo(20, y);
+    values.forEach((v, i) => g.lineTo(20 + ((width - 40) * (i + 1)) / (N + 1), y - v * height * 0.22));
+    g.lineTo(width - 20, y);
+    g.stroke();
+  };
+  [0, 0.0004, 0.002, 0.006, 0.014].forEach((tau, i) => curve(synthesize(heat(b, tau)), height * 0.42, `rgba(240,140,90,${1 - i * 0.18})`));
+  /* onde: la soluzione di d’Alembert spezza il gradino in due metà */
+  const half = start.map((_, i) => ((start[i + 15] ?? 0) + (start[i - 15] ?? 0)) / 2);
+  curve(start, height * 0.82, 'rgba(234,215,166,0.35)');
+  curve(half, height * 0.82, '#ead7a6');
+  return canvas.toDataURL('image/png');
+}
+
+/** Inchiostro mescolato da due vortici uguali. */
+export function drawVortices(width = 440, height = 500) {
+  const canvas = surface(width, height);
+  const g = canvas.getContext('2d');
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  const ink = Array.from({ length: 2600 }, (_, i) => {
+    const r = 0.8 * Math.sqrt((i + 0.5) / 2600);
+    return [r * Math.cos(i * golden), r * Math.sin(i * golden)];
+  });
+  const left = ink.map(([x]) => x < 0);
+  let vortices = [[-0.35, 0, 1], [0.35, 0, 1]];
+  for (let i = 0; i < 130; i++) vortices = swirl(vortices, ink, 0.02);
+  const u = width * 0.52;
+  ink.forEach(([x, y], i) => {
+    g.fillStyle = left[i] ? '#78cdb4' : '#ead7a6';
+    g.fillRect(width / 2 + x * u - 1.5, height / 2 - y * u - 1.5, 3, 3);
+  });
   return canvas.toDataURL('image/png');
 }

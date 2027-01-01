@@ -11,7 +11,7 @@ const SHEET = {
   hood: [
     '<em>Definizioni.</em> <i>f<sub>c</sub></i>(<i>z</i>) = <i>z</i><sup>2</sup> + <i>c</i>. L’insieme di Julia pieno <i>K<sub>c</sub></i> è formato dai punti con orbita limitata; l’insieme di Julia <i>J<sub>c</sub></i> è il suo bordo.',
     '<em>Dicotomia di Fatou e Julia.</em> Lo 0 è l’unico punto critico. <i>K<sub>c</sub></i> è connesso se l’orbita di 0 è limitata, altrimenti è un insieme di Cantor. Douady e Hubbard hanno dimostrato che anche l’insieme di Mandelbrot è connesso.',
-    '<em>Componenti.</em> Il cardioide <i>c</i> = λ/2 − λ<sup>2</sup>/4, |λ| < 1, raccoglie i parametri con un punto fisso attrattivo; il disco |<i>c</i> + 1| < 1/4 quelli con un ciclo attrattivo di periodo 2. Che l’insieme di Mandelbrot sia localmente connesso è una congettura aperta (MLC).',
+    '<em>Componenti.</em> Il cardioide <i>c</i> = λ/2 − λ<sup>2</sup>/4, |λ| < 1, raccoglie i parametri con un punto fisso attrattivo; il disco |<i>c</i> + 1| < 1/4 quelli con un ciclo attrattivo di periodo 2. Che l’insieme di Mandelbrot sia localmente connesso è la congettura <em>MLC</em>: nel dicembre 2026 ne è stata annunciata una dimostrazione (Jaswal), con una formalizzazione in Lean (Kurik); il testo scritto, a gennaio 2027, è ancora in revisione.',
     '<em>Cosa calcola il computer.</em> Si fa un numero finito di iterazioni: un punto disegnato come «dentro» potrebbe scappare più tardi. I colori fuori misurano quanto presto l’orbita scappa.',
   ],
   refs: [

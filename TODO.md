@@ -47,9 +47,7 @@ qui sotto c'è il modo nuovo di raccontarlo (le voci tecniche delle sezioni C re
 - **Tappezzare il piano** (tassellazioni): disegni un segno e si ripete secondo uno dei 17 gruppi di simmetria
   del piano; poi Penrose e il «cappello», la tessera che tassella solo in modo aperiodico.
   *Rif.:* D. Smith, J. S. Myers, C. S. Kaplan, C. Goodman-Strauss, Combinatorial Theory 4(1) (2024).
-- **Di più sui fluidi:** vortici puntiformi che danzano (sistema hamiltoniano; «leapfrogging» di due coppie),
-  instabilità di Kelvin–Helmholtz (le nuvole a onda), Rayleigh–Taylor (l'inchiostro che cade nell'acqua);
-  nella scheda il problema aperto di Navier–Stokes. *Rif.:* H. Aref, J. Math. Phys. 48 (2007), 065401.
+- **Rayleigh–Taylor** (l'inchiostro che cade nell'acqua), accanto ai vortici nella sala dei fluidi.
 - **PDE:** «perché non si può *s*-mescolare il caffè?»: il calore liscia tutto e non torna indietro
   (problema mal posto), l'onda invece conserva e si può far tornare; stessa condizione iniziale, due destini,
   disegnata col dito.

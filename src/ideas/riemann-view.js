@@ -11,7 +11,7 @@ const SHEET = {
     '<em>La formula esplicita</em> (Riemann 1859, von Mangoldt 1895). Per <i>x</i> > 1 non potenza di un primo: <i>ψ</i>(<i>x</i>) = <i>x</i> − Σ<sub><i>ρ</i></sub> <i>x<sup>ρ</sup></i>/<i>ρ</i> − ln 2π − ½ ln(1 − <i>x</i><sup>−2</sup>), dove <i>ρ</i> percorre gli zeri non banali di <i>ζ</i>, sommati in ordine di |Im <i>ρ</i>|.',
     '<em>Un’onda per zero.</em> Se <i>ρ</i> = ½ + i<i>γ</i>, la coppia <i>ρ</i>, <i>ρ̄</i> contribuisce con 2√<i>x</i> cos(<i>γ</i> ln <i>x</i> − arg <i>ρ</i>)/|<i>ρ</i>|: frequenza <i>γ</i> in ln <i>x</i>, ampiezza 2√<i>x</i>/|<i>ρ</i>|.',
     '<em>Perché conta.</em> La parte reale <i>β</i> di uno zero fissa la crescita <i>x<sup>β</sup></i> della sua onda. L’ipotesi (<i>β</i> = ½ per tutti) equivale a π(<i>x</i>) = Li(<i>x</i>) + O(√<i>x</i> ln <i>x</i>) (von Koch 1901), cioè a <i>ψ</i>(<i>x</i>) = <i>x</i> + O(√<i>x</i> ln<sup>2</sup> <i>x</i>).',
-    '<em>Che cosa si sa.</em> Tutti gli zeri con 0 < Im <i>ρ</i> ≤ 3·10<sup>12</sup> stanno sulla retta (Platt e Trudgian, 2021). Più in alto nessuno lo sa: l’ipotesi è <b>aperta</b>.',
+    '<em>Che cosa si sa.</em> Tutti gli zeri con 0 < Im <i>ρ</i> ≤ 3·10<sup>12</sup> stanno sulla retta (Platt e Trudgian, 2021). Per <em>tutti</em> gli zeri: il 20 novembre 2026 Levent Alpöge, lavorando con un modello di IA (Claude), ha pubblicato una dimostrazione dell’ipotesi scritta in Lean, un linguaggio che un calcolatore può controllare; il 21 novembre il Lean FRO e la Mathlib Initiative ne hanno certificato enunciato e dimostrazione. A gennaio 2027 non risulta ancora un resoconto leggibile passato per la revisione tra pari, e il premio del Clay non è stato assegnato.',
     '<em>L’esperimento immaginario.</em> Lo zero fuori retta mostrato qui <b>non esiste</b> nella funzione <i>ζ</i>: i primi due zeri sono spostati a mano. Gli zeri fuori retta verrebbero a specchio, <i>β</i> e 1 − <i>β</i>, per questo due zeri prima si scontrano e poi escono insieme.',
   ],
   refs: [
@@ -19,6 +19,7 @@ const SHEET = {
     'H. von Koch, <i>Sur la distribution des nombres premiers</i>, Acta Mathematica 24 (1901), 159–182.',
     'D. Platt, T. Trudgian, <i>The Riemann hypothesis is true up to 3·10<sup>12</sup></i>, Bulletin of the London Mathematical Society 53 (2021), 792–797.',
     'H. M. Edwards, <i>Riemann’s Zeta Function</i>, Academic Press, 1974.',
+    'Lean FRO e Mathlib Initiative, <i>dichiarazione congiunta sulla verifica dell’ipotesi di Riemann</i>, blog della comunità Lean, 21 novembre 2026.',
   ],
 };
 
